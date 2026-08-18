@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+:root {
+  --primary: #A6CF03;
+  --primary-hover: #B8E000;
+  --primary-dark: #8FB500;
+
+  --background: #08090C;
+  --surface: #10131B;
+  --surface-card: #141722;
+
+  --white: #FFFFFF;
+  --text: #F8FAFC;
+  --text-muted: #94A3B8;
+
+  --border: #A6CF03;
+  --divider: #1E2330;
+}
+
+@theme {
+  --color-primary-lime: #A6CF03;
+  --color-primary-hover: #B8E000;
+  --color-primary-dark: #8FB500;
+
+  --color-brand-bg: #08090C;
+  --color-brand-surface: #10131B;
+
+  --color-brand-text: #F8FAFC;
+  --color-brand-muted: #CBD5E1;
+
+  --color-brand-border: #A6CF03;
+  --color-brand-divider: #1E2330;
+}
+
+html, body {
+  background-color: #08090C !important;
+  color: #F8FAFC !important;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  min-height: 100vh;
+}
+
+/* Ensure background color and high visibility for dark mode */
+.dark body, body {
+  background-color: #08090C !important;
+  color: #F8FAFC !important;
+}
+
+/* Force crisp card surface backgrounds on dark elements */
+.dark .bg-slate-900,
+.dark .bg-slate-950,
+.dark .bg-slate-900\/90 {
+  background-color: #11141F !important;
+}
+
+.dark .bg-slate-800 {
+  background-color: #1A1E2B !important;
+}
+
+/* Ensure headings and body text in dark mode have high contrast */
+.dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
+  color: #FFFFFF !important;
+}
+
+.dark .text-slate-600,
+.dark .text-slate-500,
+.dark .text-slate-400,
+.dark .text-slate-300,
+.dark .text-slate-200 {
+  color: #E2E8F0 !important;
+}
+
+/* Button visibility rules - explicitly enforce text colors for dark and lime buttons */
+button.bg-\[\#A6CF03\], 
+a.bg-\[\#A6CF03\],
+.btn-primary {
+  color: #000000 !important;
+}
+
+button.bg-slate-900, 
+button.bg-slate-950, 
+button.bg-slate-800, 
+button.bg-black, 
+button.bg-slate-700,
+a.bg-slate-900, 
+a.bg-slate-950, 
+a.bg-slate-800, 
+a.bg-black, 
+a.bg-slate-700 {
+  color: #FFFFFF !important;
+}
+
+/* Ensure text-white and text-black utility classes work reliably on buttons */
+.text-white {
+  color: #FFFFFF !important;
+}
+.text-black {
+  color: #000000 !important;
+}
+
+/* Border visibility fixes */
+.dark .border-slate-800,
+.dark .border-slate-700,
+.dark .border-slate-200 {
+  border-color: #1F2433 !important;
+}
+
+/* Primary lime helper utility classes */
+.bg-primary {
+  background-color: #A6CF03 !important;
+  color: #000000 !important;
+}
+
+.bg-primary-hover:hover {
+  background-color: #B8E000 !important;
+}
+
+.text-primary {
+  color: #A6CF03 !important;
+}
+
+.border-primary {
+  border-color: #A6CF03 !important;
+}
+
+.border-divider {
+  border-color: #1E2330 !important;
+}
+
+/* Review Marquee Left-to-Right Animation */
+@keyframes marqueeLeftToRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeftToRight 35s linear infinite;
+}
+
+.animate-marquee-right:hover {
+  animation-play-state: paused;
+}
+
+.bg-surface {
+  background-color: #10131B !important;
+}
+
