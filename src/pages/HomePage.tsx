@@ -138,22 +138,13 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* FOUNDER SPOTLIGHT SECTION */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="relative rounded-3xl overflow-hidden bg-slate-950 border border-slate-800 text-white p-8 md:p-12 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          {/* Subtle cover image background glow */}
-          <div className="absolute inset-0 opacity-15 pointer-events-none">
-            <OptimizedImage
-              src="https://res.cloudinary.com/fcxahwnk/image/upload/v1786025652/Akinplex_pjuxkp.png"
-              alt="Cover Photo Banner"
-              className="w-full h-full object-cover"
-            />
-          </div>
-
           {/* Left Founder Photo */}
           <div className="lg:col-span-5 relative flex justify-center">
             <div className="relative group w-full max-w-xs">
               <div className="absolute -inset-1 bg-gradient-to-r from-[#A6CF03] via-emerald-400 to-cyan-400 rounded-2xl blur opacity-50 group-hover:opacity-90 transition duration-500" />
               <div className="relative rounded-2xl overflow-hidden border border-slate-700 bg-slate-900 p-4">
                 <OptimizedImage
-                  src="https://res.cloudinary.com/fcxahwnk/image/upload/v1785938656/ME_d3zcdi.png"
+                  src="https://res.cloudinary.com/fcxahwnk/image/upload/v1787148002/profile_pic_short_jv0wv1.png"
                   alt="Akinpelu Samson - Founder & CEO"
                   className="w-full h-80 object-contain object-top rounded-xl"
                 />

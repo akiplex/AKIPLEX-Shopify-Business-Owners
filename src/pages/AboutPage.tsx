@@ -84,9 +84,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-slate-800 bg-slate-950 p-4 sm:p-6 lg:p-8 min-h-[380px] sm:min-h-[460px] lg:min-h-[520px] flex flex-col justify-end">
           <OptimizedImage
-            src="https://res.cloudinary.com/fcxahwnk/image/upload/v1786025652/Akinplex_pjuxkp.png"
+            src="https://res.cloudinary.com/fcxahwnk/image/upload/v1787147994/profile_pic_long_bjsp6s.jpg"
             alt="Akiplex Technologies Cover Photo Banner"
-            className="absolute inset-0 w-full h-full object-contain object-top opacity-90 p-4 sm:p-8"
+            className="absolute inset-0 w-full h-full object-cover object-top opacity-85"
           />
           <div className="relative z-10 bg-gradient-to-t from-slate-950 via-slate-950/80 to-transparent rounded-2xl p-6 sm:p-10 mt-auto">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between w-full gap-4">
@@ -140,7 +140,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               <div className="absolute -inset-1 bg-gradient-to-tr from-[#A6CF03] via-emerald-400 to-cyan-400 rounded-3xl blur opacity-40 group-hover:opacity-70 transition duration-500" />
               <div className="relative rounded-3xl overflow-hidden border-2 border-slate-800 bg-slate-900 shadow-2xl p-6 sm:p-8 flex flex-col items-center">
                 <OptimizedImage
-                  src="https://res.cloudinary.com/fcxahwnk/image/upload/v1785938656/ME_d3zcdi.png"
+                  src="https://res.cloudinary.com/fcxahwnk/image/upload/v1787148002/profile_pic_short_jv0wv1.png"
                   alt="Akinpelu Samson - Founder & CEO of Akiplex Technologies"
                   className="w-full h-[400px] sm:h-[460px] object-contain object-top rounded-2xl transform hover:scale-105 transition-transform duration-500"
                 />
