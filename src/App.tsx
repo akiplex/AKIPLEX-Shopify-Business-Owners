@@ -1,20 +1,53 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { PageRoute, CaseStudy, ServiceItem, SeoMetaData } from './types';
 import { ThemeProvider } from './context/ThemeContext';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
-import { CaseStudyModal } from './components/CaseStudyModal';
-import { ServiceDetailModal } from './components/ServiceDetailModal';
-import { AuditModal } from './components/AuditModal';
-import { SeoInspectorModal } from './components/SeoInspectorModal';
+import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { HomePage } from './pages/HomePage';
-import { ServicesPage } from './pages/ServicesPage';
-import { PortfolioPage } from './pages/PortfolioPage';
-import { CalculatorPage } from './pages/CalculatorPage';
-import { AboutPage } from './pages/AboutPage';
-import { ContactPage } from './pages/ContactPage';
-import { CompressorPage } from './pages/CompressorPage';
 import { DEFAULT_SEO } from './utils/seo';
+
+// Lazy-load secondary pages
+const ServicesPage = lazy(() =>
+  import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage }))
+);
+const PortfolioPage = lazy(() =>
+  import('./pages/PortfolioPage').then((m) => ({ default: m.PortfolioPage }))
+);
+const CalculatorPage = lazy(() =>
+  import('./pages/CalculatorPage').then((m) => ({ default: m.CalculatorPage }))
+);
+const AboutPage = lazy(() =>
+  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
+);
+const ContactPage = lazy(() =>
+  import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }))
+);
+const CompressorPage = lazy(() =>
+  import('./pages/CompressorPage').then((m) => ({ default: m.CompressorPage }))
+);
+
+// Lazy-load modals only when opened
+const CaseStudyModal = lazy(() =>
+  import('./components/CaseStudyModal').then((m) => ({ default: m.CaseStudyModal }))
+);
+const ServiceDetailModal = lazy(() =>
+  import('./components/ServiceDetailModal').then((m) => ({ default: m.ServiceDetailModal }))
+);
+const AuditModal = lazy(() =>
+  import('./components/AuditModal').then((m) => ({ default: m.AuditModal }))
+);
+const SeoInspectorModal = lazy(() =>
+  import('./components/SeoInspectorModal').then((m) => ({ default: m.SeoInspectorModal }))
+);
+
+function PageFallback() {
+  return (
+    <div className="min-h-[60vh] flex items-center justify-center px-4">
+      <div className="w-8 h-8 rounded-full border-2 border-[#A3E635]/30 border-t-[#A3E635] animate-spin" aria-label="Loading page" />
+    </div>
+  );
+}
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<PageRoute>('home');
@@ -71,7 +104,7 @@ export default function App() {
           ...DEFAULT_SEO,
           title: 'Shopify & Ecommerce Services | AKIPLEX Technologies',
           description:
-            'Explore Shopify store design, redesign, conversion rate optimization (CRO), technical SEO, Klaviyo automation, and payment gateway setup by Akinpelu Samson.',
+            'Explore Shopify store design, redesign, conversion rate optimization (CRO), technical SEO, Klaviyo automation, and payment gateway setup by Samson A.',
           canonicalUrl: 'https://akiplextechnologies.com/services',
           schemaType: 'Service',
         };
@@ -102,9 +135,9 @@ export default function App() {
       case 'about':
         return {
           ...DEFAULT_SEO,
-          title: 'About Akinpelu Samson | Founder & Shopify Developer at AKIPLEX Technologies',
+          title: 'About Samson A. | Founder & CEO, AKIPLEX Technologies',
           description:
-            'Meet Akinpelu Samson, Founder of AKIPLEX Technologies and Shopify Partner helping ecommerce brands grow online.',
+            'Meet Samson A., Founder & CEO, AKIPLEX Technologies, helping ecommerce brands grow online.',
           canonicalUrl: 'https://akiplextechnologies.com/about',
         };
       case 'contact':
@@ -112,7 +145,7 @@ export default function App() {
           ...DEFAULT_SEO,
           title: 'Book a Free Store Audit | AKIPLEX Technologies',
           description:
-            'Message Akinpelu Samson for a free Shopify store audit, redesign quote, or ecommerce growth consultation.',
+            'Message Samson A. for a free Shopify store audit, redesign quote, or ecommerce growth consultation.',
           canonicalUrl: 'https://akiplextechnologies.com/contact',
           schemaType: 'ContactPage',
         };
@@ -123,7 +156,7 @@ export default function App() {
 
   return (
     <ThemeProvider>
-      <div className="min-h-screen bg-[#0B0F17] text-[#94A3B8] font-sans selection:bg-[#A3E635] selection:text-[#0B0F17] flex flex-col justify-between">
+      <div className="min-h-screen bg-[#0B0F17] text-[#F8FAFC] font-sans selection:bg-[#A3E635] selection:text-[#0B0F17] flex flex-col justify-between">
         <Header
           currentPage={currentPage}
           onNavigate={handleNavigate}
@@ -140,71 +173,92 @@ export default function App() {
             />
           )}
 
-          {currentPage === 'services' && (
-            <ServicesPage
-              onNavigate={handleNavigate}
-              onSelectServiceForQuote={handleSelectServiceForQuote}
-            />
-          )}
+          {currentPage !== 'home' && (
+            <Suspense fallback={<PageFallback />}>
+              {currentPage === 'services' && (
+                <ServicesPage
+                  onNavigate={handleNavigate}
+                  onSelectServiceForQuote={handleSelectServiceForQuote}
+                />
+              )}
 
-          {currentPage === 'portfolio' && (
-            <PortfolioPage
-              onNavigate={handleNavigate}
-              onSelectCaseStudy={setSelectedCaseStudy}
-            />
-          )}
+              {currentPage === 'portfolio' && (
+                <PortfolioPage
+                  onNavigate={handleNavigate}
+                  onSelectCaseStudy={setSelectedCaseStudy}
+                />
+              )}
 
-          {currentPage === 'calculator' && (
-            <CalculatorPage
-              onNavigate={handleNavigate}
-              onRequestQuoteWithEstimate={handleQuoteWithEstimate}
-            />
-          )}
+              {currentPage === 'calculator' && (
+                <CalculatorPage
+                  onNavigate={handleNavigate}
+                  onRequestQuoteWithEstimate={handleQuoteWithEstimate}
+                />
+              )}
 
-          {currentPage === 'compressor' && <CompressorPage />}
+              {currentPage === 'compressor' && <CompressorPage />}
 
-          {currentPage === 'about' && <AboutPage onNavigate={handleNavigate} />}
+              {currentPage === 'about' && <AboutPage onNavigate={handleNavigate} />}
 
-          {currentPage === 'contact' && (
-            <ContactPage
-              prefilledService={prefilledService}
-              prefilledEstimate={prefilledEstimate}
-            />
+              {currentPage === 'contact' && (
+                <ContactPage
+                  prefilledService={prefilledService}
+                  prefilledEstimate={prefilledEstimate}
+                />
+              )}
+            </Suspense>
           )}
         </main>
 
         <Footer onNavigate={handleNavigate} onOpenAudit={() => handleOpenAudit()} />
+        <FloatingWhatsApp />
 
-        <CaseStudyModal
-          caseStudy={selectedCaseStudy}
-          onClose={() => setSelectedCaseStudy(null)}
-          onRequestQuote={() => {
-            setSelectedCaseStudy(null);
-            handleOpenAudit(selectedCaseStudy?.title);
-          }}
-        />
+        {selectedCaseStudy && (
+          <Suspense fallback={null}>
+            <CaseStudyModal
+              caseStudy={selectedCaseStudy}
+              onClose={() => setSelectedCaseStudy(null)}
+              onRequestQuote={() => {
+                setSelectedCaseStudy(null);
+                handleOpenAudit(selectedCaseStudy?.title);
+              }}
+            />
+          </Suspense>
+        )}
 
-        <ServiceDetailModal
-          service={selectedService}
-          onClose={() => setSelectedService(null)}
-          onBookAudit={(serviceTitle) => handleOpenAudit(serviceTitle)}
-        />
+        {selectedService && (
+          <Suspense fallback={null}>
+            <ServiceDetailModal
+              service={selectedService}
+              onClose={() => setSelectedService(null)}
+              onBookAudit={(serviceTitle) => handleOpenAudit(serviceTitle)}
+            />
+          </Suspense>
+        )}
 
-        <AuditModal
-          isOpen={isAuditOpen}
-          initialFocus={auditFocus}
-          onClose={() => setIsAuditOpen(false)}
-          onOpenFullContact={(serviceTitle) => {
-            setPrefilledService(serviceTitle);
-            handleNavigate('contact');
-          }}
-        />
+        {isAuditOpen && (
+          <Suspense fallback={null}>
+            <AuditModal
+              isOpen={isAuditOpen}
+              initialFocus={auditFocus}
+              onClose={() => setIsAuditOpen(false)}
+              onOpenFullContact={(serviceTitle) => {
+                setPrefilledService(serviceTitle);
+                handleNavigate('contact');
+              }}
+            />
+          </Suspense>
+        )}
 
-        <SeoInspectorModal
-          isOpen={isSeoInspectorOpen}
-          onClose={() => setIsSeoInspectorOpen(false)}
-          currentSeo={getPageSeo()}
-        />
+        {isSeoInspectorOpen && (
+          <Suspense fallback={null}>
+            <SeoInspectorModal
+              isOpen={isSeoInspectorOpen}
+              onClose={() => setIsSeoInspectorOpen(false)}
+              currentSeo={getPageSeo()}
+            />
+          </Suspense>
+        )}
       </div>
     </ThemeProvider>
   );

@@ -1,6 +1,11 @@
-import React from 'react';
-import { ImageCompressorTool } from '../components/ImageCompressorTool';
+import React, { Suspense, lazy } from 'react';
 import { SeoHead } from '../components/SeoHead';
+
+const ImageCompressorTool = lazy(() =>
+  import('../components/ImageCompressorTool').then((m) => ({
+    default: m.ImageCompressorTool,
+  }))
+);
 
 export const CompressorPage: React.FC = () => {
   return (
@@ -21,12 +26,20 @@ export const CompressorPage: React.FC = () => {
         <h1 className="font-heading text-3xl sm:text-5xl font-extrabold text-[#F8FAFC] tracking-tight">
           Shopify WebP Image Compressor
         </h1>
-        <p className="text-sm text-[#94A3B8] leading-relaxed">
+        <p className="text-sm text-[#CBD5E1] leading-relaxed">
           Upload any PNG, JPEG, or WebP product photo to resize dimensions, compress file weight in your browser, and download an optimized WebP image for faster storefront loading.
         </p>
       </div>
 
-      <ImageCompressorTool />
+      <Suspense
+        fallback={
+          <div className="rounded-2xl bg-[#121826] border border-white/[0.08] p-12 text-center text-sm text-[#CBD5E1]">
+            Loading WebP image compressor...
+          </div>
+        }
+      >
+        <ImageCompressorTool />
+      </Suspense>
     </div>
   );
 };

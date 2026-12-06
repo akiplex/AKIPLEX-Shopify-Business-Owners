@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { X, ExternalLink, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { CaseStudy } from '../types';
 import { OptimizedImage } from './OptimizedImage';
+import { buildCloudinarySrcSet } from '../constants/site';
 
 interface CaseStudyModalProps {
   caseStudy: CaseStudy | null;
@@ -50,10 +51,12 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
         <div className="relative aspect-[16/10] w-full bg-[#0B0F17] overflow-hidden border-b border-white/[0.08]">
           <OptimizedImage
             src={caseStudy.imageUrl}
+            srcSet={buildCloudinarySrcSet(caseStudy.imageUrl, [400, 700, 1000])}
+            sizes="(max-width: 768px) 95vw, 768px"
             alt={caseStudy.title}
             fallbackTitle={caseStudy.title}
-            width={1000}
-            height={625}
+            width={700}
+            height={438}
             priority
             className="w-full h-full object-cover"
           />
@@ -79,7 +82,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
           </div>
 
           <div className="p-5 rounded-xl bg-[#0B0F17] border border-white/[0.08] space-y-2">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#94A3B8]">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#CBD5E1]">
               Project Overview
             </h3>
             <p className="text-sm sm:text-base text-[#F8FAFC] leading-relaxed">
@@ -89,7 +92,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
 
           {/* Services Chips */}
           <div className="space-y-3">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#94A3B8]">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#CBD5E1]">
               Services
             </h3>
             <div className="flex flex-wrap gap-2">

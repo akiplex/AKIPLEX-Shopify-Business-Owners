@@ -49,14 +49,14 @@ export const SeoInspectorModal: React.FC<SeoInspectorModalProps> = ({
               <h3 className="font-heading font-semibold text-lg text-[#F8FAFC]">
                 SEO &amp; Meta Tag Inspector
               </h3>
-              <p className="text-xs text-[#94A3B8]">
+              <p className="text-xs text-[#CBD5E1]">
                 Live search engine indexing &amp; social card preview
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-2 text-[#94A3B8] hover:text-[#F8FAFC] rounded-lg hover:bg-white/[0.06] transition-colors"
+            className="p-2 text-[#CBD5E1] hover:text-[#F8FAFC] rounded-lg hover:bg-white/[0.06] transition-colors"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
@@ -79,7 +79,7 @@ export const SeoInspectorModal: React.FC<SeoInspectorModalProps> = ({
                 className={`flex items-center gap-2 px-4 py-2.5 text-xs font-medium rounded-t-lg transition-colors border-b-2 whitespace-nowrap ${
                   activeTab === tab.id
                     ? 'border-[#A3E635] text-[#A3E635] bg-[#121826]'
-                    : 'border-transparent text-[#94A3B8] hover:text-[#F8FAFC]'
+                    : 'border-transparent text-[#CBD5E1] hover:text-[#F8FAFC]'
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -93,7 +93,7 @@ export const SeoInspectorModal: React.FC<SeoInspectorModalProps> = ({
         <div className="p-6 overflow-y-auto flex-1 space-y-6">
           {activeTab === 'serp' && (
             <div className="space-y-4">
-              <h4 className="text-xs uppercase font-semibold text-[#94A3B8] tracking-wider">
+              <h4 className="text-xs uppercase font-semibold text-[#CBD5E1] tracking-wider">
                 Google Search Result Preview
               </h4>
               <div className="p-5 rounded-xl bg-[#0B0F17] border border-white/[0.08] max-w-2xl">
@@ -101,26 +101,26 @@ export const SeoInspectorModal: React.FC<SeoInspectorModalProps> = ({
                   <div className="w-4 h-4 rounded-full bg-[#A3E635] flex items-center justify-center text-[10px] text-[#0B0F17] font-bold">
                     A
                   </div>
-                  <div className="text-xs text-[#94A3B8] truncate">
+                  <div className="text-xs text-[#CBD5E1] truncate">
                     https://akiplextechnologies.com
                   </div>
                 </div>
                 <h3 className="text-lg text-[#A3E635] font-medium leading-snug mb-1">
                   {currentSeo.title}
                 </h3>
-                <p className="text-xs text-[#94A3B8] leading-relaxed line-clamp-2">
+                <p className="text-xs text-[#CBD5E1] leading-relaxed line-clamp-2">
                   {currentSeo.description}
                 </p>
               </div>
 
               <div className="p-4 rounded-xl bg-[#0B0F17] border border-white/[0.08] text-xs space-y-2">
-                <div className="flex justify-between text-[#94A3B8]">
+                <div className="flex justify-between text-[#CBD5E1]">
                   <span>Title Length:</span>
                   <span className={currentSeo.title.length > 65 ? 'text-amber-400 font-semibold' : 'text-[#34D399] font-semibold'}>
                     {currentSeo.title.length} chars
                   </span>
                 </div>
-                <div className="flex justify-between text-[#94A3B8]">
+                <div className="flex justify-between text-[#CBD5E1]">
                   <span>Description Length:</span>
                   <span className={currentSeo.description.length > 165 ? 'text-amber-400 font-semibold' : 'text-[#34D399] font-semibold'}>
                     {currentSeo.description.length} chars
@@ -132,23 +132,27 @@ export const SeoInspectorModal: React.FC<SeoInspectorModalProps> = ({
 
           {activeTab === 'social' && (
             <div className="space-y-4">
-              <h4 className="text-xs uppercase font-semibold text-[#94A3B8] tracking-wider">
+              <h4 className="text-xs uppercase font-semibold text-[#CBD5E1] tracking-wider">
                 Open Graph Card Preview
               </h4>
               <div className="max-w-md rounded-2xl overflow-hidden border border-white/[0.08] bg-[#0B0F17]">
                 <img
                   src={currentSeo.ogImage}
                   alt="OG Card Preview"
+                  width={448}
+                  height={192}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-48 object-cover"
                 />
                 <div className="p-4 space-y-1">
-                  <div className="text-[10px] uppercase font-bold text-[#94A3B8] tracking-wide">
+                  <div className="text-[10px] uppercase font-bold text-[#CBD5E1] tracking-wide">
                     akiplextechnologies.com
                   </div>
                   <h4 className="font-bold text-sm text-[#F8FAFC] line-clamp-1">
                     {currentSeo.ogTitle}
                   </h4>
-                  <p className="text-xs text-[#94A3B8] line-clamp-2">
+                  <p className="text-xs text-[#CBD5E1] line-clamp-2">
                     {currentSeo.ogDescription}
                   </p>
                 </div>
@@ -159,7 +163,7 @@ export const SeoInspectorModal: React.FC<SeoInspectorModalProps> = ({
           {activeTab === 'schema' && (
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <h4 className="text-xs uppercase font-semibold text-[#94A3B8] tracking-wider">
+                <h4 className="text-xs uppercase font-semibold text-[#CBD5E1] tracking-wider">
                   JSON-LD Structured Schema
                 </h4>
                 <button
@@ -180,7 +184,7 @@ export const SeoInspectorModal: React.FC<SeoInspectorModalProps> = ({
     description: currentSeo.description,
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: '+2349036066672',
+      telephone: '+15793029215',
       email: 'akiplextechnologies@gmail.com',
       secondaryEmail: 'samson@hotdeal.space',
     },
@@ -194,7 +198,7 @@ export const SeoInspectorModal: React.FC<SeoInspectorModalProps> = ({
 
           {activeTab === 'raw' && (
             <div className="space-y-4">
-              <h4 className="text-xs uppercase font-semibold text-[#94A3B8] tracking-wider">
+              <h4 className="text-xs uppercase font-semibold text-[#CBD5E1] tracking-wider">
                 Injected Head Meta Tags
               </h4>
               <div className="p-4 rounded-xl bg-[#0B0F17] font-mono text-xs text-[#A3E635] space-y-2 border border-white/[0.08] overflow-x-auto">

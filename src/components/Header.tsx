@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, ArrowRight } from 'lucide-react';
 import { PageRoute } from '../types';
+import { BrandLogo } from './BrandLogo';
 
 interface HeaderProps {
   currentPage: PageRoute;
@@ -72,19 +73,10 @@ export const Header: React.FC<HeaderProps> = ({
               setIsMobileMenuOpen(false);
               onNavigate('home');
             }}
-            className="flex items-center gap-2.5 shrink-0 rounded-full pr-1 focus-visible:outline-2 focus-visible:outline-[#A3E635]"
+            className="flex items-center shrink-0 rounded-full pr-1 focus-visible:outline-2 focus-visible:outline-[#A3E635]"
             aria-label="AKIPLEX Technologies Home"
           >
-            <img
-              src="https://res.cloudinary.com/fcxahwnk/image/upload/v1785937575/NEW_LOGO_mdbkmo.png"
-              alt="AKIPLEX Technologies Logo"
-              width={32}
-              height={32}
-              className="w-8 h-8 object-contain rounded-lg shrink-0"
-            />
-            <span className="font-heading font-bold text-base sm:text-lg tracking-tight text-[#F8FAFC] whitespace-nowrap">
-              AKIPLEX
-            </span>
+            <BrandLogo variant="header" />
           </button>
 
           {/* Zone 2: Clean Typography Nav Links */}
@@ -97,7 +89,7 @@ export const Header: React.FC<HeaderProps> = ({
                 key={link.sectionId}
                 type="button"
                 onClick={() => handleSectionClick(link.sectionId)}
-                className="relative text-sm font-medium text-[#94A3B8] hover:text-[#F8FAFC] transition-colors whitespace-nowrap shrink-0 py-1 after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-[1.5px] after:bg-[#A3E635] hover:after:w-full after:transition-all after:duration-200"
+                className="relative text-sm font-medium text-[#CBD5E1] hover:text-[#F8FAFC] transition-colors whitespace-nowrap shrink-0 py-1 after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-[1.5px] after:bg-[#A3E635] hover:after:w-full after:transition-all after:duration-200"
               >
                 {link.label}
               </button>
@@ -146,7 +138,7 @@ export const Header: React.FC<HeaderProps> = ({
                   className="w-full text-left px-4 min-h-[44px] rounded-xl text-sm font-medium text-[#F8FAFC] hover:bg-white/[0.05] hover:text-[#A3E635] flex items-center justify-between transition-colors"
                 >
                   <span>{link.label}</span>
-                  <ArrowRight className="w-4 h-4 text-[#94A3B8]" aria-hidden="true" />
+                  <ArrowRight className="w-4 h-4 text-[#CBD5E1]" aria-hidden="true" />
                 </button>
               ))}
             </nav>

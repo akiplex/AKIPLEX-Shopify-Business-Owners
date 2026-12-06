@@ -38,7 +38,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
       >
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-2.5 rounded-xl bg-[#0B0F17] border border-white/[0.08] text-[#94A3B8] hover:text-[#F8FAFC] transition-colors"
+          className="absolute top-4 right-4 p-2.5 rounded-xl bg-[#0B0F17] border border-white/[0.08] text-[#CBD5E1] hover:text-[#F8FAFC] transition-colors"
           aria-label="Close service details"
         >
           <X className="w-4 h-4" />
@@ -51,14 +51,14 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
           <h3 id="service-modal-title" className="text-2xl font-bold text-[#F8FAFC]">
             {service.title}
           </h3>
-          <p className="text-sm text-[#94A3B8] leading-relaxed">
+          <p className="text-sm text-[#CBD5E1] leading-relaxed">
             {service.fullDesc}
           </p>
         </div>
 
         <div className="grid grid-cols-2 gap-4 p-4 rounded-xl bg-[#0B0F17] border border-white/[0.08]">
           <div className="space-y-1">
-            <div className="flex items-center gap-1.5 text-xs text-[#94A3B8]">
+            <div className="flex items-center gap-1.5 text-xs text-[#CBD5E1]">
               <Tag className="w-3.5 h-3.5 text-[#A3E635]" />
               <span>Starting Investment</span>
             </div>
@@ -67,7 +67,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
             </div>
           </div>
           <div className="space-y-1">
-            <div className="flex items-center gap-1.5 text-xs text-[#94A3B8]">
+            <div className="flex items-center gap-1.5 text-xs text-[#CBD5E1]">
               <Clock className="w-3.5 h-3.5 text-[#34D399]" />
               <span>Estimated Timeline</span>
             </div>
@@ -83,7 +83,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
           </h4>
           <ul className="space-y-2.5">
             {service.features.map((feature, idx) => (
-              <li key={idx} className="flex items-start gap-2.5 text-sm text-[#94A3B8]">
+              <li key={idx} className="flex items-start gap-2.5 text-sm text-[#CBD5E1]">
                 <CheckCircle2 className="w-4 h-4 text-[#A3E635] shrink-0 mt-0.5" />
                 <span>{feature}</span>
               </li>
@@ -92,7 +92,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
         </div>
 
         <div className="space-y-2">
-          <h4 className="text-xs font-medium text-[#94A3B8]">
+          <h4 className="text-xs font-medium text-[#CBD5E1]">
             Tools & Platforms
           </h4>
           <div className="flex flex-wrap items-center gap-2 text-xs text-[#F8FAFC]">
@@ -100,7 +100,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
               <React.Fragment key={idx}>
                 <span>{item}</span>
                 {idx < service.techStack.length - 1 && (
-                  <span className="text-[#94A3B8]/50" aria-hidden="true">·</span>
+                  <span className="text-[#94A3B8]" aria-hidden="true">·</span>
                 )}
               </React.Fragment>
             ))}

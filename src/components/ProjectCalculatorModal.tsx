@@ -76,7 +76,7 @@ export const ProjectCalculatorModal: React.FC<ProjectCalculatorProps> = ({
           <h2 className="font-heading text-xl md:text-2xl font-bold text-[#F8FAFC]">
             Shopify Project Cost &amp; Timeline Estimator
           </h2>
-          <p className="text-xs md:text-sm text-[#94A3B8]">
+          <p className="text-xs md:text-sm text-[#CBD5E1]">
             Select your store requirements to preview an honest investment range
           </p>
         </div>
@@ -87,7 +87,7 @@ export const ProjectCalculatorModal: React.FC<ProjectCalculatorProps> = ({
         <div className="lg:col-span-2 space-y-6">
           {/* 1. Project Type */}
           <div className="space-y-3">
-            <label className="text-xs font-semibold uppercase tracking-wider text-[#94A3B8]">
+            <label className="text-xs font-semibold uppercase tracking-wider text-[#CBD5E1]">
               1. Store Scope
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -115,7 +115,7 @@ export const ProjectCalculatorModal: React.FC<ProjectCalculatorProps> = ({
 
           {/* 2. Catalog & Traffic Scale */}
           <div className="space-y-3">
-            <label className="text-xs font-semibold uppercase tracking-wider text-[#94A3B8]">
+            <label className="text-xs font-semibold uppercase tracking-wider text-[#CBD5E1]">
               2. Store Size &amp; Catalog Complexity
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -135,7 +135,7 @@ export const ProjectCalculatorModal: React.FC<ProjectCalculatorProps> = ({
                   }`}
                 >
                   <div className="text-xs font-bold mb-1">{c.label}</div>
-                  <div className="text-[11px] text-[#94A3B8] leading-snug">
+                  <div className="text-[11px] text-[#CBD5E1] leading-snug">
                     {c.desc}
                   </div>
                 </button>
@@ -151,7 +151,7 @@ export const ProjectCalculatorModal: React.FC<ProjectCalculatorProps> = ({
                   <Sparkles className="w-4 h-4 text-[#A3E635]" />
                   Klaviyo &amp; Shopify SEO
                 </div>
-                <div className="text-[11px] text-[#94A3B8] mt-0.5">
+                <div className="text-[11px] text-[#CBD5E1] mt-0.5">
                   Abandoned cart flows, welcome emails, metadata
                 </div>
               </div>
@@ -193,7 +193,7 @@ export const ProjectCalculatorModal: React.FC<ProjectCalculatorProps> = ({
         <div className="p-6 md:p-7 rounded-2xl bg-[#0B0F17] text-[#F8FAFC] border border-white/[0.08] flex flex-col justify-between space-y-6">
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs uppercase font-semibold text-[#94A3B8] tracking-wider">
+              <span className="text-xs uppercase font-semibold text-[#CBD5E1] tracking-wider">
                 Estimated Investment
               </span>
               <span className="text-[11px] font-semibold text-[#34D399]">
@@ -205,12 +205,12 @@ export const ProjectCalculatorModal: React.FC<ProjectCalculatorProps> = ({
               <div className="font-heading text-3xl font-extrabold text-[#A3E635] tracking-tight">
                 ${estimatedMin.toLocaleString()} - ${estimatedMax.toLocaleString()}
               </div>
-              <p className="text-xs text-[#94A3B8] mt-1.5 leading-relaxed">
+              <p className="text-xs text-[#CBD5E1] mt-1.5 leading-relaxed">
                 Includes full Shopify setup, mobile optimization, QA testing, and post-launch support.
               </p>
             </div>
 
-            <div className="pt-4 border-t border-white/[0.08] space-y-2.5 text-xs text-[#94A3B8]">
+            <div className="pt-4 border-t border-white/[0.08] space-y-2.5 text-xs text-[#CBD5E1]">
               <div className="flex justify-between">
                 <span>Estimated Timeline:</span>
                 <span className="font-semibold text-[#F8FAFC]">{baseWeeks} to {baseWeeks + 1} Weeks</span>
@@ -221,7 +221,7 @@ export const ProjectCalculatorModal: React.FC<ProjectCalculatorProps> = ({
               </div>
               <div className="flex justify-between">
                 <span>Lead Developer:</span>
-                <span className="font-semibold text-[#F8FAFC]">Akinpelu Samson</span>
+                <span className="font-semibold text-[#F8FAFC]">Samson A.</span>
               </div>
             </div>
           </div>
@@ -235,7 +235,7 @@ export const ProjectCalculatorModal: React.FC<ProjectCalculatorProps> = ({
               <Send className="w-4 h-4 text-[#0B0F17]" />
               Send Estimate &amp; Request Audit
             </button>
-            <p className="text-[11px] text-center text-[#94A3B8]">
+            <p className="text-[11px] text-center text-[#CBD5E1]">
               No obligation. I reply within 2 hours with a clear plan.
             </p>
           </div>

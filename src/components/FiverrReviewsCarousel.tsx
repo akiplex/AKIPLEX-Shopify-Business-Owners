@@ -89,7 +89,7 @@ export const FiverrReviewsCarousel: React.FC<FiverrReviewsCarouselProps> = ({ re
 
       {/* Controls + Mobile Swipe Hint */}
       <div className="flex items-center justify-between gap-4">
-        <span className="text-xs text-[#94A3B8]">
+        <span className="text-xs text-[#CBD5E1]">
           Hover to pause · Swipe to browse all {reviews.length} reviews
         </span>
 

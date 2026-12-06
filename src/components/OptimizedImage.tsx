@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 
 interface OptimizedImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   src: string;
+  srcSet?: string;
+  sizes?: string;
   alt: string;
   fallbackTitle?: string;
   className?: string;
@@ -14,6 +16,8 @@ interface OptimizedImageProps extends React.ImgHTMLAttributes<HTMLImageElement> 
 
 export const OptimizedImage: React.FC<OptimizedImageProps> = ({
   src,
+  srcSet,
+  sizes,
   alt,
   fallbackTitle,
   className = '',
@@ -65,11 +69,14 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
       ) : (
         <img
           src={src}
+          srcSet={srcSet}
+          sizes={sizes}
           alt={alt}
           width={width}
           height={height}
           loading={priority ? 'eager' : 'lazy'}
           decoding="async"
+          fetchPriority={priority ? 'high' : 'auto'}
           referrerPolicy="no-referrer"
           onLoad={() => setIsLoaded(true)}
           onError={() => {

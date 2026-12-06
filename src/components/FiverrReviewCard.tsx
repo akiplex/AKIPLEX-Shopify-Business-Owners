@@ -39,7 +39,7 @@ export const FiverrReviewCard: React.FC<FiverrReviewCardProps> = ({
             “{review.quote}”
           </blockquote>
           {review.translation && (
-            <p className="text-xs text-[#94A3B8] italic leading-relaxed">
+            <p className="text-xs text-[#CBD5E1] italic leading-relaxed">
               {review.translation}
             </p>
           )}
@@ -52,7 +52,7 @@ export const FiverrReviewCard: React.FC<FiverrReviewCardProps> = ({
           <span className="text-sm font-semibold text-[#F8FAFC]">
             {review.username}
           </span>
-          <span className="text-xs text-[#94A3B8] inline-flex items-center gap-1.5">
+          <span className="text-xs text-[#CBD5E1] inline-flex items-center gap-1.5">
             <span aria-hidden="true">{review.countryFlag}</span>
             <span>{review.country}</span>
           </span>

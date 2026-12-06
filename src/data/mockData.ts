@@ -262,7 +262,7 @@ export const PORTFOLIO_DATA: CaseStudy[] = [
     title: 'Shopfluence – Beauty & Cosmetics Shopify Store',
     category: 'Shopify Stores',
     imageUrl:
-      'https://fiverr-res.cloudinary.com/image/upload/f_auto,q_auto,t_portfolio_project_large/v1/attachments/project_item/attachment/e5d47fb2c5d62c19e73e394e947fd039-1773792935448/MOCKUP.png',
+      'https://fiverr-res.cloudinary.com/image/upload/f_auto,q_auto,t_portfolio_project_large,w_700/v1/attachments/project_item/attachment/e5d47fb2c5d62c19e73e394e947fd039-1773792935448/MOCKUP.png',
     summary:
       'A modern, sales-focused Shopify store for a beauty and cosmetics brand, with an elegant layout, optimized product pages and on-page SEO.',
     services: [
@@ -280,7 +280,7 @@ export const PORTFOLIO_DATA: CaseStudy[] = [
     title: 'Siaratech – Smart Electronics Shopify Store',
     category: 'Shopify Stores',
     imageUrl:
-      'https://fiverr-res.cloudinary.com/image/upload/f_auto,q_auto,t_portfolio_project_large/v1/attachments/project_item/attachment/ba5a2d220374f9e0098b85ca59e88548-1773793477181/mockup.png',
+      'https://fiverr-res.cloudinary.com/image/upload/f_auto,q_auto,t_portfolio_project_large,w_700/v1/attachments/project_item/attachment/ba5a2d220374f9e0098b85ca59e88548-1773793477181/mockup.png',
     summary:
       'A sleek, tech-inspired store for a smart electronics brand, built for easy product discovery, clear specs and a smooth path to checkout.',
     services: [
@@ -298,7 +298,7 @@ export const PORTFOLIO_DATA: CaseStudy[] = [
     title: 'SlimFit Coffee Tea World – Premium Store Redesign',
     category: 'Shopify Stores',
     imageUrl:
-      'https://fiverr-res.cloudinary.com/image/upload/f_auto,q_auto,t_portfolio_project_large/v1/attachments/project_item/attachment/2c35deb1d3d5ddd36225662daa597d41-1780871701846/new%20design.png',
+      'https://fiverr-res.cloudinary.com/image/upload/f_auto,q_auto,t_portfolio_project_large,w_700/v1/attachments/project_item/attachment/2c35deb1d3d5ddd36225662daa597d41-1780871701846/new%20design.png',
     summary:
       'Redesigned the store on a premium Shopify theme for a cleaner, faster, conversion-focused experience with better navigation and mobile layout.',
     services: [
@@ -316,7 +316,7 @@ export const PORTFOLIO_DATA: CaseStudy[] = [
     title: 'Fishrod Store – Shopify Marketing & Sales Growth',
     category: 'Marketing & CRO',
     imageUrl:
-      'https://fiverr-res.cloudinary.com/image/upload/f_auto,q_auto,t_portfolio_project_large/v1/attachments/project_item/attachment/32e7d864f9393882ce491c61e4104f49-1773794705004/sales2.jpeg',
+      'https://fiverr-res.cloudinary.com/image/upload/f_auto,q_auto,t_portfolio_project_large,w_700/v1/attachments/project_item/attachment/32e7d864f9393882ce491c61e4104f49-1773794705004/sales2.jpeg',
     summary:
       'Product optimization, page improvements, organic traffic and funnel adjustments for a fishing gear brand. The store began generating consistent sales.',
     services: [
@@ -334,7 +334,7 @@ export const PORTFOLIO_DATA: CaseStudy[] = [
     title: 'Threads and Trinkets – Fashion & Clothing Store',
     category: 'Shopify Stores',
     imageUrl:
-      'https://fiverr-res.cloudinary.com/image/upload/f_auto,q_auto,t_portfolio_project_large/v1/attachments/project_item/attachment/285cad8bcc754f90c9acd026f948cff6-1773793852289/mockup.png',
+      'https://fiverr-res.cloudinary.com/image/upload/f_auto,q_auto,t_portfolio_project_large,w_700/v1/attachments/project_item/attachment/285cad8bcc754f90c9acd026f948cff6-1773793852289/mockup.png',
     summary:
       'A stylish, easy-to-navigate fashion store with organized collections, clear sizing info and a fast mobile shopping experience.',
     services: [
@@ -352,7 +352,7 @@ export const PORTFOLIO_DATA: CaseStudy[] = [
     title: 'Business Growth Blueprint – Online Course (LearnWorlds)',
     category: 'Online Courses',
     imageUrl:
-      'https://fiverr-res.cloudinary.com/image/upload/f_auto,q_auto,t_portfolio_project_large/v1/attachments/project_item/attachment/da0019d970e196ca66f1e23cd0b6020f-1773794168203/Modern%20Course%20Launch%20Promotion.png',
+      'https://fiverr-res.cloudinary.com/image/upload/f_auto,q_auto,t_portfolio_project_large,w_700/v1/attachments/project_item/attachment/da0019d970e196ca66f1e23cd0b6020f-1773794168203/Modern%20Course%20Launch%20Promotion.png',
     summary:
       'A clean, structured online course platform for entrepreneurs, with organized modules, easy navigation and a consistent brand look.',
     services: [
@@ -370,7 +370,7 @@ export const PORTFOLIO_DATA: CaseStudy[] = [
     title: 'Shopify Payment Gateway Setup – Secure Checkout',
     category: 'Payments',
     imageUrl:
-      'https://fiverr-res.cloudinary.com/image/upload/f_auto,q_auto,t_portfolio_project_large/v1/attachments/project_item/attachment/5fc211b6fbcf8f471d50c4f5d0fcfefb-1773794954422/Shopify%20payment.JPG',
+      'https://fiverr-res.cloudinary.com/image/upload/f_auto,q_auto,t_portfolio_project_large,w_700/v1/attachments/project_item/attachment/5fc211b6fbcf8f471d50c4f5d0fcfefb-1773794954422/Shopify%20payment.JPG',
     summary:
       'Configured and tested secure payment providers for a Shopify store so customers can check out smoothly, with fewer abandoned carts.',
     services: [
@@ -387,7 +387,7 @@ export const PORTFOLIO_DATA: CaseStudy[] = [
     title: 'SOMI – Premium Skincare & Haircare Store',
     category: 'Shopify Stores',
     imageUrl:
-      'https://fiverr-res.cloudinary.com/image/upload/f_auto,q_auto,t_portfolio_project_large/v1/attachments/project_item/attachment/ff8793bb8f90ed4bb41503ec1a17bc50-1793704627537/portfolio.png',
+      'https://fiverr-res.cloudinary.com/image/upload/f_auto,q_auto,t_portfolio_project_large,w_700/v1/attachments/project_item/attachment/ff8793bb8f90ed4bb41503ec1a17bc50-1793704627537/portfolio.png',
     summary:
       'Built from the ground up on the Shopify Origin theme with a soft pink, warm white and deep berry palette, plus brand trust sections.',
     services: [
@@ -616,7 +616,7 @@ export const FAQ_DATA: FAQItem[] = [
     id: 'faq-about-akiplex',
     question: 'What is Akiplex Technologies?',
     answer:
-      'Akiplex Technologies is a digital growth and ecommerce solutions company founded by Akinpelu Samson. We help businesses build, optimize, and scale their online presence through Shopify development, conversion optimization, digital marketing, automation, and technology solutions.',
+      'Akiplex Technologies is a digital growth and ecommerce solutions company founded by Samson A. We help businesses build, optimize, and scale their online presence through Shopify development, conversion optimization, digital marketing, automation, and technology solutions.',
     category: 'About',
     coreShopify: false,
   },
@@ -672,7 +672,7 @@ export const FAQ_DATA: FAQItem[] = [
     id: 'faq-founder',
     question: 'Who founded Akiplex Technologies?',
     answer:
-      'Akiplex Technologies was founded by Akinpelu Samson, a Shopify developer, Shopify Partner, and ecommerce growth strategist focused on helping businesses build stronger digital experiences and grow online.',
+      'Akiplex Technologies was founded by Samson A., Founder & CEO, AKIPLEX Technologies, a Shopify developer, Shopify Partner, and ecommerce growth strategist focused on helping businesses build stronger digital experiences and grow online.',
     category: 'Leadership',
     coreShopify: false,
   },

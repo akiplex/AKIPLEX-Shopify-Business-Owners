@@ -3,13 +3,13 @@ import { SeoMetaData } from '../types';
 export const DEFAULT_SEO: SeoMetaData = {
   title: 'AKIPLEX Technologies | Shopify Developer & Ecommerce Growth Agency',
   description:
-    'AKIPLEX Technologies by Akinpelu Samson — Shopify Partner & Developer building fast, conversion-focused Shopify stores, technical SEO, and email automation for ecommerce brands worldwide.',
+    'AKIPLEX Technologies by Samson A. — Founder & CEO, AKIPLEX Technologies, building fast, conversion-focused Shopify stores, technical SEO, and email automation for ecommerce brands worldwide.',
   keywords:
-    'AKIPLEX Technologies, Akinpelu Samson, Shopify Developer, Shopify Partner, Shopify Store Design, Conversion Rate Optimization, Shopify SEO, Klaviyo Automation, Ecommerce Growth',
+    'AKIPLEX Technologies, Samson A., Founder & CEO, Shopify Developer, Shopify Partner, Shopify Store Design, Conversion Rate Optimization, Shopify SEO, Klaviyo Automation, Ecommerce Growth',
   ogTitle: 'AKIPLEX Technologies | Shopify Developer & Ecommerce Growth Agency',
   ogDescription:
     'Shopify stores that turn clicks into revenue. Conversion, speed, SEO, and automation for ecommerce brands worldwide.',
-  ogImage: 'https://res.cloudinary.com/fcxahwnk/image/upload/v1785937575/NEW_LOGO_mdbkmo.png',
+  ogImage: 'https://res.cloudinary.com/fcxahwnk/image/upload/f_auto,q_auto,w_600/v1785937575/NEW_LOGO_mdbkmo.png',
   canonicalUrl: 'https://akiplextechnologies.com/',
   schemaType: 'Organization',
 };
@@ -84,15 +84,15 @@ export function updateSeoTags(metadata: SeoMetaData) {
     name: 'AKIPLEX Technologies',
     founder: {
       '@type': 'Person',
-      name: 'Akinpelu Samson',
-      jobTitle: 'Founder & Shopify Developer',
+      name: 'Samson A.',
+      jobTitle: 'Founder & CEO, AKIPLEX Technologies',
     },
     url: metadata.canonicalUrl,
-    logo: 'https://res.cloudinary.com/fcxahwnk/image/upload/v1785937575/NEW_LOGO_mdbkmo.png',
+    logo: 'https://res.cloudinary.com/fcxahwnk/image/upload/f_auto,q_auto,w_160/v1785937575/NEW_LOGO_mdbkmo.png',
     description: metadata.description,
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: '+2349036066672',
+      telephone: '+15793029215',
       contactType: 'customer service',
       email: 'akiplextechnologies@gmail.com',
       alternateEmail: 'samson@hotdeal.space',

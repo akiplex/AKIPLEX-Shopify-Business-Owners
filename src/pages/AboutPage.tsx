@@ -13,6 +13,12 @@ import {
   Instagram,
 } from 'lucide-react';
 import { OptimizedImage } from '../components/OptimizedImage';
+import {
+  FOUNDER_BANNER_URL,
+  FOUNDER_BANNER_SRCSET,
+  FOUNDER_PORTRAIT_URL,
+  FOUNDER_PORTRAIT_SRCSET,
+} from '../constants/site';
 
 interface AboutPageProps {
   onNavigate: (page: PageRoute) => void;
@@ -69,9 +75,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
     <div className="pt-12 pb-20 space-y-16">
       <SeoHead
         metadata={{
-          title: 'About Akinpelu Samson | Founder & Shopify Developer at AKIPLEX Technologies',
+          title: 'About Samson A. | Founder & CEO, AKIPLEX Technologies',
           description:
-            'Akinpelu Samson is the Founder & Shopify Developer at AKIPLEX Technologies, specializing in Shopify development, conversion optimization, and ecommerce growth.',
+            'Samson A. is the Founder & CEO, AKIPLEX Technologies, specializing in Shopify development, conversion optimization, and ecommerce growth.',
           canonicalUrl: 'https://akiplextechnologies.com/about',
         }}
       />
@@ -80,8 +86,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <div className="relative rounded-2xl overflow-hidden border border-white/[0.08] bg-[#121826] min-h-[360px] sm:min-h-[440px] flex flex-col justify-end p-6 sm:p-10">
           <OptimizedImage
-            src="https://res.cloudinary.com/fcxahwnk/image/upload/v1787147994/profile_pic_long_bjsp6s.jpg"
+            src={FOUNDER_BANNER_URL}
+            srcSet={FOUNDER_BANNER_SRCSET}
+            sizes="(max-width: 768px) 95vw, 1200px"
             alt="AKIPLEX Technologies Cover Photo Banner"
+            width={1200}
+            height={440}
             priority
             className="absolute inset-0 w-full h-full object-cover object-top opacity-80"
           />
@@ -94,8 +104,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 <h1 className="text-2xl sm:text-4xl font-extrabold text-[#F8FAFC]">
                   AKIPLEX Technologies
                 </h1>
-                <p className="text-sm text-[#94A3B8]">
-                  Founded by Akinpelu Samson
+                <p className="text-sm text-[#CBD5E1]">
+                  Founded by Samson A.
                 </p>
               </div>
 
@@ -142,18 +152,20 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               />
               <div className="relative w-full rounded-2xl overflow-hidden border border-white/[0.08] bg-[#121826] p-5 flex flex-col items-center">
                 <OptimizedImage
-                  src="https://res.cloudinary.com/fcxahwnk/image/upload/v1787148002/profile_pic_short_jv0wv1.png"
-                  alt="Akinpelu Samson — Founder & Shopify Developer at AKIPLEX Technologies"
+                  src={FOUNDER_PORTRAIT_URL}
+                  srcSet={FOUNDER_PORTRAIT_SRCSET}
+                  sizes="(max-width: 640px) 280px, 340px"
+                  alt="Samson A. — Founder & CEO, AKIPLEX Technologies"
                   width={340}
                   height={400}
                   className="w-full h-[380px] object-contain object-top rounded-xl"
                 />
                 <div className="pt-5 text-center">
                   <div className="font-heading font-bold text-lg text-[#F8FAFC]">
-                    Akinpelu Samson
+                    Samson A.
                   </div>
                   <div className="text-xs text-[#A3E635] font-medium mt-0.5">
-                    Founder & Shopify Developer · @akiplex
+                    Founder &amp; CEO, AKIPLEX Technologies · @akiplex
                   </div>
                 </div>
               </div>
@@ -165,18 +177,18 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               About Me
             </p>
             <h2 className="text-3xl sm:text-4xl font-bold text-[#F8FAFC]">
-              Hi, I’m Akinpelu Samson.
+              Hi, I’m Samson A.
             </h2>
             <p className="text-base font-medium text-[#A3E635] leading-relaxed">
-              I’m the Founder & CEO of AKIPLEX Technologies, a digital growth and ecommerce solutions company dedicated to helping businesses build, optimize, and scale successful online brands.
+              I’m the Founder &amp; CEO, AKIPLEX Technologies, a digital growth and ecommerce solutions company dedicated to helping businesses build, optimize, and scale successful online brands.
             </p>
-            <p className="text-sm sm:text-base text-[#94A3B8] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
               My focus is turning ideas into high-performing Shopify stores that not only look trustworthy but also deliver measurable business results. I specialize in Shopify development, ecommerce growth strategy, conversion optimization, digital marketing, and business automation.
             </p>
-            <p className="text-sm sm:text-base text-[#94A3B8] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
               Over the years, I have worked with businesses across different industries, providing tailored solutions that improve user experience, strengthen brand credibility, and unlock practical growth opportunities.
             </p>
-            <p className="text-sm sm:text-base text-[#94A3B8] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
               At AKIPLEX Technologies, I believe that a great website is more than just good design—it should be a reliable business asset. Business growth should be honest, practical and sustainable.
             </p>
           </div>
@@ -192,7 +204,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             <h2 className="text-2xl sm:text-3xl font-bold text-[#F8FAFC]">
               What I Do
             </h2>
-            <p className="text-sm text-[#94A3B8]">
+            <p className="text-sm text-[#CBD5E1]">
               I help businesses and entrepreneurs with:
             </p>
           </div>
@@ -220,7 +232,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               <span>Methodology</span>
             </div>
             <h2 className="text-3xl font-bold text-[#F8FAFC]">My Approach</h2>
-            <p className="text-sm text-[#94A3B8] leading-relaxed">
+            <p className="text-sm text-[#CBD5E1] leading-relaxed">
               Every business has unique goals, challenges, and opportunities. I take time to understand your store, customers, and objectives before recommending a solution.
             </p>
           </div>
@@ -233,7 +245,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               >
                 <div className="text-2xl font-bold text-[#A3E635] tabular-nums">{pr.num}</div>
                 <h3 className="font-bold text-base text-[#F8FAFC]">{pr.title}</h3>
-                <p className="text-sm text-[#94A3B8] leading-relaxed">{pr.desc}</p>
+                <p className="text-sm text-[#CBD5E1] leading-relaxed">{pr.desc}</p>
               </div>
             ))}
           </div>
@@ -246,7 +258,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               <TrendingUp className="w-5 h-5" aria-hidden="true" />
             </div>
             <h3 className="text-2xl font-bold text-[#F8FAFC]">My Mission</h3>
-            <p className="text-sm text-[#94A3B8] leading-relaxed">
+            <p className="text-sm text-[#CBD5E1] leading-relaxed">
               My mission is to help ecommerce businesses grow with clean Shopify development, honest strategy, and practical optimization. I aim to help brands build trustworthy storefronts, improve customer journeys, and create lasting revenue foundations.
             </p>
           </div>
@@ -256,7 +268,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               <ShieldCheck className="w-5 h-5" aria-hidden="true" />
             </div>
             <h3 className="text-2xl font-bold text-[#F8FAFC]">Why Work With Me</h3>
-            <p className="text-sm text-[#94A3B8]">
+            <p className="text-sm text-[#CBD5E1]">
               When we work together, you can expect:
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
@@ -274,7 +286,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         <div className="p-8 sm:p-10 rounded-2xl bg-[#121826] border border-white/[0.08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div className="space-y-2 max-w-xl">
             <h3 className="text-2xl font-bold text-[#F8FAFC]">Beyond the Work</h3>
-            <p className="text-sm text-[#94A3B8] leading-relaxed">
+            <p className="text-sm text-[#CBD5E1] leading-relaxed">
               Whether you are launching your first Shopify store or optimizing an established brand, I am ready to review your store and show you practical next steps.
             </p>
           </div>

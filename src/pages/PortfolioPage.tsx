@@ -4,6 +4,7 @@ import { PageRoute, CaseStudy, PortfolioCategory } from '../types';
 import { OptimizedImage } from '../components/OptimizedImage';
 import { SeoHead } from '../components/SeoHead';
 import { FiverrReviewCard } from '../components/FiverrReviewCard';
+import { buildCloudinarySrcSet } from '../constants/site';
 import { ArrowRight, ExternalLink, Star, CheckCircle2 } from 'lucide-react';
 
 interface PortfolioPageProps {
@@ -38,7 +39,7 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
         metadata={{
           title: 'Fiverr Portfolio & Client Reviews | AKIPLEX Technologies',
           description:
-            'Explore real Shopify stores, CRO & marketing growth, payment gateway setups, and online course builds delivered via Fiverr by Akinpelu Samson.',
+            'Explore real Shopify stores, CRO & marketing growth, payment gateway setups, and online course builds delivered via Fiverr by Samson A.',
           canonicalUrl: 'https://akiplextechnologies.com/portfolio',
         }}
       />
@@ -52,7 +53,7 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
           <h1 className="font-heading text-3xl sm:text-5xl font-extrabold text-[#F8FAFC] tracking-tight">
             Projects Delivered via Fiverr
           </h1>
-          <p className="text-base text-[#94A3B8] leading-relaxed">
+          <p className="text-base text-[#CBD5E1] leading-relaxed">
             Real Shopify stores, conversion optimization, marketing funnels, online courses, and payment gateway integrations completed for clients worldwide.
           </p>
 
@@ -72,7 +73,7 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
                 className={`px-4 py-2 rounded-xl text-xs font-semibold transition-colors ${
                   categoryFilter === tab
                     ? 'bg-[#A3E635] text-[#0B0F17]'
-                    : 'bg-[#121826] text-[#94A3B8] hover:text-[#F8FAFC] border border-white/[0.08]'
+                    : 'bg-[#121826] text-[#CBD5E1] hover:text-[#F8FAFC] border border-white/[0.08]'
                 }`}
               >
                 {tab}
@@ -98,10 +99,12 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
                 >
                   <OptimizedImage
                     src={study.imageUrl}
+                    srcSet={buildCloudinarySrcSet(study.imageUrl, [400, 700, 1000])}
+                    sizes="(max-width: 768px) 92vw, 560px"
                     alt={study.title}
                     fallbackTitle={study.title}
-                    width={800}
-                    height={500}
+                    width={700}
+                    height={438}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                   <span className="absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#0B0F17]/85 backdrop-blur-md border border-[#34D399]/30 text-[11px] font-semibold text-[#34D399]">
@@ -122,13 +125,13 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
                   </h2>
 
                   {/* 2-line Summary */}
-                  <p className="text-sm text-[#94A3B8] leading-relaxed line-clamp-2">
+                  <p className="text-sm text-[#CBD5E1] leading-relaxed line-clamp-2">
                     {study.summary}
                   </p>
 
                   {/* Services Chips */}
                   <div className="space-y-1.5 pt-1">
-                    <div className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8]">
+                    <div className="text-[11px] font-semibold uppercase tracking-wider text-[#CBD5E1]">
                       Services
                     </div>
                     <div className="flex flex-wrap gap-1.5">
@@ -160,7 +163,7 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
                   href={study.fiverrUrl || 'https://www.fiverr.com/akinpelu_segunn'}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs font-medium text-[#94A3B8] hover:text-[#34D399] inline-flex items-center gap-1 transition-colors"
+                  className="text-xs font-medium text-[#CBD5E1] hover:text-[#34D399] inline-flex items-center gap-1 transition-colors"
                 >
                   <span>Fiverr Profile</span>
                   <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -212,7 +215,7 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
         <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#F8FAFC]">
           Having Issues with Store sales, Slow Store speed or Gateway ?
         </h2>
-        <p className="text-sm text-[#94A3B8] max-w-xl mx-auto">
+        <p className="text-sm text-[#CBD5E1] max-w-xl mx-auto">
           Request a free store audit and I will show you what to fix first.
         </p>
         <button

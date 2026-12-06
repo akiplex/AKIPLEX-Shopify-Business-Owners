@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import {
   Mail,
   Phone,
@@ -13,8 +13,14 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 import { ContactFormData, CompressionResult } from '../types';
-import { ImageCompressorTool } from '../components/ImageCompressorTool';
 import { SeoHead } from '../components/SeoHead';
+import { WHATSAPP_NUMBER_DISPLAY, WHATSAPP_NUMBER_E164, WHATSAPP_URL } from '../constants/site';
+
+const ImageCompressorTool = lazy(() =>
+  import('../components/ImageCompressorTool').then((m) => ({
+    default: m.ImageCompressorTool,
+  }))
+);
 
 interface ContactPageProps {
   prefilledService?: string;
@@ -89,9 +95,9 @@ export const ContactPage: React.FC<ContactPageProps> = ({
     <div className="pt-28 sm:pt-32 pb-20 max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
       <SeoHead
         metadata={{
-          title: 'Contact Akinpelu Samson | AKIPLEX Technologies',
+          title: 'Contact Samson A. | AKIPLEX Technologies',
           description:
-            'Book a free Shopify store audit or request a custom Shopify development, CRO, SEO, or automation quote from Akinpelu Samson.',
+            'Book a free Shopify store audit or request a custom Shopify development, CRO, SEO, or automation quote from Samson A.',
           canonicalUrl: 'https://akiplextechnologies.com/contact',
           schemaType: 'ContactPage',
         }}
@@ -105,7 +111,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
         <h1 className="font-heading text-3xl sm:text-5xl font-extrabold text-[#F8FAFC] tracking-tight">
           Let’s Grow Your Shopify Store
         </h1>
-        <p className="text-sm sm:text-base text-[#94A3B8] leading-relaxed">
+        <p className="text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
           Have a project vision? Send us a message and We will respond in less than 2 hours.
         </p>
       </div>
@@ -121,13 +127,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               <h2 className="font-heading text-2xl font-bold text-[#F8FAFC]">
                 Message Received
               </h2>
-              <p className="text-sm text-[#94A3B8] max-w-md mx-auto leading-relaxed">
+              <p className="text-sm text-[#CBD5E1] max-w-md mx-auto leading-relaxed">
                 Thank you, <strong className="text-[#A3E635]">{formData.fullName}</strong>. I have received your request and will reply to{' '}
                 <strong className="text-[#F8FAFC]">{formData.email}</strong> within 2 hours.
               </p>
 
               {formData.attachment && (
-                <div className="p-4 rounded-xl bg-[#0B0F17] border border-white/[0.08] text-xs text-[#94A3B8] inline-block text-left">
+                <div className="p-4 rounded-xl bg-[#0B0F17] border border-white/[0.08] text-xs text-[#CBD5E1] inline-block text-left">
                   <span className="font-semibold text-[#34D399]">
                     Attached Asset Compressed WebP:
                   </span>{' '}
@@ -137,15 +143,15 @@ export const ContactPage: React.FC<ContactPageProps> = ({
 
               <div className="pt-2 flex flex-wrap justify-center gap-3">
                 <a
-                  href={`https://wa.me/2349036066672?text=${encodeURIComponent(
-                    `Hi Samson, I just submitted a project inquiry (${formData.serviceCategory}) from ${formData.fullName}.`
+                  href={`https://wa.me/15793029215?text=${encodeURIComponent(
+                    `Hi Samson, I found you on the AKIPLEX website and submitted a project inquiry (${formData.serviceCategory}) from ${formData.fullName}.`
                   )}`}
                   target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0F17] text-xs font-bold transition-colors"
+                  rel="noopener"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#22c35e] text-[#0B0F17] text-xs font-bold transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" />
-                  Continue on WhatsApp
+                  Chat on WhatsApp
                 </a>
                 <button
                   type="button"
@@ -183,7 +189,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     onChange={handleChange}
                     placeholder="e.g. Jordan Taylor"
                     required
-                    className="w-full py-3 px-4 rounded-xl bg-[#0B0F17] border border-white/[0.08] text-sm text-[#F8FAFC] placeholder-[#94A3B8]/60 focus:outline-none focus:border-[#A3E635]"
+                    className="w-full py-3 px-4 rounded-xl bg-[#0B0F17] border border-white/[0.08] text-sm text-[#F8FAFC] placeholder-[#94A3B8] focus:outline-none focus:border-[#A3E635]"
                   />
                 </div>
 
@@ -199,7 +205,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     onChange={handleChange}
                     placeholder="you@yourstore.com"
                     required
-                    className="w-full py-3 px-4 rounded-xl bg-[#0B0F17] border border-white/[0.08] text-sm text-[#F8FAFC] placeholder-[#94A3B8]/60 focus:outline-none focus:border-[#A3E635]"
+                    className="w-full py-3 px-4 rounded-xl bg-[#0B0F17] border border-white/[0.08] text-sm text-[#F8FAFC] placeholder-[#94A3B8] focus:outline-none focus:border-[#A3E635]"
                   />
                 </div>
               </div>
@@ -216,7 +222,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     value={formData.company}
                     onChange={handleChange}
                     placeholder="e.g. yourstore.com"
-                    className="w-full py-3 px-4 rounded-xl bg-[#0B0F17] border border-white/[0.08] text-sm text-[#F8FAFC] placeholder-[#94A3B8]/60 focus:outline-none focus:border-[#A3E635]"
+                    className="w-full py-3 px-4 rounded-xl bg-[#0B0F17] border border-white/[0.08] text-sm text-[#F8FAFC] placeholder-[#94A3B8] focus:outline-none focus:border-[#A3E635]"
                   />
                 </div>
 
@@ -296,7 +302,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   rows={4}
                   placeholder="Share your store URL, what is slowing down sales or speed, and what you want to improve..."
                   required
-                  className="w-full py-3 px-4 rounded-xl bg-[#0B0F17] border border-white/[0.08] text-sm text-[#F8FAFC] placeholder-[#94A3B8]/60 focus:outline-none focus:border-[#A3E635]"
+                  className="w-full py-3 px-4 rounded-xl bg-[#0B0F17] border border-white/[0.08] text-sm text-[#F8FAFC] placeholder-[#94A3B8] focus:outline-none focus:border-[#A3E635]"
                 />
               </div>
 
@@ -348,15 +354,23 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                       <button
                         type="button"
                         onClick={() => setShowImageCompressor(false)}
-                        className="text-[#94A3B8] hover:text-[#F8FAFC]"
+                        className="text-[#CBD5E1] hover:text-[#F8FAFC]"
                       >
                         Cancel
                       </button>
                     </div>
-                    <ImageCompressorTool
-                      compact
-                      onCompressed={handleAttachmentCompressed}
-                    />
+                    <Suspense
+                      fallback={
+                        <div className="py-6 text-center text-xs text-[#CBD5E1]">
+                          Loading WebP compressor...
+                        </div>
+                      }
+                    >
+                      <ImageCompressorTool
+                        compact
+                        onCompressed={handleAttachmentCompressed}
+                      />
+                    </Suspense>
                   </div>
                 )}
               </div>
@@ -381,7 +395,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 ) : (
                   <>
                     <Send className="w-4 h-4 text-[#0B0F17]" />
-                    Send Message to Samson
+                    Send Message to Samson A.
                   </>
                 )}
               </button>
@@ -402,9 +416,9 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   <Mail className="w-5 h-5" />
                 </div>
                 <div className="space-y-1.5 min-w-0">
-                  <div className="text-xs font-semibold text-[#94A3B8]">Email Addresses</div>
+                  <div className="text-xs font-semibold text-[#CBD5E1]">Email Addresses</div>
                   <div className="truncate">
-                    <span className="text-[11px] uppercase tracking-wider font-semibold text-[#94A3B8] mr-1.5">Primary:</span>
+                    <span className="text-[11px] uppercase tracking-wider font-semibold text-[#CBD5E1] mr-1.5">Primary:</span>
                     <a
                       href="mailto:akiplextechnologies@gmail.com"
                       className="text-xs font-semibold text-[#A3E635] hover:underline break-all"
@@ -413,7 +427,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     </a>
                   </div>
                   <div className="truncate">
-                    <span className="text-[11px] uppercase tracking-wider font-semibold text-[#94A3B8] mr-1.5">Secondary:</span>
+                    <span className="text-[11px] uppercase tracking-wider font-semibold text-[#CBD5E1] mr-1.5">Secondary:</span>
                     <a
                       href="mailto:samson@hotdeal.space"
                       className="text-xs font-medium text-[#F8FAFC] hover:text-[#A3E635] hover:underline break-all"
@@ -425,22 +439,22 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="p-2.5 rounded-xl bg-[#A3E635]/10 border border-[#A3E635]/20 text-[#A3E635] flex-shrink-0">
+                <div className="p-2.5 rounded-xl bg-[#25D366]/15 border border-[#25D366]/25 text-[#25D366] flex-shrink-0">
                   <Phone className="w-5 h-5" />
                 </div>
-                <div>
-                  <div className="text-xs font-semibold text-[#94A3B8]">Phone &amp; WhatsApp</div>
+                <div className="space-y-2">
+                  <div className="text-xs font-semibold text-[#CBD5E1]">Phone &amp; WhatsApp</div>
                   <a
-                    href="tel:+2349036066672"
-                    className="text-sm font-bold text-[#F8FAFC] hover:text-[#A3E635] transition-colors block mt-0.5"
+                    href={`tel:${WHATSAPP_NUMBER_E164}`}
+                    className="text-sm font-bold text-[#F8FAFC] hover:text-[#A3E635] transition-colors block"
                   >
-                    +2349036066672
+                    {WHATSAPP_NUMBER_DISPLAY}
                   </a>
                   <a
-                    href="https://wa.me/2349036066672"
+                    href={WHATSAPP_URL}
                     target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#34D399] hover:underline mt-1"
+                    rel="noopener"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/35 text-xs font-bold text-[#25D366] transition-colors"
                   >
                     <MessageCircle className="w-3.5 h-3.5" />
                     Chat on WhatsApp
@@ -450,7 +464,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               </div>
             </div>
 
-            <div className="pt-5 border-t border-white/[0.08] space-y-4 text-xs text-[#94A3B8]">
+            <div className="pt-5 border-t border-white/[0.08] space-y-4 text-xs text-[#CBD5E1]">
               <div className="space-y-2">
                 <div className="font-semibold text-[#F8FAFC]">Profiles</div>
                 <div className="flex flex-wrap items-center gap-2">

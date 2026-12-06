@@ -48,8 +48,8 @@ export const AuditModal: React.FC<AuditModalProps> = ({
     setSubmitted(true);
   };
 
-  const whatsappUrl = `https://wa.me/2349036066672?text=${encodeURIComponent(
-    `Hi Samson, I'd like a free Shopify store audit.\nStore URL: ${storeUrl || 'Not shared yet'}\nMain focus: ${challenge}`
+  const whatsappUrl = `https://wa.me/15793029215?text=${encodeURIComponent(
+    `Hi Samson, I found you on the AKIPLEX website and I'd like help with my Shopify store.\nStore URL: ${storeUrl || 'Not shared yet'}\nMain focus: ${challenge}`
   )}`;
 
   const mailtoUrl = `mailto:akiplextechnologies@gmail.com?cc=samson@hotdeal.space&subject=${encodeURIComponent(
@@ -72,7 +72,7 @@ export const AuditModal: React.FC<AuditModalProps> = ({
       >
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-2.5 rounded-xl bg-[#0B0F17] border border-white/[0.08] text-[#94A3B8] hover:text-[#F8FAFC] transition-colors"
+          className="absolute top-4 right-4 p-2.5 rounded-xl bg-[#0B0F17] border border-white/[0.08] text-[#CBD5E1] hover:text-[#F8FAFC] transition-colors"
           aria-label="Close audit request modal"
         >
           <X className="w-4 h-4" />
@@ -87,7 +87,7 @@ export const AuditModal: React.FC<AuditModalProps> = ({
               <h3 id="audit-modal-title" className="text-2xl font-bold text-[#F8FAFC]">
                 Audit Request Received
               </h3>
-              <p className="text-sm text-[#94A3B8] leading-relaxed">
+              <p className="text-sm text-[#CBD5E1] leading-relaxed">
                 Thanks, <strong className="text-[#F8FAFC]">{name}</strong>. I will review{' '}
                 <strong className="text-[#A3E635]">{storeUrl || 'your store details'}</strong> and reply to{' '}
                 <strong className="text-[#F8FAFC]">{email}</strong> within 2 hours with practical first steps.
@@ -97,7 +97,7 @@ export const AuditModal: React.FC<AuditModalProps> = ({
               <a
                 href={whatsappUrl}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener"
                 className="flex-1 py-3 px-4 rounded-xl bg-[#34D399]/15 border border-[#34D399]/30 text-[#34D399] font-semibold text-sm flex items-center justify-center gap-2 hover:bg-[#34D399]/25 transition-colors"
               >
                 <MessageCircle className="w-4 h-4" />
@@ -123,7 +123,7 @@ export const AuditModal: React.FC<AuditModalProps> = ({
               <h3 id="audit-modal-title" className="text-2xl font-bold text-[#F8FAFC]">
                 Get a Free Store Audit
               </h3>
-              <p className="text-sm text-[#94A3B8] leading-relaxed">
+              <p className="text-sm text-[#CBD5E1] leading-relaxed">
                 Share your store URL and main bottleneck. I will personally review your speed, product pages, checkout flow, and SEO—no obligation.
               </p>
             </div>
@@ -141,7 +141,7 @@ export const AuditModal: React.FC<AuditModalProps> = ({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Your name"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0F17] border border-white/[0.08] text-sm text-[#F8FAFC] placeholder-[#94A3B8]/60 focus:border-[#A3E635] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0F17] border border-white/[0.08] text-sm text-[#F8FAFC] placeholder-[#94A3B8] focus:border-[#A3E635] focus:outline-none"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -155,7 +155,7 @@ export const AuditModal: React.FC<AuditModalProps> = ({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@yourstore.com"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0F17] border border-white/[0.08] text-sm text-[#F8FAFC] placeholder-[#94A3B8]/60 focus:border-[#A3E635] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0F17] border border-white/[0.08] text-sm text-[#F8FAFC] placeholder-[#94A3B8] focus:border-[#A3E635] focus:outline-none"
                   />
                 </div>
               </div>
@@ -170,7 +170,7 @@ export const AuditModal: React.FC<AuditModalProps> = ({
                   value={storeUrl}
                   onChange={(e) => setStoreUrl(e.target.value)}
                   placeholder="https://yourstore.com (or 'Launching soon')"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0F17] border border-white/[0.08] text-sm text-[#F8FAFC] placeholder-[#94A3B8]/60 focus:border-[#A3E635] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0F17] border border-white/[0.08] text-sm text-[#F8FAFC] placeholder-[#94A3B8] focus:border-[#A3E635] focus:outline-none"
                 />
               </div>
 
@@ -209,16 +209,16 @@ export const AuditModal: React.FC<AuditModalProps> = ({
               </button>
             </form>
 
-            <div className="pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3 text-xs text-[#94A3B8]">
+            <div className="pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3 text-xs text-[#CBD5E1]">
               <div className="flex items-center gap-3">
                 <a
                   href={whatsappUrl}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener"
                   className="inline-flex items-center gap-1.5 text-[#34D399] hover:underline font-medium"
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
-                  WhatsApp Samson
+                  WhatsApp Samson A.
                 </a>
                 <span aria-hidden="true">·</span>
                 <a

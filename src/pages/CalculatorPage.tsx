@@ -1,7 +1,12 @@
-import React from 'react';
-import { ProjectCalculatorModal } from '../components/ProjectCalculatorModal';
+import React, { Suspense, lazy } from 'react';
 import { PageRoute } from '../types';
 import { SeoHead } from '../components/SeoHead';
+
+const ProjectCalculatorModal = lazy(() =>
+  import('../components/ProjectCalculatorModal').then((m) => ({
+    default: m.ProjectCalculatorModal,
+  }))
+);
 
 interface CalculatorPageProps {
   onNavigate: (page: PageRoute) => void;
@@ -30,15 +35,23 @@ export const CalculatorPage: React.FC<CalculatorPageProps> = ({
         <h1 className="font-heading text-3xl sm:text-5xl font-extrabold text-[#F8FAFC] tracking-tight">
           Estimate Your Shopify Project Investment
         </h1>
-        <p className="text-sm text-[#94A3B8] leading-relaxed">
+        <p className="text-sm text-[#CBD5E1] leading-relaxed">
           Select your store scope, CRO needs, and timeline to get a clear starting budget range before booking your free audit.
         </p>
       </div>
 
-      <ProjectCalculatorModal
-        onRequestQuoteWithEstimate={onRequestQuoteWithEstimate}
-        onNavigate={onNavigate}
-      />
+      <Suspense
+        fallback={
+          <div className="rounded-2xl bg-[#121826] border border-white/[0.08] p-12 text-center text-sm text-[#CBD5E1]">
+            Loading estimator...
+          </div>
+        }
+      >
+        <ProjectCalculatorModal
+          onRequestQuoteWithEstimate={onRequestQuoteWithEstimate}
+          onNavigate={onNavigate}
+        />
+      </Suspense>
     </div>
   );
 };

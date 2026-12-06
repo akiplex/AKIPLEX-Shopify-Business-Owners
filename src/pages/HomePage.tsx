@@ -40,6 +40,13 @@ import { ScrollReveal } from '../components/ScrollReveal';
 import { MagneticButton } from '../components/MagneticButton';
 import { ToolLogo } from '../components/ToolLogos';
 import { FiverrReviewsCarousel } from '../components/FiverrReviewsCarousel';
+import {
+  WHATSAPP_URL,
+  WHATSAPP_NUMBER_DISPLAY,
+  FOUNDER_PORTRAIT_URL,
+  FOUNDER_PORTRAIT_SRCSET,
+  buildCloudinarySrcSet,
+} from '../constants/site';
 
 interface HomePageProps {
   onNavigate: (page: PageRoute) => void;
@@ -57,6 +64,25 @@ export const HomePage: React.FC<HomePageProps> = ({
   // FAQ State (default 6 Shopify questions, expandable to all 15)
   const [openFaq, setOpenFaq] = useState<string>('faq-timeline');
   const [showAllFaqs, setShowAllFaqs] = useState<boolean>(false);
+
+  // Hero visibility observer (pauses hero glow when scrolled off-screen)
+  const heroSectionRef = useRef<HTMLElement>(null);
+  const [isHeroVisible, setIsHeroVisible] = useState<boolean>(true);
+
+  useEffect(() => {
+    const el = heroSectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]) {
+          setIsHeroVisible(entries[0].isIntersecting);
+        }
+      },
+      { threshold: 0.01 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   // Process Timeline Scroll Progress
   const processSectionRef = useRef<HTMLElement>(null);
@@ -139,18 +165,23 @@ export const HomePage: React.FC<HomePageProps> = ({
   };
 
   return (
-    <div className="bg-[#0B0F17] text-[#94A3B8]">
+    <div className="bg-[#0B0F17] text-[#F8FAFC]">
       <SeoHead
         metadata={{
           title: 'AKIPLEX Technologies | Shopify Developer & Ecommerce Growth Agency',
           description:
-            'AKIPLEX Technologies by Akinpelu Samson — Shopify Partner & Developer building fast, conversion-focused Shopify stores, technical SEO, and email automation for ecommerce brands worldwide.',
+            'AKIPLEX Technologies by Samson A. — Founder & CEO, AKIPLEX Technologies, building fast, conversion-focused Shopify stores, technical SEO, and email automation for ecommerce brands worldwide.',
           canonicalUrl: 'https://akiplextechnologies.com/',
         }}
       />
 
       {/* 1. HERO SECTION (Animated square grid + drifting lime/emerald blobs + noise overlay) */}
-      <section className="relative overflow-hidden bg-[#0B0F17] pt-16 pb-20 sm:pt-24 sm:pb-28">
+      <section
+        ref={heroSectionRef}
+        className={`relative overflow-hidden bg-[#0B0F17] pt-16 pb-20 sm:pt-24 sm:pb-28 ${
+          isHeroVisible ? '' : 'hero-paused'
+        }`}
+      >
         {/* Faint Square Grid with Radial Mask */}
         <div className="absolute inset-0 bg-square-grid pointer-events-none" aria-hidden="true" />
 
@@ -167,7 +198,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         {/* Subtle Noise Texture Overlay */}
         <div className="absolute inset-0 bg-noise-overlay pointer-events-none" aria-hidden="true" />
 
-        <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 text-center space-y-8">
+        <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 text-center flex flex-col items-center gap-6 sm:gap-7">
           {/* Availability Badge */}
           <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#121826]/80 backdrop-blur-md border border-white/[0.08] text-xs sm:text-sm font-medium text-[#F8FAFC]">
             <span className="w-2 h-2 rounded-full bg-[#A3E635] animate-pulse shrink-0" aria-hidden="true" />
@@ -183,12 +214,12 @@ export const HomePage: React.FC<HomePageProps> = ({
           </h1>
 
           {/* Subline */}
-          <p className="text-base sm:text-lg text-[#94A3B8] max-w-2xl mx-auto leading-relaxed">
-            I’m <strong className="text-[#F8FAFC] font-semibold">Akinpelu Samson</strong>, founder of AKIPLEX Technologies. I design, speed up, and optimize Shopify stores with conversion-focused UX, technical SEO, and Klaviyo automation for ecommerce brands worldwide.
+          <p className="text-base sm:text-lg text-[#E2E8F0] max-w-2xl mx-auto leading-relaxed">
+            I’m <strong className="text-[#F8FAFC] font-bold">Samson A.</strong>, Founder &amp; CEO, AKIPLEX Technologies. I design, speed up, and optimize Shopify stores with conversion-focused UX, technical SEO, and Klaviyo automation for ecommerce brands worldwide.
           </p>
 
           {/* Hero Action Buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
             <MagneticButton
               type="button"
               onClick={() => onOpenAudit()}
@@ -198,17 +229,27 @@ export const HomePage: React.FC<HomePageProps> = ({
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </MagneticButton>
 
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener"
+              className="w-full sm:w-auto px-6 py-4 rounded-2xl bg-[#25D366]/15 hover:bg-[#25D366]/25 text-[#25D366] font-semibold text-sm border border-[#25D366]/35 inline-flex items-center justify-center gap-2 transition-colors"
+            >
+              <MessageCircle className="w-4 h-4" aria-hidden="true" />
+              <span>Chat on WhatsApp</span>
+            </a>
+
             <button
               type="button"
               onClick={scrollToWork}
-              className="w-full sm:w-auto px-7 py-4 rounded-2xl bg-[#121826] hover:bg-[#182032] text-[#F8FAFC] font-semibold text-sm border border-white/[0.08] hover:border-white/20 inline-flex items-center justify-center gap-2 transition-colors"
+              className="w-full sm:w-auto px-6 py-4 rounded-2xl bg-[#121826] hover:bg-[#182032] text-[#F8FAFC] font-semibold text-sm border border-white/[0.08] hover:border-white/20 inline-flex items-center justify-center gap-2 transition-colors"
             >
               <span>View My Work</span>
             </button>
           </div>
 
           {/* 3 Trust Points */}
-          <div className="pt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm font-medium text-[#94A3B8]">
+          <div className="pt-2 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm font-medium text-[#CBD5E1]">
             <span className="inline-flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-[#A3E635]" aria-hidden="true" />
               Shopify Partner
@@ -246,7 +287,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         aria-label="Platforms and tools I work with"
       >
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 mb-5 text-center">
-          <p className="text-xs font-medium uppercase tracking-widest text-[#94A3B8]">
+          <p className="text-xs font-medium uppercase tracking-widest text-[#CBD5E1]">
             Platforms & tools I build and integrate with
           </p>
         </div>
@@ -280,7 +321,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <h2 className="section-heading text-3xl sm:text-4xl font-bold text-[#F8FAFC]">
                 Good products, but low sales?
               </h2>
-              <p className="text-base text-[#94A3B8] leading-relaxed">
+              <p className="text-base text-[#CBD5E1] leading-relaxed">
                 Most Shopify stores do not have a traffic problem. They leak buyers between the landing page and checkout. Here are the five issues I fix most often.
               </p>
             </div>
@@ -297,7 +338,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     <h3 className="text-xl font-bold text-[#F8FAFC]">
                       {item.problem}
                     </h3>
-                    <p className="text-sm text-[#94A3B8] leading-relaxed">
+                    <p className="text-sm text-[#CBD5E1] leading-relaxed">
                       {item.symptom}
                     </p>
                   </div>
@@ -324,7 +365,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <h3 className="text-xl font-bold text-[#F8FAFC]">
                     Let me inspect your store and point out the exact fixes.
                   </h3>
-                  <p className="text-sm text-[#94A3B8] leading-relaxed">
+                  <p className="text-sm text-[#CBD5E1] leading-relaxed">
                     I will review your speed, product pages, trust signals, and checkout flow, then send you a practical breakdown.
                   </p>
                 </div>
@@ -355,7 +396,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <h2 className="section-heading text-3xl sm:text-4xl font-bold text-[#F8FAFC]">
                   Shopify & Ecommerce Growth Services
                 </h2>
-                <p className="text-base text-[#94A3B8] leading-relaxed">
+                <p className="text-base text-[#CBD5E1] leading-relaxed">
                   Focused, practical services built to improve storefront speed, shopper trust, search visibility, and conversion rate.
                 </p>
               </div>
@@ -380,7 +421,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                       <div className="w-11 h-11 rounded-xl bg-[#A3E635]/10 text-[#A3E635] flex items-center justify-center">
                         {renderServiceIcon(service.iconName)}
                       </div>
-                      <span className="text-xs font-medium text-[#94A3B8]">
+                      <span className="text-xs font-medium text-[#CBD5E1]">
                         {service.category}
                       </span>
                     </div>
@@ -389,13 +430,13 @@ export const HomePage: React.FC<HomePageProps> = ({
                       {service.title}
                     </h3>
 
-                    <p className="text-sm text-[#94A3B8] leading-relaxed">
+                    <p className="text-sm text-[#CBD5E1] leading-relaxed">
                       {service.shortDesc}
                     </p>
                   </div>
 
                   <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between">
-                    <span className="text-xs font-medium text-[#94A3B8] tabular-nums">
+                    <span className="text-xs font-medium text-[#CBD5E1] tabular-nums">
                       {service.startingPrice === 'Custom Quote' ? 'Custom scope' : `From ${service.startingPrice}`}
                     </span>
                     <button
@@ -442,7 +483,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <h2 className="section-heading text-3xl sm:text-4xl font-bold text-[#F8FAFC]">
                 A clear four-step process from audit to launch
               </h2>
-              <p className="text-base text-[#94A3B8] leading-relaxed">
+              <p className="text-base text-[#CBD5E1] leading-relaxed">
                 No guesswork or bloated agency handoffs. You work directly with me from initial store review through post-launch monitoring.
               </p>
             </div>
@@ -484,7 +525,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     <h3 className="text-lg font-bold text-[#F8FAFC]">
                       {item.title}
                     </h3>
-                    <p className="text-sm text-[#94A3B8] leading-relaxed">
+                    <p className="text-sm text-[#CBD5E1] leading-relaxed">
                       {item.description}
                     </p>
                   </div>
@@ -527,11 +568,12 @@ export const HomePage: React.FC<HomePageProps> = ({
 
                 <div className="relative w-full rounded-2xl overflow-hidden border border-white/[0.08] bg-[#0B0F17] p-3">
                   <OptimizedImage
-                    src="https://res.cloudinary.com/fcxahwnk/image/upload/v1787148002/profile_pic_short_jv0wv1.png"
-                    alt="Akinpelu Samson — Founder & Shopify Developer at AKIPLEX Technologies"
+                    src={FOUNDER_PORTRAIT_URL}
+                    srcSet={FOUNDER_PORTRAIT_SRCSET}
+                    sizes="(max-width: 640px) 280px, 320px"
+                    alt="Samson A. — Founder & CEO, AKIPLEX Technologies"
                     width={320}
                     height={360}
-                    priority
                     className="w-full h-[340px] sm:h-[360px] object-contain object-top rounded-xl"
                   />
                 </div>
@@ -545,18 +587,18 @@ export const HomePage: React.FC<HomePageProps> = ({
                   Meet the Founder
                 </p>
                 <h2 className="section-heading text-3xl sm:text-4xl font-bold text-[#F8FAFC]">
-                  Akinpelu Samson
+                  Samson A.
                 </h2>
                 <p className="text-sm font-medium text-[#34D399]">
-                  Founder & Shopify Developer, AKIPLEX Technologies · Shopify Partner
+                  Founder &amp; CEO, AKIPLEX Technologies · Shopify Partner
                 </p>
               </div>
 
-              <p className="text-base text-[#94A3B8] leading-relaxed">
-                I’m Akinpelu Samson, and I founded AKIPLEX Technologies to help online brands build stores that actually work as business assets. I specialize in Shopify store design and redesign, conversion optimization, technical SEO, payment gateway integration, and Klaviyo automation.
+              <p className="text-base text-[#CBD5E1] leading-relaxed">
+                I’m Samson A., Founder &amp; CEO, AKIPLEX Technologies. I founded AKIPLEX Technologies to help online brands build stores that actually work as business assets. I specialize in Shopify store design and redesign, conversion optimization, technical SEO, payment gateway integration, and Klaviyo automation.
               </p>
 
-              <p className="text-sm text-[#94A3B8] leading-relaxed">
+              <p className="text-sm text-[#CBD5E1] leading-relaxed">
                 Over the years, I have worked with businesses across different niches and countries—always focusing on clarity, fast load times, and friction-free checkout experiences rather than surface-level templates.
               </p>
 
@@ -566,7 +608,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   “Business growth should be honest, practical and sustainable.”
                 </p>
                 <p className="text-sm font-semibold text-[#A3E635] italic tracking-wide">
-                  — Samson
+                  — Samson A.
                 </p>
               </div>
 
@@ -574,7 +616,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <button
                   type="button"
-                  onClick={() => onOpenAudit('Working with Samson')}
+                  onClick={() => onOpenAudit('Working with Samson A.')}
                   className="btn-shine px-6 py-3 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0F17] font-bold text-sm inline-flex items-center gap-2 transition-colors"
                 >
                   <span>Get a Free Store Audit</span>
@@ -625,7 +667,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <h2 className="section-heading text-3xl sm:text-4xl font-bold text-[#F8FAFC]">
                   Shopify Stores &amp; Growth Projects
                 </h2>
-                <p className="text-base text-[#94A3B8] leading-relaxed">
+                <p className="text-base text-[#CBD5E1] leading-relaxed">
                   Real client stores, marketing funnels, and integrations delivered via Fiverr. Click any project to view the full breakdown.
                 </p>
               </div>
@@ -655,10 +697,12 @@ export const HomePage: React.FC<HomePageProps> = ({
                     >
                       <OptimizedImage
                         src={study.imageUrl}
+                        srcSet={buildCloudinarySrcSet(study.imageUrl, [400, 700, 1000])}
+                        sizes="(max-width: 768px) 92vw, 560px"
                         alt={study.title}
                         fallbackTitle={study.title}
-                        width={800}
-                        height={500}
+                        width={700}
+                        height={438}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                       <span className="absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#0B0F17]/85 backdrop-blur-md border border-[#34D399]/30 text-[11px] font-semibold text-[#34D399]">
@@ -676,12 +720,12 @@ export const HomePage: React.FC<HomePageProps> = ({
                         {study.title}
                       </h3>
 
-                      <p className="text-sm text-[#94A3B8] leading-relaxed line-clamp-2">
+                      <p className="text-sm text-[#CBD5E1] leading-relaxed line-clamp-2">
                         {study.summary}
                       </p>
 
                       <div className="space-y-1.5 pt-1">
-                        <div className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8]">
+                        <div className="text-[11px] font-semibold uppercase tracking-wider text-[#CBD5E1]">
                           Services
                         </div>
                         <div className="flex flex-wrap gap-1.5">
@@ -712,7 +756,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                       href={study.fiverrUrl || 'https://www.fiverr.com/akinpelu_segunn'}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs font-medium text-[#94A3B8] hover:text-[#34D399] inline-flex items-center gap-1 transition-colors"
+                      className="text-xs font-medium text-[#CBD5E1] hover:text-[#34D399] inline-flex items-center gap-1 transition-colors"
                     >
                       <span>Fiverr Profile</span>
                       <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -764,7 +808,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <h2 className="section-heading text-3xl sm:text-4xl font-bold text-[#F8FAFC]">
                   What my clients say
                 </h2>
-                <p className="text-base text-[#94A3B8] leading-relaxed">
+                <p className="text-base text-[#CBD5E1] leading-relaxed">
                   Unedited reviews from Shopify and ecommerce clients I have worked with on Fiverr across the US, Japan, Europe, Africa, and Asia.
                 </p>
               </div>
@@ -795,7 +839,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <h3 className="text-lg font-bold text-[#F8FAFC]">
                   Worked with AKIPLEX Technologies?
                 </h3>
-                <p className="text-sm text-[#94A3B8] leading-relaxed">
+                <p className="text-sm text-[#CBD5E1] leading-relaxed">
                   Read or leave an honest, verified review on our official Trustpilot profile.
                 </p>
               </div>
@@ -819,7 +863,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <h3 className="text-lg font-bold text-[#F8FAFC]">
                   AKIPLEX Technologies on Google
                 </h3>
-                <p className="text-sm text-[#94A3B8] leading-relaxed">
+                <p className="text-sm text-[#CBD5E1] leading-relaxed">
                   Verify our official Google Business listing, service overview, and client feedback directly on Google Search.
                 </p>
               </div>
@@ -861,7 +905,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <h2 className="section-heading text-3xl sm:text-4xl font-bold text-[#F8FAFC]">
                 Got Questions?
               </h2>
-              <p className="text-base text-[#94A3B8]">
+              <p className="text-base text-[#CBD5E1]">
                 Straight answers about Shopify timelines, pricing, theme safety, and post-launch support.
               </p>
             </div>
@@ -889,14 +933,14 @@ export const HomePage: React.FC<HomePageProps> = ({
                     {isOpen ? (
                       <Minus className="w-4 h-4 text-[#A3E635] shrink-0" aria-hidden="true" />
                     ) : (
-                      <Plus className="w-4 h-4 text-[#94A3B8] shrink-0" aria-hidden="true" />
+                      <Plus className="w-4 h-4 text-[#CBD5E1] shrink-0" aria-hidden="true" />
                     )}
                   </button>
 
                   {isOpen && (
                     <div
                       id={panelId}
-                      className="px-6 pb-5 pt-1 text-sm text-[#94A3B8] leading-relaxed border-t border-white/[0.06]"
+                      className="px-6 pb-5 pt-1 text-sm text-[#CBD5E1] leading-relaxed border-t border-white/[0.06]"
                     >
                       {faq.answer}
                     </div>
@@ -910,7 +954,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <button
               type="button"
               onClick={() => setShowAllFaqs((prev) => !prev)}
-              className="text-sm font-medium text-[#94A3B8] hover:text-[#F8FAFC] underline underline-offset-4 transition-colors"
+              className="text-sm font-medium text-[#CBD5E1] hover:text-[#F8FAFC] underline underline-offset-4 transition-colors"
             >
               {showAllFaqs ? 'Show top 6 Shopify questions' : `View all ${FAQ_DATA.length} questions`}
             </button>
@@ -948,7 +992,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <h2 className="section-heading text-3xl sm:text-5xl font-extrabold text-[#F8FAFC] leading-tight">
               Ready to grow your Shopify store?
             </h2>
-            <p className="text-base sm:text-lg text-[#94A3B8] leading-relaxed">
+            <p className="text-base sm:text-lg text-[#CBD5E1] leading-relaxed">
               Send me your store URL and tell me what you want to fix or launch. I will give you an honest review of what is holding sales back and how to fix it.
             </p>
           </div>
@@ -964,13 +1008,13 @@ export const HomePage: React.FC<HomePageProps> = ({
             </MagneticButton>
 
             <a
-              href="https://wa.me/2349036066672?text=Hi%20Samson%2C%20I%27d%20like%20to%20request%20a%20free%20Shopify%20store%20audit."
+              href={WHATSAPP_URL}
               target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto px-6 py-4 rounded-2xl bg-[#121826] hover:bg-[#182032] border border-white/[0.08] text-[#34D399] font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors"
+              rel="noopener"
+              className="w-full sm:w-auto px-6 py-4 rounded-2xl bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/35 text-[#25D366] font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors"
             >
               <MessageCircle className="w-4 h-4" aria-hidden="true" />
-              <span>Message on WhatsApp</span>
+              <span>Chat on WhatsApp</span>
             </a>
 
             <a
@@ -982,8 +1026,8 @@ export const HomePage: React.FC<HomePageProps> = ({
             </a>
           </div>
 
-          <p className="text-xs text-[#94A3B8]">
-            Direct response in under 2 hours · akiplextechnologies@gmail.com · +2349036066672
+          <p className="text-xs text-[#CBD5E1]">
+            Direct response in under 2 hours · akiplextechnologies@gmail.com · {WHATSAPP_NUMBER_DISPLAY}
           </p>
         </div>
       </section>

@@ -73,7 +73,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
         metadata={{
           title: 'Shopify & Ecommerce Services | AKIPLEX Technologies',
           description:
-            'Explore Shopify store design, redesign, conversion rate optimization (CRO), technical SEO, Klaviyo automation, and payment gateway setup by Akinpelu Samson.',
+            'Explore Shopify store design, redesign, conversion rate optimization (CRO), technical SEO, Klaviyo automation, and payment gateway setup by Samson A.',
           canonicalUrl: 'https://akiplextechnologies.com/services',
           schemaType: 'Service',
         }}
@@ -86,7 +86,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
         <h1 className="text-3xl sm:text-5xl font-extrabold text-[#F8FAFC] tracking-tight">
           Shopify & Ecommerce Growth Capabilities
         </h1>
-        <p className="text-base text-[#94A3B8] leading-relaxed">
+        <p className="text-base text-[#CBD5E1] leading-relaxed">
           Clear, honest project pricing and practical execution designed to make your Shopify store faster, easier to trust, and built to convert.
         </p>
 
@@ -99,7 +99,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
               className={`px-4 py-2 rounded-xl text-xs font-semibold transition-colors ${
                 selectedCategory === cat
                   ? 'bg-[#A3E635] text-[#0B0F17]'
-                  : 'bg-[#121826] text-[#94A3B8] hover:text-[#F8FAFC] border border-white/[0.08]'
+                  : 'bg-[#121826] text-[#CBD5E1] hover:text-[#F8FAFC] border border-white/[0.08]'
               }`}
             >
               {cat}
@@ -129,7 +129,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 </div>
               </div>
 
-              <p className="text-sm sm:text-base text-[#94A3B8] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
                 {service.fullDesc}
               </p>
 
@@ -139,7 +139,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {service.features.map((feat, i) => (
-                    <div key={i} className="flex items-start gap-2 text-sm text-[#94A3B8]">
+                    <div key={i} className="flex items-start gap-2 text-sm text-[#CBD5E1]">
                       <CheckCircle2 className="w-4 h-4 text-[#A3E635] shrink-0 mt-0.5" aria-hidden="true" />
                       <span>{feat}</span>
                     </div>
@@ -147,7 +147,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 text-xs text-[#94A3B8] pt-1">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-[#CBD5E1] pt-1">
                 {service.techStack.map((tech, i) => (
                   <React.Fragment key={i}>
                     <span className="text-[#F8FAFC]">{tech}</span>
@@ -161,7 +161,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
 
             <div className="p-6 rounded-2xl bg-[#0B0F17] border border-white/[0.08] space-y-5">
               <div className="space-y-1.5">
-                <div className="flex items-center gap-2 text-xs text-[#94A3B8]">
+                <div className="flex items-center gap-2 text-xs text-[#CBD5E1]">
                   <Tag className="w-4 h-4 text-[#A3E635]" aria-hidden="true" />
                   <span>Starting Investment</span>
                 </div>
@@ -170,7 +170,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-white/[0.08] text-xs text-[#94A3B8] flex items-center gap-2">
+              <div className="pt-4 border-t border-white/[0.08] text-xs text-[#CBD5E1] flex items-center gap-2">
                 <Clock className="w-4 h-4 text-[#34D399]" aria-hidden="true" />
                 <span>Estimated Timeline: <strong className="text-[#F8FAFC]">{service.timeline}</strong></span>
               </div>

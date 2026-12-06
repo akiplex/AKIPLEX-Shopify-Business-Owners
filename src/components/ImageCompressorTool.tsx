@@ -93,7 +93,7 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
             <h3 className="font-heading font-semibold text-[#F8FAFC] text-base md:text-lg">
               WebP Image Compression Tool
             </h3>
-            <p className="text-xs text-[#94A3B8]">
+            <p className="text-xs text-[#CBD5E1]">
               Optimize product images in your browser for faster Shopify store loading
             </p>
           </div>
@@ -121,7 +121,7 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
           <h4 className="font-medium text-sm text-[#F8FAFC] mb-1">
             Click to upload or drag and drop image
           </h4>
-          <p className="text-xs text-[#94A3B8]">
+          <p className="text-xs text-[#CBD5E1]">
             Supports PNG, JPG, WebP up to 25MB (Converted to WebP)
           </p>
           {isCompressing && (
@@ -136,7 +136,7 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
           {/* Controls bar */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-[#0B0F17] border border-white/[0.08]">
             <div>
-              <div className="flex justify-between items-center text-xs font-medium text-[#94A3B8] mb-1">
+              <div className="flex justify-between items-center text-xs font-medium text-[#CBD5E1] mb-1">
                 <span className="flex items-center gap-1.5">
                   <Sliders className="w-3.5 h-3.5 text-[#A3E635]" />
                   Quality Target: {Math.round(quality * 100)}%
@@ -154,7 +154,7 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
             </div>
 
             <div>
-              <div className="flex justify-between items-center text-xs font-medium text-[#94A3B8] mb-1">
+              <div className="flex justify-between items-center text-xs font-medium text-[#CBD5E1] mb-1">
                 <span>Max Resolution Width: {maxWidth}px</span>
               </div>
               <select
@@ -175,7 +175,7 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
             {/* Original Card */}
             <div className="p-4 rounded-xl bg-[#0B0F17] border border-white/[0.08]">
               <div className="flex justify-between items-center mb-2">
-                <span className="text-xs font-semibold text-[#94A3B8] uppercase tracking-wider">
+                <span className="text-xs font-semibold text-[#CBD5E1] uppercase tracking-wider">
                   Original Asset
                 </span>
                 <span className="text-xs font-mono font-bold text-[#F8FAFC]">
@@ -186,6 +186,10 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
                 <img
                   src={URL.createObjectURL(result.originalFile)}
                   alt="Original"
+                  width={320}
+                  height={144}
+                  loading="lazy"
+                  decoding="async"
                   className="max-h-full object-contain"
                 />
               </div>
@@ -211,6 +215,10 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
                 <img
                   src={result.compressedDataUrl}
                   alt="Compressed Result"
+                  width={320}
+                  height={144}
+                  loading="lazy"
+                  decoding="async"
                   className="max-h-full object-contain"
                 />
               </div>
@@ -225,7 +233,7 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
                 setResult(null);
                 setSelectedFile(null);
               }}
-              className="px-4 py-2 text-xs font-medium text-[#94A3B8] hover:text-[#F8FAFC] flex items-center gap-1.5"
+              className="px-4 py-2 text-xs font-medium text-[#CBD5E1] hover:text-[#F8FAFC] flex items-center gap-1.5"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               Compress Another Image
