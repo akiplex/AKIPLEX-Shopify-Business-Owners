@@ -68,7 +68,7 @@ export const SeoInspectorModal: React.FC<SeoInspectorModalProps> = ({
           {[
             { id: 'serp', label: 'Google SERP Preview', icon: Search },
             { id: 'social', label: 'Social Cards (OG)', icon: Share2 },
-            { id: 'schema', label: 'JSON-LD Schema', icon: Code2 },
+            { id: 'schema', label: 'Structured Schema', icon: Code2 },
             { id: 'raw', label: 'HTML Head Tags', icon: Globe },
           ].map((tab) => {
             const Icon = tab.icon;
@@ -164,7 +164,7 @@ export const SeoInspectorModal: React.FC<SeoInspectorModalProps> = ({
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <h4 className="text-xs uppercase font-semibold text-[#CBD5E1] tracking-wider">
-                  JSON-LD Structured Schema
+                  Structured Schema Data
                 </h4>
                 <button
                   onClick={handleCopySchema}

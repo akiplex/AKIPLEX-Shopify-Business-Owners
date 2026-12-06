@@ -207,7 +207,7 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
                     {formatBytes(result.compressedSize)}
                   </span>
                   <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#34D399] text-[#0B0F17]">
-                    -{result.savingsPercentage}%
+                    Saved {result.savingsPercentage}%
                   </span>
                 </div>
               </div>

@@ -54,7 +54,7 @@ export const AuditModal: React.FC<AuditModalProps> = ({
   )}`;
 
   const mailtoUrl = `mailto:${BUSINESS_EMAIL}?subject=${encodeURIComponent(
-    `Free Shopify Store Audit Request - ${storeUrl || name || 'New Store'}`
+    `Free Shopify Store Audit Request: ${storeUrl || name || 'New Store'}`
   )}&body=${encodeURIComponent(
     `Hi Samson,\n\nName: ${name}\nEmail: ${email}\nStore URL: ${storeUrl}\nMain Focus: ${challenge}\n\nPlease review my store and share your audit feedback.\n`
   )}`;
@@ -125,7 +125,7 @@ export const AuditModal: React.FC<AuditModalProps> = ({
                 Get a Free Store Audit
               </h3>
               <p className="text-sm text-[#CBD5E1] leading-relaxed">
-                Share your store URL and main bottleneck. I will personally review your speed, product pages, checkout flow, and SEO—no obligation.
+                Share your store URL and main bottleneck. I will personally review your speed, product pages, checkout flow, and SEO, with no obligation.
               </p>
             </div>
 
@@ -186,13 +186,13 @@ export const AuditModal: React.FC<AuditModalProps> = ({
                   className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0F17] border border-white/[0.08] text-sm text-[#F8FAFC] focus:border-[#A3E635] focus:outline-none"
                 >
                   <option value="Low conversion rate / sales">Low conversion rate / sales</option>
-                  <option value="Shopify Store Design & Redesign">Shopify Store Design &amp; Redesign ($150–$400)</option>
-                  <option value="Product Page Optimization & Buy Now">Product Page Optimization &amp; Buy Now ($50–$150)</option>
-                  <option value="Website Speed Optimization">Website Speed Optimization ($75–$250)</option>
-                  <option value="Payment Gateway Setup & Checkout Fix">Payment Gateway Setup &amp; Checkout Fix ($50–$200)</option>
-                  <option value="Email Marketing & Automation">Email Marketing &amp; Automation ($100–$300)</option>
-                  <option value="SEO & Product Visibility">SEO &amp; Product Visibility ($100–$350)</option>
-                  <option value="Paid Ads Setup">Paid Ads Setup ($100–$300, ad budget not included)</option>
+                  <option value="Shopify Store Design & Redesign">Shopify Store Design &amp; Redesign ($150 to $400)</option>
+                  <option value="Product Page Optimization & Buy Now">Product Page Optimization &amp; Buy Now ($50 to $150)</option>
+                  <option value="Website Speed Optimization">Website Speed Optimization ($75 to $250)</option>
+                  <option value="Payment Gateway Setup & Checkout Fix">Payment Gateway Setup &amp; Checkout Fix ($50 to $200)</option>
+                  <option value="Email Marketing & Automation">Email Marketing &amp; Automation ($100 to $300)</option>
+                  <option value="SEO & Product Visibility">SEO &amp; Product Visibility ($100 to $350)</option>
+                  <option value="Paid Ads Setup">Paid Ads Setup ($100 to $300, ad budget not included)</option>
                 </select>
               </div>
 

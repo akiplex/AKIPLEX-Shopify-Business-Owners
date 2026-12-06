@@ -128,7 +128,7 @@ export default function App() {
           ...DEFAULT_SEO,
           title: 'WebP Image Compressor | AKIPLEX Technologies',
           description:
-            'Client-side Canvas image compressor converting store product photos to WebP for faster page loads.',
+            'Client side Canvas image compressor converting store product photos to WebP for faster page loads.',
           canonicalUrl: 'https://akiplextechnologies.com/compressor',
         };
       case 'about':
@@ -196,7 +196,12 @@ export default function App() {
 
               {currentPage === 'compressor' && <CompressorPage />}
 
-              {currentPage === 'about' && <AboutPage onNavigate={handleNavigate} />}
+              {currentPage === 'about' && (
+                <AboutPage
+                  onNavigate={handleNavigate}
+                  onOpenAudit={() => handleOpenAudit()}
+                />
+              )}
 
               {currentPage === 'contact' && (
                 <ContactPage

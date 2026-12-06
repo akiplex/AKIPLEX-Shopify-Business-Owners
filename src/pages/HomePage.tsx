@@ -155,7 +155,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         metadata={{
           title: 'AKIPLEX Technologies | Shopify Developer & Ecommerce Growth Agency',
           description:
-            'AKIPLEX Technologies by Samson A. — Founder & CEO, AKIPLEX Technologies, building fast, conversion-focused Shopify stores, technical SEO, and email automation for ecommerce brands worldwide.',
+            'AKIPLEX Technologies by Samson A., Founder & CEO, AKIPLEX Technologies, building fast, conversion focused Shopify stores, technical SEO, and email automation for ecommerce brands worldwide.',
           canonicalUrl: 'https://akiplextechnologies.com/',
         }}
       />
@@ -192,7 +192,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
           {/* Subline */}
           <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            I’m <strong className="font-bold text-slate-100">Samson A.</strong>, Founder &amp; CEO of AKIPLEX Technologies. I design, speed up, and optimize Shopify stores with conversion-focused UX, technical SEO, and Klaviyo automation for ecommerce brands worldwide.
+            I’m <strong className="font-bold text-slate-100">Samson A.</strong>, Founder &amp; CEO of AKIPLEX Technologies. I design, speed up, and optimize Shopify stores with conversion focused UX, technical SEO, and Klaviyo automation for ecommerce brands worldwide.
           </p>
 
           {/* Hero Action Buttons */}
@@ -559,10 +559,10 @@ export const HomePage: React.FC<HomePageProps> = ({
                 How I Work
               </p>
               <h2 className="section-heading text-3xl sm:text-4xl font-bold text-[#F8FAFC]">
-                A clear four-step process from audit to launch
+                A clear four step process from audit to launch
               </h2>
               <p className="text-base text-[#CBD5E1] leading-relaxed">
-                No guesswork or bloated agency handoffs. You work directly with me from initial store review through post-launch monitoring.
+                No guesswork or bloated agency handoffs. You work directly with me from initial store review through post launch monitoring.
               </p>
             </div>
           </ScrollReveal>
@@ -619,7 +619,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 onClick={() => onOpenAudit('Step 1: Free Store Audit')}
                 className="btn-shine px-6 py-3.5 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0F17] font-bold text-sm inline-flex items-center gap-2 transition-colors"
               >
-                <span>Start Step 1 — Get a Free Store Audit</span>
+                <span>Start Step 1: Get a Free Store Audit</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
@@ -649,7 +649,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     src={FOUNDER_PORTRAIT_URL}
                     srcSet={FOUNDER_PORTRAIT_SRCSET}
                     sizes="(max-width: 640px) 280px, 320px"
-                    alt="Samson A. — Founder & CEO, AKIPLEX Technologies"
+                    alt="Samson A., Founder & CEO, AKIPLEX Technologies"
                     width={320}
                     height={360}
                     className="w-full h-[340px] sm:h-[360px] object-contain object-top rounded-xl"
@@ -677,7 +677,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               </p>
 
               <p className="text-sm text-[#CBD5E1] leading-relaxed">
-                Over the years, I have worked with businesses across different niches and countries—always focusing on clarity, fast load times, and friction-free checkout experiences rather than surface-level templates.
+                Over the years, I have worked with businesses across different niches and countries, always focusing on clarity, fast load times, and friction free checkout experiences rather than surface level templates.
               </p>
 
               {/* Belief & Signature */}
@@ -686,7 +686,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   “Business growth should be honest, practical and sustainable.”
                 </p>
                 <p className="text-sm font-semibold text-[#A3E635] italic tracking-wide">
-                  — Samson A.
+                  Samson A.
                 </p>
               </div>
 
@@ -984,7 +984,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 Got Questions?
               </h2>
               <p className="text-base text-[#CBD5E1]">
-                Straight answers about Shopify timelines, pricing, theme safety, and post-launch support.
+                Straight answers about Shopify timelines, pricing, theme safety, and post launch support.
               </p>
             </div>
           </ScrollReveal>

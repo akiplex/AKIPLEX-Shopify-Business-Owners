@@ -3,7 +3,7 @@ import { SeoMetaData } from '../types';
 export const DEFAULT_SEO: SeoMetaData = {
   title: 'AKIPLEX Technologies | Shopify Developer & Ecommerce Growth Agency',
   description:
-    'AKIPLEX Technologies by Samson A. — Founder & CEO, AKIPLEX Technologies, building fast, conversion-focused Shopify stores, technical SEO, and email automation for ecommerce brands worldwide.',
+    'AKIPLEX Technologies by Samson A., Founder & CEO, AKIPLEX Technologies, building fast, conversion focused Shopify stores, technical SEO, and email automation for ecommerce brands worldwide.',
   keywords:
     'AKIPLEX Technologies, Samson A., Founder & CEO, Shopify Developer, Shopify Partner, Shopify Store Design, Conversion Rate Optimization, Shopify SEO, Klaviyo Automation, Ecommerce Growth',
   ogTitle: 'AKIPLEX Technologies | Shopify Developer & Ecommerce Growth Agency',

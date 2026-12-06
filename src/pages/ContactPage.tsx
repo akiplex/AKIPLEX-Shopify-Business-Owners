@@ -243,20 +243,20 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     className="w-full py-3 px-4 rounded-xl bg-[#0B0F17] border border-white/[0.08] text-sm text-[#F8FAFC] focus:outline-none focus:border-[#A3E635]"
                   >
                     <option value="Free Store Audit">Free Shopify Store Audit</option>
-                    <option value="Shopify Store Design & Redesign">Shopify Store Design &amp; Redesign ($150–$400)</option>
-                    <option value="Product Page Optimization & Buy Now">Product Page Optimization &amp; Buy Now ($50–$150)</option>
-                    <option value="Website Speed Optimization">Website Speed Optimization ($75–$250)</option>
-                    <option value="Email Marketing & Automation">Email Marketing &amp; Automation ($100–$300)</option>
-                    <option value="Product Reviews & Trust Signals">Product Reviews &amp; Trust Signals ($50–$150)</option>
-                    <option value="SEO & Product Visibility">SEO &amp; Product Visibility ($100–$350)</option>
-                    <option value="Paid Ads Setup">Paid Ads Setup ($100–$300, ad budget excluded)</option>
-                    <option value="Payment Gateway Setup & Checkout Fix">Payment Gateway Setup &amp; Checkout Fix ($50–$200)</option>
-                    <option value="Trending Product Research & Testing">Trending Product Research &amp; Testing ($75–$250)</option>
-                    <option value="Product Upload & Dropshipping Setup">Product Upload &amp; Dropshipping Setup ($50–$200)</option>
-                    <option value="Starter Fix">Starter Fix Package ($100–$150)</option>
-                    <option value="Growth Optimization">Growth Optimization Package ($250–$450)</option>
-                    <option value="Full Store Growth Setup">Full Store Growth Setup ($500–$900)</option>
-                    <option value="Ongoing Growth Management">Ongoing Growth Management ($200–$500 / month)</option>
+                    <option value="Shopify Store Design & Redesign">Shopify Store Design &amp; Redesign ($150 to $400)</option>
+                    <option value="Product Page Optimization & Buy Now">Product Page Optimization &amp; Buy Now ($50 to $150)</option>
+                    <option value="Website Speed Optimization">Website Speed Optimization ($75 to $250)</option>
+                    <option value="Email Marketing & Automation">Email Marketing &amp; Automation ($100 to $300)</option>
+                    <option value="Product Reviews & Trust Signals">Product Reviews &amp; Trust Signals ($50 to $150)</option>
+                    <option value="SEO & Product Visibility">SEO &amp; Product Visibility ($100 to $350)</option>
+                    <option value="Paid Ads Setup">Paid Ads Setup ($100 to $300, ad budget excluded)</option>
+                    <option value="Payment Gateway Setup & Checkout Fix">Payment Gateway Setup &amp; Checkout Fix ($50 to $200)</option>
+                    <option value="Trending Product Research & Testing">Trending Product Research &amp; Testing ($75 to $250)</option>
+                    <option value="Product Upload & Dropshipping Setup">Product Upload &amp; Dropshipping Setup ($50 to $200)</option>
+                    <option value="Starter Fix">Starter Fix Package ($100 to $150)</option>
+                    <option value="Growth Optimization">Growth Optimization Package ($250 to $450)</option>
+                    <option value="Full Store Growth Setup">Full Store Growth Setup ($500 to $900)</option>
+                    <option value="Ongoing Growth Management">Ongoing Growth Management ($200 to $500 / month)</option>
                   </select>
                 </div>
               </div>
@@ -274,11 +274,11 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     className="w-full py-3 px-4 rounded-xl bg-[#0B0F17] border border-white/[0.08] text-sm text-[#F8FAFC] focus:outline-none focus:border-[#A3E635]"
                   >
                     <option value="Free Store Audit First">Free Audit First / Custom Quote</option>
-                    <option value="$50 - $150">$50 – $150 (Single Fix / Optimization)</option>
-                    <option value="$150 - $400">$150 – $400 (Store Design / Redesign)</option>
-                    <option value="$250 - $450">$250 – $450 (Growth Optimization)</option>
-                    <option value="$500 - $900">$500 – $900 (Full Store Growth Setup)</option>
-                    <option value="$200 - $500 / month">$200 – $500 / month (Ongoing Growth)</option>
+                    <option value="$50 to $150">$50 to $150 (Single Fix / Optimization)</option>
+                    <option value="$150 to $400">$150 to $400 (Store Design / Redesign)</option>
+                    <option value="$250 to $450">$250 to $450 (Growth Optimization)</option>
+                    <option value="$500 to $900">$500 to $900 (Full Store Growth Setup)</option>
+                    <option value="$200 to $500 / month">$200 to $500 / month (Ongoing Growth)</option>
                     <option value="$15 / hour">$15 / hour (Hourly Support)</option>
                   </select>
                 </div>
@@ -294,7 +294,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     onChange={handleChange}
                     className="w-full py-3 px-4 rounded-xl bg-[#0B0F17] border border-white/[0.08] text-sm text-[#F8FAFC] focus:outline-none focus:border-[#A3E635]"
                   >
-                    <option value="ASAP (1-2 Weeks)">ASAP (1 to 2 Weeks)</option>
+                    <option value="ASAP (1 to 2 Weeks)">ASAP (1 to 2 Weeks)</option>
                     <option value="Within 2 Weeks">Within 2 Weeks</option>
                     <option value="Within 1 Month">Within 1 Month</option>
                     <option value="Flexible">Flexible Schedule</option>
@@ -362,7 +362,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   <div className="p-4 rounded-2xl bg-[#0B0F17] border border-white/[0.08] space-y-3">
                     <div className="flex justify-between items-center text-xs">
                       <span className="font-semibold text-[#F8FAFC]">
-                        Client-Side WebP Image Compressor
+                        Client Side WebP Image Compressor
                       </span>
                       <button
                         type="button"

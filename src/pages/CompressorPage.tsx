@@ -14,7 +14,7 @@ export const CompressorPage: React.FC = () => {
         metadata={{
           title: 'Shopify WebP Image Compressor | AKIPLEX Technologies',
           description:
-            'Client-side Canvas image compressor converting product photos to lightweight WebP files for faster Shopify store load speed.',
+            'Client side Canvas image compressor converting product photos to lightweight WebP files for faster Shopify store load speed.',
           canonicalUrl: 'https://akiplextechnologies.com/compressor',
         }}
       />

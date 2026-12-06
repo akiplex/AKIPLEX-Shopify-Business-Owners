@@ -91,7 +91,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
             Transparent Shopify Services &amp; Growth Packages
           </h1>
           <p className="text-base text-[#CBD5E1] leading-relaxed">
-            Clear starting prices built around practical Shopify improvements—whether you need a single fix, a full store build, or monthly optimization.
+            Clear starting prices built around practical Shopify improvements, whether you need a single fix, a full store build, or monthly optimization.
           </p>
         </div>
 

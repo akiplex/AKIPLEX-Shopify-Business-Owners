@@ -67,19 +67,25 @@ export const ProjectCalculatorModal: React.FC<ProjectCalculatorProps> = ({
 
   const displayRange =
     supportMode === 'monthly'
-      ? '$200–$500 / month'
+      ? '$200 to $500 / month'
       : supportMode === 'hourly'
       ? HOURLY_RATE_DISPLAY
-      : `$${minPrice}–$${maxPrice}`;
+      : `$${minPrice} to $${maxPrice}`;
 
   const handleSendEstimate = () => {
     const modeNote =
       supportMode === 'monthly'
-        ? 'Ongoing Growth Management ($200–$500 / month)'
+        ? 'Ongoing Growth Management ($200 to $500 / month)'
         : supportMode === 'hourly'
         ? `Hourly Support (${HOURLY_RATE_DISPLAY})`
         : `${scopeLabel} (${displayRange})`;
-    const addonNote = addon === 'ads-setup' ? ' + Paid Ads Setup (ad budget not included)' : addon !== 'none' ? ` + Add-on (${addon})` : '';
+    const addonLabels: Record<AddonOption, string> = {
+      none: '',
+      'email-seo': 'Email Marketing & Automation',
+      'ads-setup': 'Paid Ads Setup (ad budget not included)',
+      'full-bundle': 'SEO & Product Visibility',
+    };
+    const addonNote = addon !== 'none' ? ` + ${addonLabels[addon]}` : '';
     const summary = `Estimated Scope: ${modeNote}${addonNote}`;
 
     if (onRequestQuoteWithEstimate) {
@@ -116,8 +122,8 @@ export const ProjectCalculatorModal: React.FC<ProjectCalculatorProps> = ({
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               {[
-                { id: 'one-time', label: 'Project Package ($100–$900)' },
-                { id: 'monthly', label: 'Ongoing Monthly ($200–$500/mo)' },
+                { id: 'one-time', label: 'Project Package ($100 to $900)' },
+                { id: 'monthly', label: 'Ongoing Monthly ($200 to $500/mo)' },
                 { id: 'hourly', label: 'Hourly Support ($15/hour)' },
               ].map((m) => (
                 <button
@@ -147,22 +153,22 @@ export const ProjectCalculatorModal: React.FC<ProjectCalculatorProps> = ({
                   {[
                     {
                       id: 'starter-fix',
-                      label: 'Starter Fix ($100–$150)',
+                      label: 'Starter Fix ($100 to $150)',
                       desc: 'One key fix: speed, product page, or payment/checkout issue',
                     },
                     {
                       id: 'design-redesign',
-                      label: 'Store Design & Redesign ($150–$400)',
-                      desc: 'Custom Shopify storefront or zero-downtime redesign',
+                      label: 'Store Design & Redesign ($150 to $400)',
+                      desc: 'Custom Shopify storefront or zero downtime redesign',
                     },
                     {
                       id: 'growth-opt',
-                      label: 'Growth Optimization ($250–$450) · Popular',
+                      label: 'Growth Optimization ($250 to $450) · Popular',
                       desc: 'Store audit, product page + speed, trust signals, basic SEO',
                     },
                     {
                       id: 'full-setup',
-                      label: 'Full Store Growth Setup ($500–$900)',
+                      label: 'Full Store Growth Setup ($500 to $900)',
                       desc: 'Design/redesign, CRO, email automations, SEO & payment setup',
                     },
                   ].map((c) => (
@@ -189,7 +195,7 @@ export const ProjectCalculatorModal: React.FC<ProjectCalculatorProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="p-4 rounded-xl border border-white/[0.08] bg-[#0B0F17]">
                   <label htmlFor="calc-addon-select" className="text-xs font-bold text-[#F8FAFC] block mb-1.5">
-                    3. Optional Marketing / Growth Add-On
+                    3. Optional Marketing / Growth Add On
                   </label>
                   <select
                     id="calc-addon-select"
@@ -197,10 +203,10 @@ export const ProjectCalculatorModal: React.FC<ProjectCalculatorProps> = ({
                     onChange={(e) => setAddon(e.target.value as AddonOption)}
                     className="w-full py-2 px-3 rounded-lg text-xs bg-[#121826] border border-white/[0.1] text-[#F8FAFC] focus:outline-none focus:border-[#A3E635]"
                   >
-                    <option value="none">No extra marketing add-on ($0)</option>
-                    <option value="email-seo">Email Marketing &amp; Automation (+$100–$300)</option>
-                    <option value="ads-setup">Paid Ads Setup (+$100–$300, ad budget excluded)</option>
-                    <option value="full-bundle">SEO &amp; Product Visibility (+$100–$350)</option>
+                    <option value="none">No extra marketing add on ($0)</option>
+                    <option value="email-seo">Email Marketing &amp; Automation (+$100 to $300)</option>
+                    <option value="ads-setup">Paid Ads Setup (+$100 to $300, ad budget excluded)</option>
+                    <option value="full-bundle">SEO &amp; Product Visibility (+$100 to $350)</option>
                   </select>
                 </div>
 
@@ -211,7 +217,7 @@ export const ProjectCalculatorModal: React.FC<ProjectCalculatorProps> = ({
                       Reviews / Product Page Boost
                     </div>
                     <div className="text-[11px] text-[#CBD5E1] mt-0.5">
-                      Product reviews &amp; trust signals (+$50–$150)
+                      Product reviews &amp; trust signals (+$50 to $150)
                     </div>
                   </div>
                   <button
