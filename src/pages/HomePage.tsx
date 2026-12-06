@@ -214,8 +214,8 @@ export const HomePage: React.FC<HomePageProps> = ({
           </h1>
 
           {/* Subline */}
-          <p className="text-base sm:text-lg text-[#E2E8F0] max-w-2xl mx-auto leading-relaxed">
-            I’m <strong className="text-[#F8FAFC] font-bold">Samson A.</strong>, Founder &amp; CEO, AKIPLEX Technologies. I design, speed up, and optimize Shopify stores with conversion-focused UX, technical SEO, and Klaviyo automation for ecommerce brands worldwide.
+          <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+            I’m <strong className="font-bold text-slate-100">Samson A.</strong>, Founder &amp; CEO of AKIPLEX Technologies. I design, speed up, and optimize Shopify stores with conversion-focused UX, technical SEO, and Klaviyo automation for ecommerce brands worldwide.
           </p>
 
           {/* Hero Action Buttons */}
@@ -927,20 +927,20 @@ export const HomePage: React.FC<HomePageProps> = ({
                     aria-controls={panelId}
                     className="w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus-visible:outline-2 focus-visible:outline-[#A3E635]"
                   >
-                    <span className="font-semibold text-base text-[#F8FAFC]">
+                    <span className="font-semibold text-base text-slate-100">
                       {faq.question}
                     </span>
                     {isOpen ? (
                       <Minus className="w-4 h-4 text-[#A3E635] shrink-0" aria-hidden="true" />
                     ) : (
-                      <Plus className="w-4 h-4 text-[#CBD5E1] shrink-0" aria-hidden="true" />
+                      <Plus className="w-4 h-4 text-slate-300 shrink-0" aria-hidden="true" />
                     )}
                   </button>
 
                   {isOpen && (
                     <div
                       id={panelId}
-                      className="px-6 pb-5 pt-1 text-sm text-[#CBD5E1] leading-relaxed border-t border-white/[0.06]"
+                      className="px-6 pb-5 pt-1 text-sm text-slate-300 leading-relaxed border-t border-white/[0.06]"
                     >
                       {faq.answer}
                     </div>

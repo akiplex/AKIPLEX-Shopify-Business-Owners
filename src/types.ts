@@ -1,7 +1,5 @@
 export type PageRoute = 'home' | 'services' | 'portfolio' | 'calculator' | 'about' | 'contact' | 'compressor';
 
-export type ThemeMode = 'dark' | 'light';
-
 export type PortfolioCategory =
   | 'Shopify Stores'
   | 'Marketing & CRO'

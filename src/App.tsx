@@ -1,6 +1,5 @@
 import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { PageRoute, CaseStudy, ServiceItem, SeoMetaData } from './types';
-import { ThemeProvider } from './context/ThemeContext';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
@@ -155,8 +154,7 @@ export default function App() {
   };
 
   return (
-    <ThemeProvider>
-      <div className="min-h-screen bg-[#0B0F17] text-[#F8FAFC] font-sans selection:bg-[#A3E635] selection:text-[#0B0F17] flex flex-col justify-between">
+    <div className="min-h-screen bg-[#0B0F17] text-[#F8FAFC] font-sans selection:bg-[#A3E635] selection:text-[#0B0F17] flex flex-col justify-between">
         <Header
           currentPage={currentPage}
           onNavigate={handleNavigate}
@@ -260,6 +258,5 @@ export default function App() {
           </Suspense>
         )}
       </div>
-    </ThemeProvider>
   );
 }
