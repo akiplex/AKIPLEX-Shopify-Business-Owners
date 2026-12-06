@@ -2,7 +2,12 @@ import React from 'react';
 import { Globe, Mail, MessageCircle, ExternalLink, Instagram, Star, Twitter, Facebook, Phone } from 'lucide-react';
 import { PageRoute } from '../types';
 import { BrandLogo } from './BrandLogo';
-import { WHATSAPP_NUMBER_DISPLAY, WHATSAPP_NUMBER_E164, WHATSAPP_URL } from '../constants/site';
+import {
+  BUSINESS_EMAIL,
+  WHATSAPP_NUMBER_DISPLAY,
+  WHATSAPP_NUMBER_E164,
+  WHATSAPP_URL,
+} from '../constants/site';
 
 interface FooterProps {
   onNavigate: (page: PageRoute, sectionId?: string) => void;
@@ -131,6 +136,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAudit }) => {
                 </button>
               </li>
               <li>
+                <button type="button" onClick={() => handleJump('pricing')} className="hover:text-[#A3E635] transition-colors">
+                  Pricing &amp; Packages
+                </button>
+              </li>
+              <li>
                 <button type="button" onClick={() => handleJump('work')} className="hover:text-[#A3E635] transition-colors">
                   Selected Work
                 </button>
@@ -164,32 +174,32 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAudit }) => {
             <ul className="space-y-2.5 text-sm">
               <li>
                 <button type="button" onClick={() => onNavigate('services')} className="hover:text-[#A3E635] transition-colors text-left">
-                  Shopify Store Design & Build
+                  Shopify Store Design &amp; Redesign
                 </button>
               </li>
               <li>
                 <button type="button" onClick={() => onNavigate('services')} className="hover:text-[#A3E635] transition-colors text-left">
-                  Shopify Store Redesign
+                  Product Page Optimization &amp; Buy Now
                 </button>
               </li>
               <li>
                 <button type="button" onClick={() => onNavigate('services')} className="hover:text-[#A3E635] transition-colors text-left">
-                  Conversion Rate Optimization
+                  Website Speed Optimization
                 </button>
               </li>
               <li>
                 <button type="button" onClick={() => onNavigate('services')} className="hover:text-[#A3E635] transition-colors text-left">
-                  Shopify SEO & Speed Fixes
+                  SEO &amp; Product Visibility
                 </button>
               </li>
               <li>
                 <button type="button" onClick={() => onNavigate('services')} className="hover:text-[#A3E635] transition-colors text-left">
-                  Klaviyo Email Automation
+                  Email Marketing &amp; Automation
                 </button>
               </li>
               <li>
                 <button type="button" onClick={() => onNavigate('services')} className="hover:text-[#A3E635] transition-colors text-left">
-                  Payment Gateway Setup
+                  Payment Gateway Setup &amp; Checkout Fix
                 </button>
               </li>
             </ul>
@@ -200,18 +210,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAudit }) => {
             <h3 className="text-sm font-semibold text-[#F8FAFC]">Get in Touch</h3>
             <div className="space-y-2.5 text-xs">
               <a
-                href="mailto:akiplextechnologies@gmail.com"
+                href={`mailto:${BUSINESS_EMAIL}`}
                 className="flex items-center gap-2 text-[#F8FAFC] hover:text-[#A3E635] transition-colors break-all"
               >
                 <Mail className="w-3.5 h-3.5 text-[#A3E635] shrink-0" />
-                akiplextechnologies@gmail.com
-              </a>
-              <a
-                href="mailto:samson@hotdeal.space"
-                className="flex items-center gap-2 text-[#CBD5E1] hover:text-[#A3E635] transition-colors break-all"
-              >
-                <Mail className="w-3.5 h-3.5 text-[#CBD5E1] shrink-0" />
-                samson@hotdeal.space
+                {BUSINESS_EMAIL}
               </a>
               <a
                 href={`tel:${WHATSAPP_NUMBER_E164}`}

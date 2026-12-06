@@ -1,7 +1,10 @@
+export const BUSINESS_EMAIL = 'samson@akiplextechnologies.com';
 export const WHATSAPP_NUMBER_DISPLAY = '+1 (579) 302-9215';
 export const WHATSAPP_NUMBER_E164 = '+15793029215';
 export const WHATSAPP_URL =
   'https://wa.me/15793029215?text=Hi%20Samson%2C%20I%20found%20you%20on%20the%20AKIPLEX%20website%20and%20I%27d%20like%20help%20with%20my%20Shopify%20store.';
+export const HOURLY_RATE_DISPLAY = '$15/hour';
+export const PRICING_DISCLAIMER = 'Starting prices. Final quote after a free store review, based on scope.';
 
 export const LOGO_URL_1X =
   'https://res.cloudinary.com/fcxahwnk/image/upload/f_auto,q_auto,w_160/v1785937575/NEW_LOGO_mdbkmo.png';

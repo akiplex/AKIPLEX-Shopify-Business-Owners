@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { X, ArrowRight, CheckCircle2, MessageCircle, Mail, AlertCircle } from 'lucide-react';
+import { BUSINESS_EMAIL, WHATSAPP_NUMBER_DISPLAY } from '../constants/site';
 
 interface AuditModalProps {
   isOpen: boolean;
@@ -52,7 +53,7 @@ export const AuditModal: React.FC<AuditModalProps> = ({
     `Hi Samson, I found you on the AKIPLEX website and I'd like help with my Shopify store.\nStore URL: ${storeUrl || 'Not shared yet'}\nMain focus: ${challenge}`
   )}`;
 
-  const mailtoUrl = `mailto:akiplextechnologies@gmail.com?cc=samson@hotdeal.space&subject=${encodeURIComponent(
+  const mailtoUrl = `mailto:${BUSINESS_EMAIL}?subject=${encodeURIComponent(
     `Free Shopify Store Audit Request - ${storeUrl || name || 'New Store'}`
   )}&body=${encodeURIComponent(
     `Hi Samson,\n\nName: ${name}\nEmail: ${email}\nStore URL: ${storeUrl}\nMain Focus: ${challenge}\n\nPlease review my store and share your audit feedback.\n`
@@ -185,11 +186,13 @@ export const AuditModal: React.FC<AuditModalProps> = ({
                   className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0F17] border border-white/[0.08] text-sm text-[#F8FAFC] focus:border-[#A3E635] focus:outline-none"
                 >
                   <option value="Low conversion rate / sales">Low conversion rate / sales</option>
-                  <option value="Shopify Store Design & Development">New Shopify Store Design & Development</option>
-                  <option value="Shopify Store Redesign">Shopify Store Redesign</option>
-                  <option value="Slow store speed">Slow store loading speed</option>
-                  <option value="Payment gateway setup or checkout issues">Payment gateway setup or checkout issues</option>
-                  <option value="Shopify SEO & Klaviyo email automation">Shopify SEO & Klaviyo email automation</option>
+                  <option value="Shopify Store Design & Redesign">Shopify Store Design &amp; Redesign ($150–$400)</option>
+                  <option value="Product Page Optimization & Buy Now">Product Page Optimization &amp; Buy Now ($50–$150)</option>
+                  <option value="Website Speed Optimization">Website Speed Optimization ($75–$250)</option>
+                  <option value="Payment Gateway Setup & Checkout Fix">Payment Gateway Setup &amp; Checkout Fix ($50–$200)</option>
+                  <option value="Email Marketing & Automation">Email Marketing &amp; Automation ($100–$300)</option>
+                  <option value="SEO & Product Visibility">SEO &amp; Product Visibility ($100–$350)</option>
+                  <option value="Paid Ads Setup">Paid Ads Setup ($100–$300, ad budget not included)</option>
                 </select>
               </div>
 
@@ -210,7 +213,7 @@ export const AuditModal: React.FC<AuditModalProps> = ({
             </form>
 
             <div className="pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3 text-xs text-[#CBD5E1]">
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <a
                   href={whatsappUrl}
                   target="_blank"
@@ -218,7 +221,7 @@ export const AuditModal: React.FC<AuditModalProps> = ({
                   className="inline-flex items-center gap-1.5 text-[#34D399] hover:underline font-medium"
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
-                  WhatsApp Samson A.
+                  WhatsApp {WHATSAPP_NUMBER_DISPLAY}
                 </a>
                 <span aria-hidden="true">·</span>
                 <a
@@ -226,7 +229,7 @@ export const AuditModal: React.FC<AuditModalProps> = ({
                   className="inline-flex items-center gap-1.5 text-[#F8FAFC] hover:text-[#A3E635] font-medium"
                 >
                   <Mail className="w-3.5 h-3.5" />
-                  Email Directly
+                  {BUSINESS_EMAIL}
                 </a>
               </div>
               {onOpenFullContact && (

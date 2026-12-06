@@ -51,23 +51,23 @@ h1, h2, h3, h4, h5, h6, .font-heading {
   text-wrap: balance;
 }
 
-/* Faint Square Grid with Radial Fade Mask (Hero & Final CTA only) */
+/* Hero Square Grid (11% white opacity, 48px squares, radial edge fade) */
 .bg-square-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.11) 1px, transparent 1px);
   background-size: 48px 48px;
-  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 35%, transparent 100%);
-  mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 40%, transparent 100%);
 }
 
 .bg-square-grid-light {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
   background-size: 48px 48px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 25%, transparent 100%);
-  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 25%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 30%, transparent 100%);
 }
 
 /* Subtle SVG Noise Texture Overlay */
@@ -103,11 +103,6 @@ h1, h2, h3, h4, h5, h6, .font-heading {
 .animate-blob-two {
   animation: blobDriftTwo 20s ease-in-out infinite;
   will-change: transform;
-}
-
-.hero-paused .animate-blob-one,
-.hero-paused .animate-blob-two {
-  animation-play-state: paused;
 }
 
 @keyframes whatsappPulse {

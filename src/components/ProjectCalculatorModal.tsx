@@ -1,63 +1,87 @@
 import React, { useState } from 'react';
 import { Calculator, Sparkles, Send } from 'lucide-react';
 import { PageRoute } from '../types';
+import { HOURLY_RATE_DISPLAY, PRICING_DISCLAIMER } from '../constants/site';
 
 interface ProjectCalculatorProps {
   onRequestQuoteWithEstimate?: (estimateData: string) => void;
   onNavigate?: (page: PageRoute) => void;
 }
 
+type PackageScope = 'starter-fix' | 'design-redesign' | 'growth-opt' | 'full-setup';
+type AddonOption = 'none' | 'email-seo' | 'ads-setup' | 'full-bundle';
+
 export const ProjectCalculatorModal: React.FC<ProjectCalculatorProps> = ({
   onRequestQuoteWithEstimate,
   onNavigate,
 }) => {
-  const [projectType, setProjectType] = useState<'new-store' | 'redesign' | 'cro' | 'growth-suite'>('new-store');
-  const [storeScale, setStoreScale] = useState<'starter' | 'growth' | 'brand'>('growth');
-  const [includeAutomations, setIncludeAutomations] = useState<boolean>(true);
-  const [designTier, setDesignTier] = useState<'clean-theme' | 'custom-sections' | 'bespoke'>('custom-sections');
+  const [packageScope, setPackageScope] = useState<PackageScope>('growth-opt');
+  const [addon, setAddon] = useState<AddonOption>('none');
+  const [includeSpeedOrTrust, setIncludeSpeedOrTrust] = useState<boolean>(false);
+  const [supportMode, setSupportMode] = useState<'one-time' | 'monthly' | 'hourly'>('one-time');
 
-  let basePrice = 2500;
-  let baseWeeks = 3;
+  let minPrice = 250;
+  let maxPrice = 450;
+  let timeframe = '3 to 7 Days';
+  let scopeLabel = 'Growth Optimization';
 
-  if (projectType === 'new-store') {
-    basePrice = 2500;
-    baseWeeks = 3;
-  } else if (projectType === 'redesign') {
-    basePrice = 2000;
-    baseWeeks = 2;
-  } else if (projectType === 'cro') {
-    basePrice = 1800;
-    baseWeeks = 2;
-  } else if (projectType === 'growth-suite') {
-    basePrice = 3800;
-    baseWeeks = 4;
+  if (packageScope === 'starter-fix') {
+    minPrice = 100;
+    maxPrice = 150;
+    timeframe = '1 to 3 Days';
+    scopeLabel = 'Starter Fix';
+  } else if (packageScope === 'design-redesign') {
+    minPrice = 150;
+    maxPrice = 400;
+    timeframe = '5 to 14 Days';
+    scopeLabel = 'Shopify Store Design & Redesign';
+  } else if (packageScope === 'growth-opt') {
+    minPrice = 250;
+    maxPrice = 450;
+    timeframe = '3 to 7 Days';
+    scopeLabel = 'Growth Optimization';
+  } else if (packageScope === 'full-setup') {
+    minPrice = 500;
+    maxPrice = 900;
+    timeframe = '7 to 14 Days';
+    scopeLabel = 'Full Store Growth Setup';
   }
 
-  if (storeScale === 'starter') {
-    basePrice = Math.max(1800, Math.round(basePrice * 0.9));
-  } else if (storeScale === 'growth') {
-    basePrice = Math.round(basePrice * 1.15);
-    baseWeeks += 1;
-  } else if (storeScale === 'brand') {
-    basePrice = Math.round(basePrice * 1.45);
-    baseWeeks += 2;
+  if (supportMode === 'one-time') {
+    if (addon === 'email-seo') {
+      minPrice += 100;
+      maxPrice += 300;
+    } else if (addon === 'ads-setup') {
+      minPrice += 100;
+      maxPrice += 300;
+    } else if (addon === 'full-bundle') {
+      minPrice += 150;
+      maxPrice += 350;
+    }
+
+    if (includeSpeedOrTrust) {
+      minPrice += 50;
+      maxPrice += 150;
+    }
   }
 
-  if (includeAutomations) {
-    basePrice += 600;
-    baseWeeks += 1;
-  }
-
-  if (designTier === 'custom-sections') basePrice += 500;
-  if (designTier === 'bespoke') basePrice += 1200;
-
-  const estimatedMin = Math.round(basePrice * 0.95);
-  const estimatedMax = Math.round(basePrice * 1.2);
+  const displayRange =
+    supportMode === 'monthly'
+      ? '$200–$500 / month'
+      : supportMode === 'hourly'
+      ? HOURLY_RATE_DISPLAY
+      : `$${minPrice}–$${maxPrice}`;
 
   const handleSendEstimate = () => {
-    const summary = `Estimated Scope: ${projectType.toUpperCase()} (${storeScale}), Klaviyo & SEO Automations: ${
-      includeAutomations ? 'Yes' : 'No'
-    }, Design: ${designTier}. Est: $${estimatedMin.toLocaleString()} - $${estimatedMax.toLocaleString()}`;
+    const modeNote =
+      supportMode === 'monthly'
+        ? 'Ongoing Growth Management ($200–$500 / month)'
+        : supportMode === 'hourly'
+        ? `Hourly Support (${HOURLY_RATE_DISPLAY})`
+        : `${scopeLabel} (${displayRange})`;
+    const addonNote = addon === 'ads-setup' ? ' + Paid Ads Setup (ad budget not included)' : addon !== 'none' ? ` + Add-on (${addon})` : '';
+    const summary = `Estimated Scope: ${modeNote}${addonNote}`;
+
     if (onRequestQuoteWithEstimate) {
       onRequestQuoteWithEstimate(summary);
     } else if (onNavigate) {
@@ -74,10 +98,10 @@ export const ProjectCalculatorModal: React.FC<ProjectCalculatorProps> = ({
         </div>
         <div>
           <h2 className="font-heading text-xl md:text-2xl font-bold text-[#F8FAFC]">
-            Shopify Project Cost &amp; Timeline Estimator
+            Shopify Project Cost &amp; Scope Estimator
           </h2>
           <p className="text-xs md:text-sm text-[#CBD5E1]">
-            Select your store requirements to preview an honest investment range
+            Standard transparent starting ranges across fixes, store builds, and monthly growth
           </p>
         </div>
       </div>
@@ -85,108 +109,129 @@ export const ProjectCalculatorModal: React.FC<ProjectCalculatorProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Left Form Selectors */}
         <div className="lg:col-span-2 space-y-6">
-          {/* 1. Project Type */}
+          {/* 1. Engagement Mode */}
           <div className="space-y-3">
             <label className="text-xs font-semibold uppercase tracking-wider text-[#CBD5E1]">
-              1. Store Scope
+              1. How would you like to work together?
             </label>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               {[
-                { id: 'new-store', label: 'New Shopify Store' },
-                { id: 'redesign', label: 'Store Redesign' },
-                { id: 'cro', label: 'CRO & Speed' },
-                { id: 'growth-suite', label: 'Full Growth Suite' },
-              ].map((p) => (
+                { id: 'one-time', label: 'Project Package ($100–$900)' },
+                { id: 'monthly', label: 'Ongoing Monthly ($200–$500/mo)' },
+                { id: 'hourly', label: 'Hourly Support ($15/hour)' },
+              ].map((m) => (
                 <button
-                  key={p.id}
+                  key={m.id}
                   type="button"
-                  onClick={() => setProjectType(p.id as typeof projectType)}
+                  onClick={() => setSupportMode(m.id as typeof supportMode)}
                   className={`p-3 rounded-xl text-xs font-bold border text-center transition-all ${
-                    projectType === p.id
+                    supportMode === m.id
                       ? 'bg-[#A3E635] text-[#0B0F17] border-[#A3E635]'
                       : 'bg-[#0B0F17] text-[#F8FAFC] border-white/[0.08] hover:border-[#A3E635]/40'
                   }`}
                 >
-                  {p.label}
+                  {m.label}
                 </button>
               ))}
             </div>
           </div>
 
-          {/* 2. Catalog & Traffic Scale */}
-          <div className="space-y-3">
-            <label className="text-xs font-semibold uppercase tracking-wider text-[#CBD5E1]">
-              2. Store Size &amp; Catalog Complexity
-            </label>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              {[
-                { id: 'starter', label: 'Focused Catalog', desc: '1 to 15 core products with clean setup' },
-                { id: 'growth', label: 'Growing Brand', desc: 'Collections, upsells, and custom funnels' },
-                { id: 'brand', label: 'Multi-Collection Store', desc: 'Large catalog, custom sections, full CRO' },
-              ].map((c) => (
-                <button
-                  key={c.id}
-                  type="button"
-                  onClick={() => setStoreScale(c.id as typeof storeScale)}
-                  className={`p-3.5 rounded-xl border text-left transition-all ${
-                    storeScale === c.id
-                      ? 'bg-[#A3E635]/10 text-[#A3E635] border-[#A3E635]'
-                      : 'bg-[#0B0F17] text-[#F8FAFC] border-white/[0.08] hover:border-white/20'
-                  }`}
-                >
-                  <div className="text-xs font-bold mb-1">{c.label}</div>
-                  <div className="text-[11px] text-[#CBD5E1] leading-snug">
-                    {c.desc}
-                  </div>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* 3. Email / SEO Automations & UI Tier */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="p-4 rounded-xl border border-white/[0.08] bg-[#0B0F17] flex items-center justify-between gap-3">
-              <div>
-                <div className="text-xs font-bold text-[#F8FAFC] flex items-center gap-1.5">
-                  <Sparkles className="w-4 h-4 text-[#A3E635]" />
-                  Klaviyo &amp; Shopify SEO
-                </div>
-                <div className="text-[11px] text-[#CBD5E1] mt-0.5">
-                  Abandoned cart flows, welcome emails, metadata
+          {supportMode === 'one-time' && (
+            <>
+              {/* 2. Core Package */}
+              <div className="space-y-3">
+                <label className="text-xs font-semibold uppercase tracking-wider text-[#CBD5E1]">
+                  2. Core Package or Store Build
+                </label>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {[
+                    {
+                      id: 'starter-fix',
+                      label: 'Starter Fix ($100–$150)',
+                      desc: 'One key fix: speed, product page, or payment/checkout issue',
+                    },
+                    {
+                      id: 'design-redesign',
+                      label: 'Store Design & Redesign ($150–$400)',
+                      desc: 'Custom Shopify storefront or zero-downtime redesign',
+                    },
+                    {
+                      id: 'growth-opt',
+                      label: 'Growth Optimization ($250–$450) · Popular',
+                      desc: 'Store audit, product page + speed, trust signals, basic SEO',
+                    },
+                    {
+                      id: 'full-setup',
+                      label: 'Full Store Growth Setup ($500–$900)',
+                      desc: 'Design/redesign, CRO, email automations, SEO & payment setup',
+                    },
+                  ].map((c) => (
+                    <button
+                      key={c.id}
+                      type="button"
+                      onClick={() => setPackageScope(c.id as PackageScope)}
+                      className={`p-3.5 rounded-xl border text-left transition-all ${
+                        packageScope === c.id
+                          ? 'bg-[#A3E635]/10 text-[#A3E635] border-[#A3E635]'
+                          : 'bg-[#0B0F17] text-[#F8FAFC] border-white/[0.08] hover:border-white/20'
+                      }`}
+                    >
+                      <div className="text-xs font-bold mb-1">{c.label}</div>
+                      <div className="text-[11px] text-[#CBD5E1] leading-snug">
+                        {c.desc}
+                      </div>
+                    </button>
+                  ))}
                 </div>
               </div>
-              <button
-                type="button"
-                aria-label="Toggle Klaviyo and Shopify SEO automations"
-                onClick={() => setIncludeAutomations(!includeAutomations)}
-                className={`w-12 h-6 rounded-full transition-colors relative p-1 flex-shrink-0 ${
-                  includeAutomations ? 'bg-[#A3E635]' : 'bg-white/20'
-                }`}
-              >
-                <div
-                  className={`w-4 h-4 rounded-full bg-[#0B0F17] transition-transform ${
-                    includeAutomations ? 'translate-x-6' : 'translate-x-0'
-                  }`}
-                />
-              </button>
-            </div>
 
-            <div className="p-4 rounded-xl border border-white/[0.08] bg-[#0B0F17]">
-              <label htmlFor="calc-design-tier" className="text-xs font-bold text-[#F8FAFC] block mb-1.5">
-                Storefront Design Level
-              </label>
-              <select
-                id="calc-design-tier"
-                value={designTier}
-                onChange={(e) => setDesignTier(e.target.value as typeof designTier)}
-                className="w-full py-2 px-3 rounded-lg text-xs bg-[#121826] border border-white/[0.1] text-[#F8FAFC] focus:outline-none focus:border-[#A3E635]"
-              >
-                <option value="clean-theme">Streamlined Theme Customization</option>
-                <option value="custom-sections">Custom Conversion Sections</option>
-                <option value="bespoke">Full Custom Brand Storefront</option>
-              </select>
-            </div>
-          </div>
+              {/* 3. Optional Add-Ons */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="p-4 rounded-xl border border-white/[0.08] bg-[#0B0F17]">
+                  <label htmlFor="calc-addon-select" className="text-xs font-bold text-[#F8FAFC] block mb-1.5">
+                    3. Optional Marketing / Growth Add-On
+                  </label>
+                  <select
+                    id="calc-addon-select"
+                    value={addon}
+                    onChange={(e) => setAddon(e.target.value as AddonOption)}
+                    className="w-full py-2 px-3 rounded-lg text-xs bg-[#121826] border border-white/[0.1] text-[#F8FAFC] focus:outline-none focus:border-[#A3E635]"
+                  >
+                    <option value="none">No extra marketing add-on ($0)</option>
+                    <option value="email-seo">Email Marketing &amp; Automation (+$100–$300)</option>
+                    <option value="ads-setup">Paid Ads Setup (+$100–$300, ad budget excluded)</option>
+                    <option value="full-bundle">SEO &amp; Product Visibility (+$100–$350)</option>
+                  </select>
+                </div>
+
+                <div className="p-4 rounded-xl border border-white/[0.08] bg-[#0B0F17] flex items-center justify-between gap-3">
+                  <div>
+                    <div className="text-xs font-bold text-[#F8FAFC] flex items-center gap-1.5">
+                      <Sparkles className="w-4 h-4 text-[#A3E635]" />
+                      Reviews / Product Page Boost
+                    </div>
+                    <div className="text-[11px] text-[#CBD5E1] mt-0.5">
+                      Product reviews &amp; trust signals (+$50–$150)
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    aria-label="Toggle reviews and product page boost"
+                    onClick={() => setIncludeSpeedOrTrust(!includeSpeedOrTrust)}
+                    className={`w-12 h-6 rounded-full transition-colors relative p-1 flex-shrink-0 ${
+                      includeSpeedOrTrust ? 'bg-[#A3E635]' : 'bg-white/20'
+                    }`}
+                  >
+                    <div
+                      className={`w-4 h-4 rounded-full bg-[#0B0F17] transition-transform ${
+                        includeSpeedOrTrust ? 'translate-x-6' : 'translate-x-0'
+                      }`}
+                    />
+                  </button>
+                </div>
+              </div>
+            </>
+          )}
         </div>
 
         {/* Right Live Estimate Card */}
@@ -194,30 +239,32 @@ export const ProjectCalculatorModal: React.FC<ProjectCalculatorProps> = ({
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <span className="text-xs uppercase font-semibold text-[#CBD5E1] tracking-wider">
-                Estimated Investment
+                Starting Range
               </span>
               <span className="text-[11px] font-semibold text-[#34D399]">
-                Transparent Quote
+                Transparent Pricing
               </span>
             </div>
 
             <div>
-              <div className="font-heading text-3xl font-extrabold text-[#A3E635] tracking-tight">
-                ${estimatedMin.toLocaleString()} - ${estimatedMax.toLocaleString()}
+              <div className="font-heading text-3xl font-extrabold text-[#A3E635] tracking-tight tabular-nums">
+                {displayRange}
               </div>
-              <p className="text-xs text-[#CBD5E1] mt-1.5 leading-relaxed">
-                Includes full Shopify setup, mobile optimization, QA testing, and post-launch support.
+              <p className="text-xs text-[#CBD5E1] mt-2 leading-relaxed">
+                {PRICING_DISCLAIMER}
               </p>
             </div>
 
             <div className="pt-4 border-t border-white/[0.08] space-y-2.5 text-xs text-[#CBD5E1]">
               <div className="flex justify-between">
                 <span>Estimated Timeline:</span>
-                <span className="font-semibold text-[#F8FAFC]">{baseWeeks} to {baseWeeks + 1} Weeks</span>
+                <span className="font-semibold text-[#F8FAFC]">
+                  {supportMode === 'monthly' ? 'Monthly Retainer' : supportMode === 'hourly' ? 'Flexible Hours' : timeframe}
+                </span>
               </div>
               <div className="flex justify-between">
-                <span>Core Platform:</span>
-                <span className="font-semibold text-[#34D399]">Shopify Liquid + CRO</span>
+                <span>Hourly Rate:</span>
+                <span className="font-semibold text-[#34D399]">{HOURLY_RATE_DISPLAY}</span>
               </div>
               <div className="flex justify-between">
                 <span>Lead Developer:</span>
@@ -236,7 +283,7 @@ export const ProjectCalculatorModal: React.FC<ProjectCalculatorProps> = ({
               Send Estimate &amp; Request Audit
             </button>
             <p className="text-[11px] text-center text-[#CBD5E1]">
-              No obligation. I reply within 2 hours with a clear plan.
+              No obligation. Free store review included.
             </p>
           </div>
         </div>

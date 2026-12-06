@@ -17,6 +17,17 @@ export interface ServiceItem {
   techStack: string[];
   timeline: string;
   startingPrice: string;
+  priceNote?: string;
+}
+
+export interface PricingPackage {
+  id: string;
+  name: string;
+  price: string;
+  description: string;
+  highlights: string[];
+  popular?: boolean;
+  ctaLabel: string;
 }
 
 export interface ProblemSolutionItem {

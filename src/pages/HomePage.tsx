@@ -16,7 +16,7 @@ import {
   CreditCard,
   Zap,
   Route,
-  Bot,
+  Package,
   Plus,
   Minus,
   ExternalLink,
@@ -28,6 +28,7 @@ import { PageRoute, CaseStudy, ServiceItem } from '../types';
 import {
   PROBLEM_SOLUTIONS,
   SERVICES_DATA,
+  PACKAGES_DATA,
   PROCESS_STEPS,
   PORTFOLIO_DATA,
   TOOLS_MARQUEE,
@@ -41,8 +42,11 @@ import { MagneticButton } from '../components/MagneticButton';
 import { ToolLogo } from '../components/ToolLogos';
 import { FiverrReviewsCarousel } from '../components/FiverrReviewsCarousel';
 import {
+  BUSINESS_EMAIL,
   WHATSAPP_URL,
   WHATSAPP_NUMBER_DISPLAY,
+  HOURLY_RATE_DISPLAY,
+  PRICING_DISCLAIMER,
   FOUNDER_PORTRAIT_URL,
   FOUNDER_PORTRAIT_SRCSET,
   buildCloudinarySrcSet,
@@ -64,25 +68,6 @@ export const HomePage: React.FC<HomePageProps> = ({
   // FAQ State (default 6 Shopify questions, expandable to all 15)
   const [openFaq, setOpenFaq] = useState<string>('faq-timeline');
   const [showAllFaqs, setShowAllFaqs] = useState<boolean>(false);
-
-  // Hero visibility observer (pauses hero glow when scrolled off-screen)
-  const heroSectionRef = useRef<HTMLElement>(null);
-  const [isHeroVisible, setIsHeroVisible] = useState<boolean>(true);
-
-  useEffect(() => {
-    const el = heroSectionRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]) {
-          setIsHeroVisible(entries[0].isIntersecting);
-        }
-      },
-      { threshold: 0.01 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
 
   // Process Timeline Scroll Progress
   const processSectionRef = useRef<HTMLElement>(null);
@@ -153,9 +138,9 @@ export const HomePage: React.FC<HomePageProps> = ({
         return <Zap className="w-5 h-5" aria-hidden="true" />;
       case 'Route':
         return <Route className="w-5 h-5" aria-hidden="true" />;
-      case 'Bot':
+      case 'Package':
       default:
-        return <Bot className="w-5 h-5" aria-hidden="true" />;
+        return <Package className="w-5 h-5" aria-hidden="true" />;
     }
   };
 
@@ -175,28 +160,20 @@ export const HomePage: React.FC<HomePageProps> = ({
         }}
       />
 
-      {/* 1. HERO SECTION (Animated square grid + drifting lime/emerald blobs + noise overlay) */}
-      <section
-        ref={heroSectionRef}
-        className={`relative overflow-hidden bg-[#0B0F17] pt-16 pb-20 sm:pt-24 sm:pb-28 ${
-          isHeroVisible ? '' : 'hero-paused'
-        }`}
-      >
-        {/* Faint Square Grid with Radial Mask */}
-        <div className="absolute inset-0 bg-square-grid pointer-events-none" aria-hidden="true" />
+      {/* 1. HERO SECTION (11% 48px square grid with radial mask + drifting 500px lime 30% & emerald 25% glow blobs + noise overlay) */}
+      <section className="relative overflow-hidden bg-[#0B0F17] pt-16 pb-20 sm:pt-24 sm:pb-28">
+        {/* Background Layer (z-0, always behind content, visible on mobile & desktop, active animation) */}
+        <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
+          {/* Square Grid (11% white opacity, 48px squares, radial edge fade) */}
+          <div className="absolute inset-0 bg-square-grid" />
 
-        {/* Two Slow-Drifting Blurred Glow Blobs (15–20% opacity) */}
-        <div
-          className="animate-blob-one absolute -top-24 left-1/4 w-[420px] h-[420px] rounded-full bg-[#A3E635]/[0.16] blur-[120px] pointer-events-none"
-          aria-hidden="true"
-        />
-        <div
-          className="animate-blob-two absolute top-1/3 right-1/5 w-[440px] h-[440px] rounded-full bg-[#34D399]/[0.15] blur-[130px] pointer-events-none"
-          aria-hidden="true"
-        />
+          {/* Two Slow-Drifting Blurred Glow Blobs (500px, blur 120px, 20s drift) */}
+          <div className="animate-blob-one absolute -top-28 -left-24 sm:left-[12%] w-[500px] h-[500px] rounded-full bg-[#A3E635]/30 blur-[120px]" />
+          <div className="animate-blob-two absolute top-1/4 -right-24 sm:right-[10%] w-[500px] h-[500px] rounded-full bg-[#34D399]/25 blur-[120px]" />
 
-        {/* Subtle Noise Texture Overlay */}
-        <div className="absolute inset-0 bg-noise-overlay pointer-events-none" aria-hidden="true" />
+          {/* Subtle Noise Texture Overlay */}
+          <div className="absolute inset-0 bg-noise-overlay" />
+        </div>
 
         <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 text-center flex flex-col items-center gap-6 sm:gap-7">
           {/* Availability Badge */}
@@ -435,14 +412,19 @@ export const HomePage: React.FC<HomePageProps> = ({
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between">
-                    <span className="text-xs font-medium text-[#CBD5E1] tabular-nums">
-                      {service.startingPrice === 'Custom Quote' ? 'Custom scope' : `From ${service.startingPrice}`}
-                    </span>
+                  <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between gap-2">
+                    <div className="text-xs font-semibold text-[#F8FAFC] tabular-nums">
+                      <span>{service.startingPrice}</span>
+                      {service.priceNote && (
+                        <span className="block text-[11px] font-normal text-[#CBD5E1]">
+                          ({service.priceNote.toLowerCase()})
+                        </span>
+                      )}
+                    </div>
                     <button
                       type="button"
                       onClick={() => onSelectService(service)}
-                      className="text-sm font-semibold text-[#A3E635] hover:text-[#BEF264] inline-flex items-center gap-1.5 transition-colors"
+                      className="text-sm font-semibold text-[#A3E635] hover:text-[#BEF264] inline-flex items-center gap-1.5 transition-colors shrink-0"
                     >
                       <span>Learn more</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
@@ -452,6 +434,10 @@ export const HomePage: React.FC<HomePageProps> = ({
               </ScrollReveal>
             ))}
           </div>
+
+          <p className="text-xs text-[#CBD5E1] text-center">
+            {PRICING_DISCLAIMER}
+          </p>
 
           {/* Section Next Step */}
           <ScrollReveal>
@@ -469,6 +455,98 @@ export const HomePage: React.FC<HomePageProps> = ({
               </button>
             </div>
           </ScrollReveal>
+        </div>
+      </section>
+
+      {/* 4B. PACKAGES & PRICING SECTION (4 cards, Growth Optimization Most Popular + $15/hour) */}
+      <section id="pricing" className="bg-[#0B0F17] pt-20 sm:pt-24 pb-4">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-12">
+          <ScrollReveal>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+              <div className="max-w-2xl space-y-3">
+                <p className="text-xs font-semibold uppercase tracking-widest text-[#A3E635]">
+                  Packages &amp; Pricing
+                </p>
+                <h2 className="section-heading text-3xl sm:text-4xl font-bold text-[#F8FAFC]">
+                  Clear packages built for every stage of growth
+                </h2>
+                <p className="text-base text-[#CBD5E1] leading-relaxed">
+                  {PRICING_DISCLAIMER}
+                </p>
+              </div>
+
+              <div className="self-start md:self-auto px-4 py-2.5 rounded-xl bg-[#121826] border border-white/[0.08] text-xs font-medium text-[#CBD5E1] whitespace-nowrap">
+                Hourly Support: <strong className="text-[#A3E635] font-bold">{HOURLY_RATE_DISPLAY}</strong>
+              </div>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {PACKAGES_DATA.map((pkg, idx) => (
+              <ScrollReveal key={pkg.id} delayMs={idx * 80} className="h-full">
+                <div
+                  className={`h-full rounded-2xl p-6 flex flex-col justify-between space-y-6 transition-colors ${
+                    pkg.popular
+                      ? 'bg-[#121826] border-2 border-[#A3E635] shadow-[0_12px_36px_rgba(163,230,53,0.12)]'
+                      : 'bg-[#121826] border border-white/[0.08] hover:border-[#A3E635]/40'
+                  }`}
+                >
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="text-lg font-bold text-[#F8FAFC]">{pkg.name}</h3>
+                      {pkg.popular && (
+                        <span className="px-2.5 py-1 rounded-lg bg-[#A3E635] text-[#0B0F17] text-[11px] font-bold whitespace-nowrap">
+                          Most Popular
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="text-2xl font-extrabold text-[#A3E635] tabular-nums">
+                      {pkg.price}
+                    </div>
+
+                    <p className="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed">
+                      {pkg.description}
+                    </p>
+
+                    <ul className="space-y-2 pt-2 border-t border-white/[0.08]">
+                      {pkg.highlights.map((item, i) => (
+                        <li key={i} className="flex items-start gap-2 text-xs text-[#CBD5E1]">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#34D399] shrink-0 mt-0.5" aria-hidden="true" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => onOpenAudit(pkg.name)}
+                    className={`btn-shine w-full py-3 px-4 rounded-xl font-bold text-xs inline-flex items-center justify-center gap-1.5 transition-colors ${
+                      pkg.popular
+                        ? 'bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0F17]'
+                        : 'bg-[#0B0F17] hover:bg-[#A3E635] text-[#F8FAFC] hover:text-[#0B0F17] border border-white/[0.12]'
+                    }`}
+                  >
+                    <span>{pkg.ctaLabel}</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-5 py-4 rounded-xl bg-[#121826] border border-white/[0.08] text-xs text-[#CBD5E1]">
+            <span>{PRICING_DISCLAIMER}</span>
+            <button
+              type="button"
+              onClick={() => onNavigate('calculator')}
+              className="font-semibold text-[#A3E635] hover:underline inline-flex items-center gap-1 whitespace-nowrap"
+            >
+              <span>Open Interactive Scope Estimator</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </section>
 
@@ -973,16 +1051,12 @@ export const HomePage: React.FC<HomePageProps> = ({
 
       {/* 10. FINAL CTA SECTION (Lighter version of hero grid + glow) */}
       <section id="audit" className="relative overflow-hidden bg-[#0F1420] border-t border-white/[0.08] py-20 sm:py-28">
-        <div className="absolute inset-0 bg-square-grid-light pointer-events-none" aria-hidden="true" />
-        <div
-          className="absolute -bottom-24 left-1/3 w-[380px] h-[380px] rounded-full bg-[#A3E635]/[0.12] blur-[120px] pointer-events-none"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute -top-20 right-1/4 w-[360px] h-[360px] rounded-full bg-[#34D399]/[0.1] blur-[120px] pointer-events-none"
-          aria-hidden="true"
-        />
-        <div className="absolute inset-0 bg-noise-overlay pointer-events-none" aria-hidden="true" />
+        <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
+          <div className="absolute inset-0 bg-square-grid-light" />
+          <div className="animate-blob-one absolute -bottom-28 left-1/4 w-[420px] h-[420px] rounded-full bg-[#A3E635]/15 blur-[120px]" />
+          <div className="animate-blob-two absolute -top-24 right-1/4 w-[400px] h-[400px] rounded-full bg-[#34D399]/15 blur-[120px]" />
+          <div className="absolute inset-0 bg-noise-overlay" />
+        </div>
 
         <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 text-center space-y-8">
           <div className="max-w-2xl mx-auto space-y-4">
@@ -1018,7 +1092,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             </a>
 
             <a
-              href="mailto:akiplextechnologies@gmail.com?cc=samson@hotdeal.space&subject=Free%20Shopify%20Store%20Audit%20Request"
+              href={`mailto:${BUSINESS_EMAIL}?subject=Free%20Shopify%20Store%20Audit%20Request`}
               className="w-full sm:w-auto px-6 py-4 rounded-2xl bg-[#121826] hover:bg-[#182032] border border-white/[0.08] text-[#F8FAFC] font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors"
             >
               <Mail className="w-4 h-4 text-[#A3E635]" aria-hidden="true" />
@@ -1027,7 +1101,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
 
           <p className="text-xs text-[#CBD5E1]">
-            Direct response in under 2 hours · akiplextechnologies@gmail.com · {WHATSAPP_NUMBER_DISPLAY}
+            Direct response in under 2 hours · {BUSINESS_EMAIL} · {WHATSAPP_NUMBER_DISPLAY}
           </p>
         </div>
       </section>

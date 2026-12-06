@@ -56,25 +56,33 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
           </p>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 p-4 rounded-xl bg-[#0B0F17] border border-white/[0.08]">
-          <div className="space-y-1">
-            <div className="flex items-center gap-1.5 text-xs text-[#CBD5E1]">
-              <Tag className="w-3.5 h-3.5 text-[#A3E635]" />
-              <span>Starting Investment</span>
+        <div className="space-y-2">
+          <div className="grid grid-cols-2 gap-4 p-4 rounded-xl bg-[#0B0F17] border border-white/[0.08]">
+            <div className="space-y-1">
+              <div className="flex items-center gap-1.5 text-xs text-[#CBD5E1]">
+                <Tag className="w-3.5 h-3.5 text-[#A3E635]" />
+                <span>Starting Price</span>
+              </div>
+              <div className="text-lg font-bold text-[#F8FAFC] tabular-nums">
+                {service.startingPrice}
+              </div>
+              {service.priceNote && (
+                <div className="text-[11px] text-[#CBD5E1]">{service.priceNote}</div>
+              )}
             </div>
-            <div className="text-lg font-bold text-[#F8FAFC] tabular-nums">
-              {service.startingPrice}
+            <div className="space-y-1">
+              <div className="flex items-center gap-1.5 text-xs text-[#CBD5E1]">
+                <Clock className="w-3.5 h-3.5 text-[#34D399]" />
+                <span>Estimated Timeline</span>
+              </div>
+              <div className="text-lg font-bold text-[#F8FAFC] tabular-nums">
+                {service.timeline}
+              </div>
             </div>
           </div>
-          <div className="space-y-1">
-            <div className="flex items-center gap-1.5 text-xs text-[#CBD5E1]">
-              <Clock className="w-3.5 h-3.5 text-[#34D399]" />
-              <span>Estimated Timeline</span>
-            </div>
-            <div className="text-lg font-bold text-[#F8FAFC] tabular-nums">
-              {service.timeline}
-            </div>
-          </div>
+          <p className="text-[11px] text-[#CBD5E1]">
+            Starting prices. Final quote after a free store review, based on scope.
+          </p>
         </div>
 
         <div className="space-y-3">

@@ -94,8 +94,7 @@ export function updateSeoTags(metadata: SeoMetaData) {
       '@type': 'ContactPoint',
       telephone: '+15793029215',
       contactType: 'customer service',
-      email: 'akiplextechnologies@gmail.com',
-      alternateEmail: 'samson@hotdeal.space',
+      email: 'samson@akiplextechnologies.com',
       availableLanguage: ['English'],
     },
     sameAs: [

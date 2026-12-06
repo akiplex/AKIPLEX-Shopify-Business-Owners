@@ -14,7 +14,12 @@ import {
 } from 'lucide-react';
 import { ContactFormData, CompressionResult } from '../types';
 import { SeoHead } from '../components/SeoHead';
-import { WHATSAPP_NUMBER_DISPLAY, WHATSAPP_NUMBER_E164, WHATSAPP_URL } from '../constants/site';
+import {
+  BUSINESS_EMAIL,
+  WHATSAPP_NUMBER_DISPLAY,
+  WHATSAPP_NUMBER_E164,
+  WHATSAPP_URL,
+} from '../constants/site';
 
 const ImageCompressorTool = lazy(() =>
   import('../components/ImageCompressorTool').then((m) => ({
@@ -36,7 +41,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
     email: '',
     company: '',
     serviceCategory: prefilledService || 'Free Store Audit',
-    budgetRange: '$1,800 - $3,000',
+    budgetRange: 'Free Store Audit First',
     timeline: 'Within 2 Weeks',
     message: prefilledEstimate ? `Attached Estimate Scope: ${prefilledEstimate}` : '',
     attachment: null,
@@ -162,7 +167,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                       email: '',
                       company: '',
                       serviceCategory: 'Free Store Audit',
-                      budgetRange: '$1,800 - $3,000',
+                      budgetRange: 'Free Store Audit First',
                       timeline: 'Within 2 Weeks',
                       message: '',
                       attachment: null,
@@ -238,13 +243,20 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     className="w-full py-3 px-4 rounded-xl bg-[#0B0F17] border border-white/[0.08] text-sm text-[#F8FAFC] focus:outline-none focus:border-[#A3E635]"
                   >
                     <option value="Free Store Audit">Free Shopify Store Audit</option>
-                    <option value="Shopify Store Design & Development">Shopify Store Design &amp; Development</option>
-                    <option value="Shopify Store Redesign">Shopify Store Redesign</option>
-                    <option value="Conversion Rate Optimization (CRO)">Conversion Rate Optimization (CRO)</option>
-                    <option value="Shopify SEO & Visibility">Shopify SEO &amp; Search Visibility</option>
-                    <option value="Klaviyo & Email Automation">Klaviyo &amp; Email Automation</option>
-                    <option value="Payment Gateway Setup">Payment Gateway Setup</option>
-                    <option value="Ecommerce Growth & Digital Marketing">Ecommerce Growth &amp; Digital Marketing</option>
+                    <option value="Shopify Store Design & Redesign">Shopify Store Design &amp; Redesign ($150–$400)</option>
+                    <option value="Product Page Optimization & Buy Now">Product Page Optimization &amp; Buy Now ($50–$150)</option>
+                    <option value="Website Speed Optimization">Website Speed Optimization ($75–$250)</option>
+                    <option value="Email Marketing & Automation">Email Marketing &amp; Automation ($100–$300)</option>
+                    <option value="Product Reviews & Trust Signals">Product Reviews &amp; Trust Signals ($50–$150)</option>
+                    <option value="SEO & Product Visibility">SEO &amp; Product Visibility ($100–$350)</option>
+                    <option value="Paid Ads Setup">Paid Ads Setup ($100–$300, ad budget excluded)</option>
+                    <option value="Payment Gateway Setup & Checkout Fix">Payment Gateway Setup &amp; Checkout Fix ($50–$200)</option>
+                    <option value="Trending Product Research & Testing">Trending Product Research &amp; Testing ($75–$250)</option>
+                    <option value="Product Upload & Dropshipping Setup">Product Upload &amp; Dropshipping Setup ($50–$200)</option>
+                    <option value="Starter Fix">Starter Fix Package ($100–$150)</option>
+                    <option value="Growth Optimization">Growth Optimization Package ($250–$450)</option>
+                    <option value="Full Store Growth Setup">Full Store Growth Setup ($500–$900)</option>
+                    <option value="Ongoing Growth Management">Ongoing Growth Management ($200–$500 / month)</option>
                   </select>
                 </div>
               </div>
@@ -261,12 +273,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     onChange={handleChange}
                     className="w-full py-3 px-4 rounded-xl bg-[#0B0F17] border border-white/[0.08] text-sm text-[#F8FAFC] focus:outline-none focus:border-[#A3E635]"
                   >
-                    <option value="Free Audit First">Free Audit First / Custom Quote</option>
-                    <option value="Under $1,000">Under $1,000</option>
-                    <option value="$1,000 - $1,800">$1,000 - $1,800</option>
-                    <option value="$1,800 - $3,000">$1,800 - $3,000</option>
-                    <option value="$3,000 - $5,000">$3,000 - $5,000</option>
-                    <option value="$5,000+">$5,000+</option>
+                    <option value="Free Store Audit First">Free Audit First / Custom Quote</option>
+                    <option value="$50 - $150">$50 – $150 (Single Fix / Optimization)</option>
+                    <option value="$150 - $400">$150 – $400 (Store Design / Redesign)</option>
+                    <option value="$250 - $450">$250 – $450 (Growth Optimization)</option>
+                    <option value="$500 - $900">$500 – $900 (Full Store Growth Setup)</option>
+                    <option value="$200 - $500 / month">$200 – $500 / month (Ongoing Growth)</option>
+                    <option value="$15 / hour">$15 / hour (Hourly Support)</option>
                   </select>
                 </div>
 
@@ -416,23 +429,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   <Mail className="w-5 h-5" />
                 </div>
                 <div className="space-y-1.5 min-w-0">
-                  <div className="text-xs font-semibold text-[#CBD5E1]">Email Addresses</div>
+                  <div className="text-xs font-semibold text-[#CBD5E1]">Business Email</div>
                   <div className="truncate">
-                    <span className="text-[11px] uppercase tracking-wider font-semibold text-[#CBD5E1] mr-1.5">Primary:</span>
                     <a
-                      href="mailto:akiplextechnologies@gmail.com"
-                      className="text-xs font-semibold text-[#A3E635] hover:underline break-all"
+                      href={`mailto:${BUSINESS_EMAIL}`}
+                      className="text-xs sm:text-sm font-semibold text-[#A3E635] hover:underline break-all"
                     >
-                      akiplextechnologies@gmail.com
-                    </a>
-                  </div>
-                  <div className="truncate">
-                    <span className="text-[11px] uppercase tracking-wider font-semibold text-[#CBD5E1] mr-1.5">Secondary:</span>
-                    <a
-                      href="mailto:samson@hotdeal.space"
-                      className="text-xs font-medium text-[#F8FAFC] hover:text-[#A3E635] hover:underline break-all"
-                    >
-                      samson@hotdeal.space
+                      {BUSINESS_EMAIL}
                     </a>
                   </div>
                 </div>

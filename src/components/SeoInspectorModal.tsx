@@ -185,8 +185,7 @@ export const SeoInspectorModal: React.FC<SeoInspectorModalProps> = ({
     contactPoint: {
       '@type': 'ContactPoint',
       telephone: '+15793029215',
-      email: 'akiplextechnologies@gmail.com',
-      secondaryEmail: 'samson@hotdeal.space',
+      email: 'samson@akiplextechnologies.com',
     },
   },
   null,
