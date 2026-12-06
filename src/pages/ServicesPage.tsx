@@ -1,5 +1,20 @@
 import React, { useState } from 'react';
-import { Globe, Bot, Smartphone, ShoppingCart, Palette, Server, ArrowRight, CheckCircle2, Clock, Tag } from 'lucide-react';
+import {
+  ShoppingCart,
+  Palette,
+  TrendingUp,
+  Search,
+  Mail,
+  Target,
+  CreditCard,
+  Zap,
+  Route,
+  Bot,
+  ArrowRight,
+  CheckCircle2,
+  Clock,
+  Tag,
+} from 'lucide-react';
 import { PageRoute } from '../types';
 import { SERVICES_DATA } from '../data/mockData';
 import { SeoHead } from '../components/SeoHead';
@@ -15,7 +30,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
 
-  const categories = ['All', 'Ecommerce', 'Growth', 'Marketing', 'Engineering', 'Artificial Intelligence', 'Design'];
+  const categories = ['All', 'Ecommerce', 'Growth', 'Marketing', 'Engineering', 'Design', 'Artificial Intelligence'];
 
   const filteredServices = selectedCategory === 'All'
     ? SERVICES_DATA
@@ -26,40 +41,65 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
     onNavigate('contact');
   };
 
+  const renderIcon = (iconName: string) => {
+    switch (iconName) {
+      case 'ShoppingCart':
+        return <ShoppingCart className="w-6 h-6" aria-hidden="true" />;
+      case 'Palette':
+        return <Palette className="w-6 h-6" aria-hidden="true" />;
+      case 'TrendingUp':
+        return <TrendingUp className="w-6 h-6" aria-hidden="true" />;
+      case 'Search':
+        return <Search className="w-6 h-6" aria-hidden="true" />;
+      case 'Mail':
+        return <Mail className="w-6 h-6" aria-hidden="true" />;
+      case 'Target':
+        return <Target className="w-6 h-6" aria-hidden="true" />;
+      case 'CreditCard':
+        return <CreditCard className="w-6 h-6" aria-hidden="true" />;
+      case 'Zap':
+        return <Zap className="w-6 h-6" aria-hidden="true" />;
+      case 'Route':
+        return <Route className="w-6 h-6" aria-hidden="true" />;
+      case 'Bot':
+      default:
+        return <Bot className="w-6 h-6" aria-hidden="true" />;
+    }
+  };
+
   return (
-    <div className="pt-10 sm:pt-14 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+    <div className="pt-12 pb-20 max-w-[1200px] mx-auto px-4 sm:px-6 space-y-12">
       <SeoHead
         metadata={{
-          title: 'Engineering & AI Services | Akiplex Technologies',
+          title: 'Shopify & Ecommerce Services | AKIPLEX Technologies',
           description:
-            'Explore Akiplex Technologies full suite of software development services: Custom Web Architecture, Mobile Apps, Gemini AI Workflows, Cloud DevOps, and CRM Systems.',
-          canonicalUrl: 'https://akiplextechnologies.lovable.app/services',
+            'Explore Shopify store design, redesign, conversion rate optimization (CRO), technical SEO, Klaviyo automation, and payment gateway setup by Akinpelu Samson.',
+          canonicalUrl: 'https://akiplextechnologies.com/services',
           schemaType: 'Service',
         }}
       />
 
-      {/* Header Banner */}
       <div className="text-center space-y-4 max-w-3xl mx-auto">
-        <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-[#A6CF03]/10 text-[#A6CF03] border border-[#A6CF03]/30">
-          Tailored Technical Solutions
-        </span>
-        <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
-          Enterprise Software & AI Capabilities
+        <p className="text-xs font-semibold uppercase tracking-widest text-[#A3E635]">
+          Services & Pricing
+        </p>
+        <h1 className="text-3xl sm:text-5xl font-extrabold text-[#F8FAFC] tracking-tight">
+          Shopify & Ecommerce Growth Capabilities
         </h1>
-        <p className="text-sm sm:text-base text-slate-200 leading-relaxed font-medium">
-          We combine cutting-edge technology stacks with clean architectural design principles to build fast, secure, and future-proof digital products.
+        <p className="text-base text-[#94A3B8] leading-relaxed">
+          Clear, honest project pricing and practical execution designed to make your Shopify store faster, easier to trust, and built to convert.
         </p>
 
-        {/* Category Pills */}
         <div className="flex flex-wrap items-center justify-center gap-2 pt-4">
           {categories.map((cat) => (
             <button
               key={cat}
+              type="button"
               onClick={() => setSelectedCategory(cat)}
-              className={`px-4 py-2 rounded-full text-xs font-bold transition-all ${
+              className={`px-4 py-2 rounded-xl text-xs font-semibold transition-colors ${
                 selectedCategory === cat
-                  ? 'bg-[#A6CF03] text-black shadow-md shadow-[#A6CF03]/20'
-                  : 'bg-slate-900 text-slate-200 hover:bg-slate-800 hover:text-white border border-slate-800'
+                  ? 'bg-[#A3E635] text-[#0B0F17]'
+                  : 'bg-[#121826] text-[#94A3B8] hover:text-[#F8FAFC] border border-white/[0.08]'
               }`}
             >
               {cat}
@@ -68,99 +108,81 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
         </div>
       </div>
 
-      {/* Services Cards */}
-      <div className="space-y-12">
-        {filteredServices.map((service, index) => (
+      <div className="space-y-8">
+        {filteredServices.map((service) => (
           <div
             key={service.id}
-            className={`p-8 md:p-12 rounded-3xl bg-slate-900 border border-slate-800 shadow-xl hover:border-[#A6CF03]/40 transition-all grid grid-cols-1 lg:grid-cols-3 gap-8 items-start ${
-              index % 2 === 1 ? 'lg:flex-row-reverse' : ''
-            }`}
+            className="p-6 sm:p-10 rounded-2xl bg-[#121826] border border-white/[0.08] hover:border-[#A3E635]/40 transition-colors grid grid-cols-1 lg:grid-cols-3 gap-8 items-start"
           >
-            {/* Col 1 & 2: Details */}
-            <div className="lg:col-span-2 space-y-6">
-              <div className="flex items-center gap-3">
-                <div className="p-3 rounded-2xl bg-[#A6CF03]/10 text-[#A6CF03]">
-                  {service.iconName === 'Globe' && <Globe className="w-6 h-6" />}
-                  {service.iconName === 'Bot' && <Bot className="w-6 h-6" />}
-                  {service.iconName === 'Smartphone' && <Smartphone className="w-6 h-6" />}
-                  {service.iconName === 'ShoppingCart' && <ShoppingCart className="w-6 h-6" />}
-                  {service.iconName === 'Palette' && <Palette className="w-6 h-6" />}
-                  {service.iconName === 'Server' && <Server className="w-6 h-6" />}
+            <div className="lg:col-span-2 space-y-5">
+              <div className="flex items-center gap-4">
+                <div className="p-3 rounded-xl bg-[#A3E635]/10 text-[#A3E635]">
+                  {renderIcon(service.iconName)}
                 </div>
                 <div>
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#A6CF03]">
+                  <div className="text-xs font-medium text-[#A3E635]">
                     {service.category}
-                  </span>
-                  <h2 className="text-2xl sm:text-3xl font-bold text-white">
+                  </div>
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#F8FAFC]">
                     {service.title}
                   </h2>
                 </div>
               </div>
 
-              <p className="text-sm text-slate-200 leading-relaxed font-medium">
+              <p className="text-sm sm:text-base text-[#94A3B8] leading-relaxed">
                 {service.fullDesc}
               </p>
 
-              {/* Feature Checklist */}
-              <div className="space-y-2 pt-2">
-                <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
-                  Key Capabilities
-                </h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div className="space-y-2.5">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#F8FAFC]">
+                  Key Deliverables
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {service.features.map((feat, i) => (
-                    <div key={i} className="flex items-center gap-2 text-xs text-slate-200 font-medium">
-                      <CheckCircle2 className="w-4 h-4 text-[#A6CF03] flex-shrink-0" />
+                    <div key={i} className="flex items-start gap-2 text-sm text-[#94A3B8]">
+                      <CheckCircle2 className="w-4 h-4 text-[#A3E635] shrink-0 mt-0.5" aria-hidden="true" />
                       <span>{feat}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              {/* Tech Stack Badges */}
-              <div className="space-y-2 pt-2">
-                <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
-                  Core Technologies
-                </h4>
-                <div className="flex flex-wrap gap-2">
-                  {service.techStack.map((tech, i) => (
-                    <span
-                      key={i}
-                      className="px-3 py-1 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+              <div className="flex flex-wrap items-center gap-2 text-xs text-[#94A3B8] pt-1">
+                {service.techStack.map((tech, i) => (
+                  <React.Fragment key={i}>
+                    <span className="text-[#F8FAFC]">{tech}</span>
+                    {i < service.techStack.length - 1 && (
+                      <span className="text-white/20" aria-hidden="true">·</span>
+                    )}
+                  </React.Fragment>
+                ))}
               </div>
             </div>
 
-            {/* Col 3: Pricing & Action Box */}
-            <div className="p-6 md:p-8 rounded-2xl bg-slate-950 border border-slate-800 space-y-6">
-              <div className="space-y-3">
-                <div className="flex items-center gap-2 text-xs text-slate-400">
-                  <Tag className="w-4 h-4 text-[#A6CF03]" />
+            <div className="p-6 rounded-2xl bg-[#0B0F17] border border-white/[0.08] space-y-5">
+              <div className="space-y-1.5">
+                <div className="flex items-center gap-2 text-xs text-[#94A3B8]">
+                  <Tag className="w-4 h-4 text-[#A3E635]" aria-hidden="true" />
                   <span>Starting Investment</span>
                 </div>
-                <div className="text-3xl font-extrabold text-white">
+                <div className="text-2xl sm:text-3xl font-bold text-[#F8FAFC] tabular-nums">
                   {service.startingPrice}
                 </div>
               </div>
 
-              <div className="space-y-3 pt-4 border-t border-slate-800 text-xs text-slate-300">
-                <div className="flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-cyan-400" />
-                  <span>Estimated Delivery: <strong className="text-white">{service.timeline}</strong></span>
-                </div>
+              <div className="pt-4 border-t border-white/[0.08] text-xs text-[#94A3B8] flex items-center gap-2">
+                <Clock className="w-4 h-4 text-[#34D399]" aria-hidden="true" />
+                <span>Estimated Timeline: <strong className="text-[#F8FAFC]">{service.timeline}</strong></span>
               </div>
 
-              <a
-                href={`mailto:akiplextechnologies@gmail.com?cc=samson@hotdeal.space&subject=${encodeURIComponent(`Quote Request: ${service.title}`)}&body=${encodeURIComponent(`Hi Samson,\n\nI would like to request a project quote for: ${service.title}.\n\nEstimated timeline needed: ${service.timeline}\n\nProject details:\n`)}`}
-                className="w-full py-3.5 px-4 rounded-xl bg-[#A6CF03] hover:bg-[#B8E000] text-black font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg shadow-[#A6CF03]/20 transition-all"
+              <button
+                type="button"
+                onClick={() => handleQuoteClick(service.title)}
+                className="btn-shine w-full py-3.5 px-4 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0F17] font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors"
               >
-                Request Quote For {service.title}
-                <ArrowRight className="w-4 h-4 text-black" />
-              </a>
+                <span>Get a Free Store Audit</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </button>
             </div>
           </div>
         ))}

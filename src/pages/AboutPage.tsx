@@ -6,15 +6,11 @@ import {
   TrendingUp,
   Target,
   CheckCircle2,
-  Sparkles,
   ArrowRight,
   ShieldCheck,
   Star,
   ExternalLink,
   Instagram,
-  Award,
-  Layers,
-  Zap,
 } from 'lucide-react';
 import { OptimizedImage } from '../components/OptimizedImage';
 
@@ -46,17 +42,17 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
     {
       num: '02',
       title: 'User experience before aesthetics.',
-      desc: 'Seamless navigation and high conversion pathways take priority over superficial decoration.',
+      desc: 'Seamless navigation and clear conversion pathways take priority over superficial decoration.',
     },
     {
       num: '03',
       title: 'Data before assumptions.',
-      desc: 'Empirical analytics, user testing, and CRO data guide every performance decision.',
+      desc: 'Real analytics, user testing, and CRO data guide every storefront decision.',
     },
     {
       num: '04',
       title: 'Long term growth over short term results.',
-      desc: 'We build scalable ecommerce foundations engineered for continuous revenue expansion.',
+      desc: 'We build practical ecommerce foundations designed for sustainable revenue growth.',
     },
   ];
 
@@ -70,59 +66,59 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
   ];
 
   return (
-    <div className="pt-10 sm:pt-14 pb-20 space-y-16">
+    <div className="pt-12 pb-20 space-y-16">
       <SeoHead
         metadata={{
-          title: 'About Me | Akinpelu Samson | Founder & CEO of Akiplex Technologies',
+          title: 'About Akinpelu Samson | Founder & Shopify Developer at AKIPLEX Technologies',
           description:
-            'Akinpelu Samson is the Founder & CEO of Akiplex Technologies, specializing in Shopify development, ecommerce growth strategy, and digital marketing.',
-          canonicalUrl: 'https://akiplextechnologies.lovable.app/about',
+            'Akinpelu Samson is the Founder & Shopify Developer at AKIPLEX Technologies, specializing in Shopify development, conversion optimization, and ecommerce growth.',
+          canonicalUrl: 'https://akiplextechnologies.com/about',
         }}
       />
 
       {/* Cover Photo Banner */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-slate-800 bg-slate-950 p-4 sm:p-6 lg:p-8 min-h-[380px] sm:min-h-[460px] lg:min-h-[520px] flex flex-col justify-end">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+        <div className="relative rounded-2xl overflow-hidden border border-white/[0.08] bg-[#121826] min-h-[360px] sm:min-h-[440px] flex flex-col justify-end p-6 sm:p-10">
           <OptimizedImage
             src="https://res.cloudinary.com/fcxahwnk/image/upload/v1787147994/profile_pic_long_bjsp6s.jpg"
-            alt="Akiplex Technologies Cover Photo Banner"
-            className="absolute inset-0 w-full h-full object-cover object-top opacity-85"
+            alt="AKIPLEX Technologies Cover Photo Banner"
+            priority
+            className="absolute inset-0 w-full h-full object-cover object-top opacity-80"
           />
-          <div className="relative z-10 bg-gradient-to-t from-slate-950 via-slate-950/80 to-transparent rounded-2xl p-6 sm:p-10 mt-auto">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between w-full gap-4">
-              <div className="space-y-1">
-                <span className="px-3 py-1 rounded-full text-[11px] font-extrabold bg-[#A6CF03]/20 text-[#A6CF03] border border-[#A6CF03]/30 tracking-wider uppercase">
-                  Ecommerce Growth Studio
-                </span>
-                <h1 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-                  Akiplex Technologies
+          <div className="relative z-10 bg-gradient-to-t from-[#0B0F17] via-[#0B0F17]/85 to-transparent -m-6 sm:-m-10 p-6 sm:p-10 mt-auto">
+            <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
+              <div className="space-y-1.5">
+                <p className="text-xs font-semibold uppercase tracking-widest text-[#A3E635]">
+                  Shopify Partner & Ecommerce Growth Studio
+                </p>
+                <h1 className="text-2xl sm:text-4xl font-extrabold text-[#F8FAFC]">
+                  AKIPLEX Technologies
                 </h1>
-                <p className="text-xs sm:text-sm text-slate-300 font-medium">
+                <p className="text-sm text-[#94A3B8]">
                   Founded by Akinpelu Samson
                 </p>
               </div>
 
-              {/* Social Quick Badges */}
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <a
                   href="https://www.fiverr.com/akinpelu_segunn"
                   target="_blank"
-                  rel="noreferrer"
-                  className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-2 shadow-lg transition-all"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2.5 rounded-xl bg-[#34D399] hover:bg-[#34D399]/90 text-[#0B0F17] font-bold text-xs inline-flex items-center gap-1.5 transition-colors"
                 >
-                  <Star className="w-3.5 h-3.5 fill-slate-950" />
+                  <Star className="w-3.5 h-3.5 fill-[#0B0F17]" aria-hidden="true" />
                   Fiverr Profile
-                  <ExternalLink className="w-3 h-3" />
+                  <ExternalLink className="w-3 h-3" aria-hidden="true" />
                 </a>
                 <a
                   href="https://www.instagram.com/akiplex"
                   target="_blank"
-                  rel="noreferrer"
-                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-90 text-white font-bold text-xs flex items-center gap-2 shadow-lg transition-all"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2.5 rounded-xl bg-[#121826] border border-white/[0.08] hover:border-[#A3E635]/50 text-[#F8FAFC] font-semibold text-xs inline-flex items-center gap-1.5 transition-colors"
                 >
-                  <Instagram className="w-3.5 h-3.5" />
+                  <Instagram className="w-3.5 h-3.5 text-[#A3E635]" aria-hidden="true" />
                   @akiplex
-                  <ExternalLink className="w-3 h-3" />
+                  <ExternalLink className="w-3 h-3" aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -131,68 +127,72 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
       </div>
 
       {/* Main Content Area */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20 pt-10">
-        {/* Founder Intro Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Portrait Image (5 cols) with top-aligned framing so head is not cut off */}
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-16">
+        {/* Founder Intro Section (no background image, soft radial lime glow behind portrait) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-5 flex justify-center">
-            <div className="relative group w-full max-w-sm">
-              <div className="absolute -inset-1 bg-gradient-to-tr from-[#A6CF03] via-emerald-400 to-cyan-400 rounded-3xl blur opacity-40 group-hover:opacity-70 transition duration-500" />
-              <div className="relative rounded-3xl overflow-hidden border-2 border-slate-800 bg-slate-900 shadow-2xl p-6 sm:p-8 flex flex-col items-center">
+            <div className="relative w-full max-w-sm flex items-center justify-center">
+              <div
+                className="absolute inset-0 -m-6 rounded-full pointer-events-none"
+                style={{
+                  background:
+                    'radial-gradient(circle, rgba(163, 230, 53, 0.25) 0%, rgba(52, 211, 153, 0.08) 45%, transparent 72%)',
+                }}
+                aria-hidden="true"
+              />
+              <div className="relative w-full rounded-2xl overflow-hidden border border-white/[0.08] bg-[#121826] p-5 flex flex-col items-center">
                 <OptimizedImage
                   src="https://res.cloudinary.com/fcxahwnk/image/upload/v1787148002/profile_pic_short_jv0wv1.png"
-                  alt="Akinpelu Samson - Founder & CEO of Akiplex Technologies"
-                  className="w-full h-[400px] sm:h-[460px] object-contain object-top rounded-2xl transform hover:scale-105 transition-transform duration-500"
+                  alt="Akinpelu Samson — Founder & Shopify Developer at AKIPLEX Technologies"
+                  width={340}
+                  height={400}
+                  className="w-full h-[380px] object-contain object-top rounded-xl"
                 />
-                <div className="pt-6 text-white text-center w-full">
-                  <div className="font-extrabold text-xl text-white">Akinpelu Samson</div>
-                  <div className="text-xs text-[#A6CF03] font-bold mt-0.5">
-                    Founder & CEO, Akiplex Technologies
+                <div className="pt-5 text-center">
+                  <div className="font-heading font-bold text-lg text-[#F8FAFC]">
+                    Akinpelu Samson
                   </div>
-                  <div className="text-[11px] text-slate-300 mt-1">@akiplex</div>
+                  <div className="text-xs text-[#A3E635] font-medium mt-0.5">
+                    Founder & Shopify Developer · @akiplex
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* About Me Story (7 cols) */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-[#A6CF03]/10 text-[#A6CF03] border border-[#A6CF03]/30">
-              <Sparkles className="w-3.5 h-3.5" /> About Me
-            </div>
-
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-snug">
-              Hi, I'm Akinpelu Samson.
+          <div className="lg:col-span-7 space-y-5">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#A3E635]">
+              About Me
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#F8FAFC]">
+              Hi, I’m Akinpelu Samson.
             </h2>
-
-            <p className="text-base font-bold text-[#A6CF03] leading-relaxed">
-              I'm the Founder & CEO of Akiplex Technologies, a digital growth and ecommerce solutions company dedicated to helping businesses build, optimize, and scale successful online brands.
+            <p className="text-base font-medium text-[#A3E635] leading-relaxed">
+              I’m the Founder & CEO of AKIPLEX Technologies, a digital growth and ecommerce solutions company dedicated to helping businesses build, optimize, and scale successful online brands.
             </p>
-
-            <p className="text-sm text-slate-200 leading-relaxed font-medium">
-              My passion lies in turning ideas into high performing digital experiences that not only look professional but also deliver measurable business results. I specialize in Shopify development, ecommerce growth strategy, conversion optimization, digital marketing, and business automation, helping brands create online stores that attract customers, increase conversions, and generate sustainable revenue.
+            <p className="text-sm sm:text-base text-[#94A3B8] leading-relaxed">
+              My focus is turning ideas into high-performing Shopify stores that not only look trustworthy but also deliver measurable business results. I specialize in Shopify development, ecommerce growth strategy, conversion optimization, digital marketing, and business automation.
             </p>
-
-            <p className="text-sm text-slate-200 leading-relaxed font-medium">
-              Over the years, I have worked with businesses across different industries, providing tailored solutions that improve user experience, strengthen brand credibility, and unlock new growth opportunities. Every project I take on is driven by a commitment to quality, innovation, and long term success.
+            <p className="text-sm sm:text-base text-[#94A3B8] leading-relaxed">
+              Over the years, I have worked with businesses across different industries, providing tailored solutions that improve user experience, strengthen brand credibility, and unlock practical growth opportunities.
             </p>
-
-            <p className="text-sm text-slate-200 leading-relaxed font-medium">
-              At Akiplex Technologies, I believe that a great website is more than just good design, it should be a powerful business asset. That's why I combine strategic thinking, data driven decision making, and modern technology to build solutions that help businesses compete and thrive in today's digital landscape.
+            <p className="text-sm sm:text-base text-[#94A3B8] leading-relaxed">
+              At AKIPLEX Technologies, I believe that a great website is more than just good design—it should be a reliable business asset. Business growth should be honest, practical and sustainable.
             </p>
           </div>
         </div>
 
-        {/* What I Do Section */}
-        <div className="space-y-8 p-8 sm:p-12 rounded-3xl bg-slate-900 border border-slate-800 shadow-xl">
+        {/* What I Do */}
+        <div className="space-y-6 p-8 sm:p-10 rounded-2xl bg-[#121826] border border-white/[0.08]">
           <div className="space-y-2">
-            <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#A6CF03]">
-              <ShoppingBag className="w-4 h-4" /> Capabilities & Services
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#A3E635]">
+              <ShoppingBag className="w-4 h-4" aria-hidden="true" />
+              <span>Capabilities & Services</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#F8FAFC]">
               What I Do
             </h2>
-            <p className="text-sm text-slate-300">
+            <p className="text-sm text-[#94A3B8]">
               I help businesses and entrepreneurs with:
             </p>
           </div>
@@ -201,12 +201,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             {servicesList.map((service, idx) => (
               <div
                 key={idx}
-                className="p-4 rounded-2xl bg-slate-950 border border-slate-800 flex items-start gap-3 hover:border-[#A6CF03]/50 transition-colors"
+                className="p-4 rounded-xl bg-[#0B0F17] border border-white/[0.08] flex items-start gap-3 hover:border-[#A3E635]/40 transition-colors"
               >
-                <div className="p-1.5 rounded-lg bg-[#A6CF03]/10 text-[#A6CF03] flex-shrink-0 mt-0.5">
-                  <CheckCircle2 className="w-4 h-4" />
-                </div>
-                <span className="text-xs font-bold text-white leading-snug">
+                <CheckCircle2 className="w-4 h-4 text-[#A3E635] shrink-0 mt-0.5" aria-hidden="true" />
+                <span className="text-sm font-medium text-[#F8FAFC] leading-snug">
                   {service}
                 </span>
               </div>
@@ -214,17 +212,16 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           </div>
         </div>
 
-        {/* My Approach Section */}
+        {/* My Approach */}
         <div className="space-y-8">
-          <div className="text-center max-w-3xl mx-auto space-y-3">
-            <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#A6CF03]">
-              <Target className="w-4 h-4" /> Methodology
+          <div className="text-center max-w-2xl mx-auto space-y-2">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#A3E635]">
+              <Target className="w-4 h-4" aria-hidden="true" />
+              <span>Methodology</span>
             </div>
-            <h2 className="text-3xl font-extrabold text-white">
-              My Approach
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-medium">
-              Every business has unique goals, challenges, and opportunities. Rather than applying the same strategy to every project, I take time to understand each client's business, target audience, and objectives before creating a customized solution.
+            <h2 className="text-3xl font-bold text-[#F8FAFC]">My Approach</h2>
+            <p className="text-sm text-[#94A3B8] leading-relaxed">
+              Every business has unique goals, challenges, and opportunities. I take time to understand your store, customers, and objectives before recommending a solution.
             </p>
           </div>
 
@@ -232,44 +229,40 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             {principles.map((pr, idx) => (
               <div
                 key={idx}
-                className="p-6 rounded-3xl bg-slate-900 text-white border border-slate-800 space-y-3 hover:border-[#A6CF03]/50 transition-colors relative"
+                className="p-6 rounded-2xl bg-[#121826] border border-white/[0.08] space-y-3"
               >
-                <div className="text-2xl font-black text-[#A6CF03]">{pr.num}</div>
-                <h3 className="font-bold text-sm text-white leading-snug">{pr.title}</h3>
-                <p className="text-xs text-slate-300 leading-relaxed">{pr.desc}</p>
+                <div className="text-2xl font-bold text-[#A3E635] tabular-nums">{pr.num}</div>
+                <h3 className="font-bold text-base text-[#F8FAFC]">{pr.title}</h3>
+                <p className="text-sm text-[#94A3B8] leading-relaxed">{pr.desc}</p>
               </div>
             ))}
           </div>
         </div>
 
-        {/* My Mission & Why Work With Me (2 Cols) */}
+        {/* Mission & Why Work With Me */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Mission Box */}
-          <div className="p-8 sm:p-10 rounded-3xl bg-slate-900 text-white border border-slate-800 space-y-4">
-            <div className="w-10 h-10 rounded-xl bg-[#A6CF03]/20 text-[#A6CF03] flex items-center justify-center">
-              <TrendingUp className="w-5 h-5" />
+          <div className="p-8 rounded-2xl bg-[#121826] border border-white/[0.08] space-y-4">
+            <div className="w-10 h-10 rounded-xl bg-[#A3E635]/10 text-[#A3E635] flex items-center justify-center">
+              <TrendingUp className="w-5 h-5" aria-hidden="true" />
             </div>
-            <h3 className="text-2xl font-extrabold text-white">My Mission</h3>
-            <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-medium">
-              My mission is to empower businesses with technology, ecommerce solutions, and digital strategies that drive meaningful growth. I aim to help brands establish a strong online presence, improve customer experiences, and achieve lasting success through innovative and practical solutions.
+            <h3 className="text-2xl font-bold text-[#F8FAFC]">My Mission</h3>
+            <p className="text-sm text-[#94A3B8] leading-relaxed">
+              My mission is to help ecommerce businesses grow with clean Shopify development, honest strategy, and practical optimization. I aim to help brands build trustworthy storefronts, improve customer journeys, and create lasting revenue foundations.
             </p>
           </div>
 
-          {/* Why Work With Me Box */}
-          <div className="p-8 sm:p-10 rounded-3xl bg-slate-900 border border-slate-800 shadow-xl space-y-4">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
-              <ShieldCheck className="w-5 h-5" />
+          <div className="p-8 rounded-2xl bg-[#121826] border border-white/[0.08] space-y-4">
+            <div className="w-10 h-10 rounded-xl bg-[#34D399]/10 text-[#34D399] flex items-center justify-center">
+              <ShieldCheck className="w-5 h-5" aria-hidden="true" />
             </div>
-            <h3 className="text-2xl font-extrabold text-white">
-              Why Work With Me
-            </h3>
-            <p className="text-xs text-slate-300">
-              Choosing the right partner can make a significant difference in your business growth. When you work with me, you can expect:
+            <h3 className="text-2xl font-bold text-[#F8FAFC]">Why Work With Me</h3>
+            <p className="text-sm text-[#94A3B8]">
+              When we work together, you can expect:
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
               {whyWorkWithMe.map((item, idx) => (
-                <div key={idx} className="flex items-center gap-2 text-xs font-semibold text-slate-200">
-                  <CheckCircle2 className="w-4 h-4 text-[#A6CF03] flex-shrink-0" />
+                <div key={idx} className="flex items-start gap-2 text-sm text-[#F8FAFC]">
+                  <CheckCircle2 className="w-4 h-4 text-[#A3E635] shrink-0 mt-0.5" aria-hidden="true" />
                   <span>{item}</span>
                 </div>
               ))}
@@ -277,60 +270,25 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           </div>
         </div>
 
-        {/* Beyond The Work & Contact Callout */}
-        <div className="p-8 sm:p-12 rounded-3xl bg-slate-950 text-white border border-slate-800 space-y-6">
-          <div className="space-y-2">
-            <h3 className="text-2xl font-extrabold text-white">Beyond the Work</h3>
-            <p className="text-xs sm:text-sm text-slate-300 max-w-3xl leading-relaxed">
-              I'm passionate about continuous learning, emerging technologies, and the future of ecommerce. I regularly explore new tools, strategies, and industry trends to ensure my clients benefit from modern, effective solutions that keep them ahead of the competition.
-            </p>
-            <p className="text-xs sm:text-sm text-slate-300 max-w-3xl leading-relaxed">
-              Whether you're launching a new Shopify store, improving an existing ecommerce business, or looking for a strategic partner to support your digital growth, I'm here to help.
+        {/* Beyond the Work CTA */}
+        <div className="p-8 sm:p-10 rounded-2xl bg-[#121826] border border-white/[0.08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-xl">
+            <h3 className="text-2xl font-bold text-[#F8FAFC]">Beyond the Work</h3>
+            <p className="text-sm text-[#94A3B8] leading-relaxed">
+              Whether you are launching your first Shopify store or optimizing an established brand, I am ready to review your store and show you practical next steps.
             </p>
           </div>
 
-          <div className="pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div>
-              <div className="text-lg font-black text-white">Akiplex Technologies</div>
-              <div className="text-xs text-slate-400">Founded by Akinpelu Samson</div>
-              <div className="text-xs font-bold text-cyan-400 tracking-wider uppercase mt-1">
-                Technology. Commerce. Growth.
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <a
-                href="https://www.fiverr.com/akinpelu_segunn"
-                target="_blank"
-                rel="noreferrer"
-                className="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs flex items-center gap-2"
-              >
-                Hire on Fiverr
-                <ExternalLink className="w-3.5 h-3.5 text-black" />
-              </a>
-
-              <a
-                href="https://www.instagram.com/akiplex"
-                target="_blank"
-                rel="noreferrer"
-                className="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs flex items-center gap-2"
-              >
-                Instagram @akiplex
-                <Instagram className="w-3.5 h-3.5 text-white" />
-              </a>
-
-              <button
-                onClick={() => onNavigate('contact')}
-                className="px-5 py-3 rounded-xl bg-[#A6CF03] hover:bg-[#B8E000] text-black font-extrabold text-xs flex items-center gap-2"
-              >
-                Get In Touch
-                <ArrowRight className="w-3.5 h-3.5 text-black" />
-              </button>
-            </div>
-          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('contact')}
+            className="btn-shine shrink-0 px-6 py-3.5 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0F17] font-bold text-sm inline-flex items-center gap-2 transition-colors"
+          >
+            <span>Get a Free Store Audit</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </button>
         </div>
       </div>
     </div>
   );
 };
-

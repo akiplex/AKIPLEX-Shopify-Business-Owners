@@ -1,190 +1,262 @@
 import React from 'react';
-import { Mail, Phone, MapPin, ArrowRight, Instagram, Star, ExternalLink, Twitter, Facebook, User } from 'lucide-react';
+import { Globe, Mail, MessageCircle, ExternalLink, Instagram, Star, Twitter, Facebook } from 'lucide-react';
 import { PageRoute } from '../types';
 
 interface FooterProps {
-  onNavigate: (page: PageRoute) => void;
+  onNavigate: (page: PageRoute, sectionId?: string) => void;
+  onOpenAudit: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
+export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAudit }) => {
+  const handleJump = (sectionId: string) => {
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      onNavigate('home', sectionId);
+    }
+  };
+
   return (
-    <footer className="bg-slate-950 text-slate-300 border-t border-slate-800/80 pt-16 pb-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        {/* Top Section */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 pb-12 border-b border-slate-800/80">
-          {/* Col 1 & 2: Brand Info */}
-          <div className="lg:col-span-2 space-y-4">
-            <div className="flex items-center gap-3">
+    <footer className="bg-[#0B0F17] text-[#94A3B8] border-t border-white/[0.08] pt-16 pb-12">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/[0.08]">
+          {/* Brand, Tagline & Social */}
+          <div className="lg:col-span-5 space-y-4">
+            <button
+              type="button"
+              onClick={() => onNavigate('home')}
+              className="flex items-center gap-3 text-left focus-visible:outline-2 focus-visible:outline-[#A3E635] rounded-lg"
+            >
               <img
                 src="https://res.cloudinary.com/fcxahwnk/image/upload/v1785937575/NEW_LOGO_mdbkmo.png"
-                alt="Akiplex Technologies Logo"
-                className="w-10 h-10 object-contain rounded-xl"
+                alt="AKIPLEX Technologies Logo"
+                width={40}
+                height={40}
+                loading="lazy"
+                className="w-10 h-10 object-contain rounded-xl shrink-0"
               />
               <div>
-                <span className="font-black text-2xl text-white tracking-tight">
-                  Akiplex <span className="text-[#A6CF03]">Technologies</span>
-                </span>
-                <div className="text-[10px] text-[#A6CF03] font-bold tracking-wider uppercase">
-                  Ecommerce Growth Studio
+                <div className="font-heading font-bold text-xl text-[#F8FAFC] tracking-tight">
+                  AKIPLEX <span className="text-[#A3E635]">Technologies</span>
+                </div>
+                <div className="text-xs font-medium text-[#34D399]">
+                  Digital Solutions Without Borders
                 </div>
               </div>
-            </div>
+            </button>
 
-            <p className="text-sm text-slate-300 leading-relaxed max-w-sm font-medium">
-              Ecommerce growth studio. Founded by Samson Akinpelu.
+            <p className="text-sm text-[#94A3B8] leading-relaxed max-w-sm">
+              Shopify Developer & Shopify Partner helping ecommerce brands turn traffic into sustainable revenue through speed, CRO, SEO, and automation.
             </p>
 
-            {/* Social & Portfolio Links */}
+            <div className="flex flex-wrap items-center gap-3 text-xs text-[#F8FAFC]">
+              <a
+                href="https://akiplextechnologies.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-[#A3E635] transition-colors font-medium"
+              >
+                <Globe className="w-3.5 h-3.5 text-[#A3E635]" />
+                akiplextechnologies.com
+              </a>
+              <span className="text-white/20" aria-hidden="true">·</span>
+              <a
+                href="https://www.instagram.com/akiplex"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-[#A3E635] transition-colors font-medium"
+              >
+                <Instagram className="w-3.5 h-3.5 text-[#A3E635]" />
+                @akiplex
+              </a>
+            </div>
+
             <div className="flex flex-wrap items-center gap-2 pt-2">
               <a
                 href="https://www.trustpilot.com/review/akiplextechnologies.com"
                 target="_blank"
-                rel="noreferrer"
-                className="px-3 py-1.5 rounded-xl bg-[#00b67a]/15 border border-[#00b67a]/40 text-[#00b67a] hover:bg-[#00b67a]/25 text-xs font-bold flex items-center gap-1.5 transition-colors"
-                aria-label="Trustpilot Review"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 rounded-xl bg-[#121826] border border-white/[0.08] hover:border-[#34D399]/50 text-xs font-medium text-[#F8FAFC] inline-flex items-center gap-1.5 transition-colors"
+                aria-label="AKIPLEX Technologies on Trustpilot"
               >
-                <Star className="w-3.5 h-3.5 fill-[#00b67a]" />
+                <Star className="w-3.5 h-3.5 text-[#34D399]" />
                 Trustpilot
               </a>
               <a
                 href="https://www.google.com/search?q=Akiplex+Technologies&stick=H4sIAAAAAAAA_-NgU1I1qDA0MDG3MDVMtrSwSDFKNTC2AgqZmxkbWJgYGqalphiaGxksYhVxzM4syEmtUAhJTc7Iy8_JT89MLQYArP7oy0AAAAA&hl=en&mat=CYAyHu3G7lToElcBa0lj__NxsMz1LjHIgC-OWuT4IqyDf9I4Er_2DKNOxhLaWCk1sBu9yJD74tGrKIGoXHYpSAnvoiCkP8Rpwr3bWZruau--99MVUPUkxHJ6u1_0lQhCR2s&authuser=0"
                 target="_blank"
-                rel="noreferrer"
-                className="px-3 py-1.5 rounded-xl bg-blue-500/10 border border-blue-500/30 text-blue-400 hover:bg-blue-500/20 text-xs font-bold flex items-center gap-1.5 transition-colors"
-                aria-label="Google Business Profile"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 rounded-xl bg-[#121826] border border-white/[0.08] hover:border-[#A3E635]/50 text-xs font-medium text-[#F8FAFC] inline-flex items-center gap-1.5 transition-colors"
+                aria-label="AKIPLEX Technologies on Google"
               >
-                <ExternalLink className="w-3.5 h-3.5" />
-                Google Business
+                <ExternalLink className="w-3.5 h-3.5 text-[#A3E635]" />
+                Google
               </a>
               <a
                 href="https://www.behance.net/akiplex"
                 target="_blank"
-                rel="noreferrer"
-                className="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 hover:bg-slate-700 text-xs font-bold flex items-center gap-1.5 transition-colors"
-                aria-label="Behance"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 rounded-xl bg-[#121826] border border-white/[0.08] hover:border-[#A3E635]/50 text-xs font-medium text-[#F8FAFC] inline-flex items-center gap-1.5 transition-colors"
+                aria-label="AKIPLEX Technologies on Behance"
               >
-                <ExternalLink className="w-3.5 h-3.5" />
+                <ExternalLink className="w-3.5 h-3.5 text-[#A3E635]" />
                 Behance
               </a>
               <a
                 href="https://www.fiverr.com/akinpelu_segunn"
                 target="_blank"
-                rel="noreferrer"
-                className="px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 text-xs font-bold flex items-center gap-1.5 transition-colors"
-                aria-label="Fiverr"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 rounded-xl bg-[#121826] border border-white/[0.08] hover:border-[#34D399]/50 text-xs font-medium text-[#F8FAFC] inline-flex items-center gap-1.5 transition-colors"
+                aria-label="Akinpelu Samson on Fiverr"
               >
-                <Star className="w-3.5 h-3.5 fill-emerald-400" />
+                <Star className="w-3.5 h-3.5 text-[#34D399]" />
                 Fiverr
-              </a>
-              <a
-                href="https://www.instagram.com/akiplex"
-                target="_blank"
-                rel="noreferrer"
-                className="px-3 py-1.5 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-400 hover:bg-purple-500/20 text-xs font-bold flex items-center gap-1.5 transition-colors"
-                aria-label="Instagram"
-              >
-                <Instagram className="w-3.5 h-3.5 text-purple-400" />
-                Instagram
               </a>
               <a
                 href="https://x.com/akiplex"
                 target="_blank"
-                rel="noreferrer"
-                className="px-3 py-1.5 rounded-xl bg-sky-500/10 border border-sky-500/30 text-sky-400 hover:bg-sky-500/20 text-xs font-bold flex items-center gap-1.5 transition-colors"
-                aria-label="Twitter"
+                rel="noopener noreferrer"
+                className="p-2 rounded-xl bg-[#121826] border border-white/[0.08] hover:border-[#A3E635]/50 text-[#94A3B8] hover:text-[#F8FAFC] transition-colors"
+                aria-label="AKIPLEX on X"
               >
-                <Twitter className="w-3.5 h-3.5 text-sky-400" />
-                Twitter
+                <Twitter className="w-3.5 h-3.5" />
               </a>
               <a
                 href="https://www.facebook.com/akiplex"
                 target="_blank"
-                rel="noreferrer"
-                className="px-3 py-1.5 rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 hover:bg-indigo-500/20 text-xs font-bold flex items-center gap-1.5 transition-colors"
-                aria-label="Facebook"
+                rel="noopener noreferrer"
+                className="p-2 rounded-xl bg-[#121826] border border-white/[0.08] hover:border-[#A3E635]/50 text-[#94A3B8] hover:text-[#F8FAFC] transition-colors"
+                aria-label="AKIPLEX on Facebook"
               >
-                <Facebook className="w-3.5 h-3.5 text-indigo-400" />
-                Facebook
+                <Facebook className="w-3.5 h-3.5" />
               </a>
             </div>
           </div>
 
-          {/* Col 3: Navigation */}
-          <div className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-200">
-              Navigation
-            </h4>
-            <ul className="space-y-2 text-xs text-slate-400">
+          {/* Quick Links */}
+          <div className="lg:col-span-2 space-y-3">
+            <h3 className="text-sm font-semibold text-[#F8FAFC]">Quick Links</h3>
+            <ul className="space-y-2.5 text-sm">
               <li>
-                <button onClick={() => onNavigate('home')} className="hover:text-[#A6CF03] transition-colors">
-                  Home
+                <button type="button" onClick={() => handleJump('services')} className="hover:text-[#A3E635] transition-colors">
+                  Services
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigate('about')} className="hover:text-[#A6CF03] transition-colors">
-                  About Me
+                <button type="button" onClick={() => handleJump('work')} className="hover:text-[#A3E635] transition-colors">
+                  Selected Work
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigate('portfolio')} className="hover:text-[#A6CF03] transition-colors">
-                  Projects Done
+                <button type="button" onClick={() => handleJump('process')} className="hover:text-[#A3E635] transition-colors">
+                  Process
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigate('services')} className="hover:text-[#A6CF03] transition-colors">
-                  Engineering Services
+                <button type="button" onClick={() => handleJump('about')} className="hover:text-[#A3E635] transition-colors">
+                  About Samson
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigate('contact')} className="hover:text-[#A6CF03] transition-colors">
-                  Contact
+                <button type="button" onClick={() => handleJump('faq')} className="hover:text-[#A3E635] transition-colors">
+                  FAQ
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => onNavigate('calculator')} className="hover:text-[#A3E635] transition-colors">
+                  Cost Estimator
                 </button>
               </li>
             </ul>
           </div>
 
-          {/* Col 4 & 5: About Me Section */}
+          {/* Services Links */}
+          <div className="lg:col-span-3 space-y-3">
+            <h3 className="text-sm font-semibold text-[#F8FAFC]">Shopify Services</h3>
+            <ul className="space-y-2.5 text-sm">
+              <li>
+                <button type="button" onClick={() => onNavigate('services')} className="hover:text-[#A3E635] transition-colors text-left">
+                  Shopify Store Design & Build
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => onNavigate('services')} className="hover:text-[#A3E635] transition-colors text-left">
+                  Shopify Store Redesign
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => onNavigate('services')} className="hover:text-[#A3E635] transition-colors text-left">
+                  Conversion Rate Optimization
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => onNavigate('services')} className="hover:text-[#A3E635] transition-colors text-left">
+                  Shopify SEO & Speed Fixes
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => onNavigate('services')} className="hover:text-[#A3E635] transition-colors text-left">
+                  Klaviyo Email Automation
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => onNavigate('services')} className="hover:text-[#A3E635] transition-colors text-left">
+                  Payment Gateway Setup
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          {/* Direct Contact */}
           <div className="lg:col-span-2 space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-200">
-              About Me
-            </h4>
-            <p className="text-xs text-slate-400 leading-relaxed font-normal">
-              Hi, I'm <strong className="text-white">Samson Akinpelu</strong>, Founder of Akiplex Technologies. I specialize in designing and launching high-converting Shopify storefronts, bespoke ecommerce architectures, and modern web solutions that scale brands.
-            </p>
+            <h3 className="text-sm font-semibold text-[#F8FAFC]">Get in Touch</h3>
+            <div className="space-y-2.5 text-xs">
+              <a
+                href="mailto:akiplextechnologies@gmail.com"
+                className="flex items-center gap-2 text-[#F8FAFC] hover:text-[#A3E635] transition-colors break-all"
+              >
+                <Mail className="w-3.5 h-3.5 text-[#A3E635] shrink-0" />
+                akiplextechnologies@gmail.com
+              </a>
+              <a
+                href="mailto:samson@hotdeal.space"
+                className="flex items-center gap-2 text-[#94A3B8] hover:text-[#A3E635] transition-colors break-all"
+              >
+                <Mail className="w-3.5 h-3.5 text-[#94A3B8] shrink-0" />
+                samson@hotdeal.space
+              </a>
+              <a
+                href="https://wa.me/2349036066672"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-[#34D399] hover:underline font-medium"
+              >
+                <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+                +2349036066672
+              </a>
+            </div>
             <div className="pt-2">
               <button
-                onClick={() => onNavigate('about')}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs font-bold text-[#A6CF03] hover:bg-slate-800 transition-colors"
+                type="button"
+                onClick={onOpenAudit}
+                className="btn-shine px-4 py-2.5 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0F17] font-bold text-xs transition-colors w-full"
               >
-                <User className="w-3.5 h-3.5" />
-                View Full Bio & Experience
-                <ArrowRight className="w-3.5 h-3.5" />
+                Get a Free Store Audit
               </button>
             </div>
           </div>
         </div>
 
-        {/* Copyright & Links */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        {/* Bottom Copyright Row */}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#94A3B8]">
           <div>
-            © 2026 Akiplex Technologies. All rights reserved.
+            © 2026 AKIPLEX Technologies. Founded by Akinpelu Samson. All rights reserved.
           </div>
-          <div className="flex flex-wrap items-center gap-3 text-xs">
-            <a href="mailto:akiplextechnologies@gmail.com" className="hover:text-[#A6CF03] transition-colors font-medium text-slate-200">
-              akiplextechnologies@gmail.com
-            </a>
-            <span className="text-slate-700">•</span>
-            <a href="mailto:samson@hotdeal.space" className="hover:text-[#A6CF03] transition-colors font-medium text-slate-400">
-              samson@hotdeal.space
-            </a>
-            <span className="text-slate-700">•</span>
-            <a href="tel:+2349036066672" className="hover:text-[#A6CF03] transition-colors">
-              +2349036066672
-            </a>
-            <span className="text-slate-700">•</span>
-            <span className="text-slate-500 cursor-default select-none">Privacy Policy</span>
-            <span className="text-slate-700">•</span>
-            <span className="text-slate-500 cursor-default select-none">Terms of Service</span>
+          <div className="flex items-center gap-4">
+            <span className="text-[#94A3B8]/60 cursor-default select-none">Privacy Policy</span>
+            <span aria-hidden="true" className="text-white/20">·</span>
+            <span className="text-[#94A3B8]/60 cursor-default select-none">Terms of Service</span>
           </div>
         </div>
       </div>

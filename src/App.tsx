@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { PageRoute, CaseStudy, SeoMetaData } from './types';
+import { PageRoute, CaseStudy, ServiceItem, SeoMetaData } from './types';
 import { ThemeProvider } from './context/ThemeContext';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { CaseStudyModal } from './components/CaseStudyModal';
+import { ServiceDetailModal } from './components/ServiceDetailModal';
+import { AuditModal } from './components/AuditModal';
 import { SeoInspectorModal } from './components/SeoInspectorModal';
 import { HomePage } from './pages/HomePage';
 import { ServicesPage } from './pages/ServicesPage';
@@ -16,14 +18,41 @@ import { DEFAULT_SEO } from './utils/seo';
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<PageRoute>('home');
+  const [pendingSectionId, setPendingSectionId] = useState<string | null>(null);
   const [selectedCaseStudy, setSelectedCaseStudy] = useState<CaseStudy | null>(null);
+  const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
+  const [isAuditOpen, setIsAuditOpen] = useState<boolean>(false);
+  const [auditFocus, setAuditFocus] = useState<string>('');
   const [isSeoInspectorOpen, setIsSeoInspectorOpen] = useState<boolean>(false);
   const [prefilledService, setPrefilledService] = useState<string>('');
   const [prefilledEstimate, setPrefilledEstimate] = useState<string>('');
 
-  const handleNavigate = (page: PageRoute) => {
+  const handleNavigate = (page: PageRoute, sectionId?: string) => {
     setCurrentPage(page);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (sectionId) {
+      setPendingSectionId(sectionId);
+    } else {
+      setPendingSectionId(null);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  useEffect(() => {
+    if (currentPage === 'home' && pendingSectionId) {
+      const timer = setTimeout(() => {
+        const el = document.getElementById(pendingSectionId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        setPendingSectionId(null);
+      }, 60);
+      return () => clearTimeout(timer);
+    }
+  }, [currentPage, pendingSectionId]);
+
+  const handleOpenAudit = (focus?: string) => {
+    setAuditFocus(focus || '');
+    setIsAuditOpen(true);
   };
 
   const handleSelectServiceForQuote = (serviceTitle: string) => {
@@ -35,57 +64,56 @@ export default function App() {
     handleNavigate('contact');
   };
 
-  // Determine active SEO metadata based on current page
   const getPageSeo = (): SeoMetaData => {
     switch (currentPage) {
       case 'services':
         return {
           ...DEFAULT_SEO,
-          title: 'Engineering & AI Services | Akiplex Technologies',
+          title: 'Shopify & Ecommerce Services | AKIPLEX Technologies',
           description:
-            'Explore Akiplex Technologies full suite of software development services: Custom Web Architecture, Mobile Apps, Gemini AI Workflows, Cloud DevOps, and CRM Systems.',
-          canonicalUrl: 'https://akiplextechnologies.lovable.app/services',
+            'Explore Shopify store design, redesign, conversion rate optimization (CRO), technical SEO, Klaviyo automation, and payment gateway setup by Akinpelu Samson.',
+          canonicalUrl: 'https://akiplextechnologies.com/services',
           schemaType: 'Service',
         };
       case 'portfolio':
         return {
           ...DEFAULT_SEO,
-          title: 'Case Studies & Portfolio | Akiplex Technologies',
+          title: 'Selected Shopify Work & Case Studies | AKIPLEX Technologies',
           description:
-            'Explore real-world software & AI engineering case studies delivered by Akiplex Technologies for leaders in FinTech, Healthcare, Logistics, and E-Commerce.',
-          canonicalUrl: 'https://akiplextechnologies.lovable.app/portfolio',
+            'Explore Shopify storefront designs and builds delivered by AKIPLEX Technologies.',
+          canonicalUrl: 'https://akiplextechnologies.com/portfolio',
         };
       case 'calculator':
         return {
           ...DEFAULT_SEO,
-          title: 'Project Cost Calculator | Akiplex Technologies',
+          title: 'Project Cost Calculator | AKIPLEX Technologies',
           description:
-            'Estimate your custom software, mobile app, or AI project investment in seconds with our interactive calculator.',
-          canonicalUrl: 'https://akiplextechnologies.lovable.app/calculator',
+            'Estimate your Shopify store design or ecommerce project scope with transparent pricing.',
+          canonicalUrl: 'https://akiplextechnologies.com/calculator',
         };
       case 'compressor':
         return {
           ...DEFAULT_SEO,
-          title: 'Automated Image Compression Engine | Akiplex Technologies',
+          title: 'WebP Image Compressor | AKIPLEX Technologies',
           description:
-            'Client-side Canvas image compressor tool converting images to optimized WebP format for 80%+ faster web asset load times.',
-          canonicalUrl: 'https://akiplextechnologies.lovable.app/compressor',
+            'Client-side Canvas image compressor converting store product photos to WebP for faster page loads.',
+          canonicalUrl: 'https://akiplextechnologies.com/compressor',
         };
       case 'about':
         return {
           ...DEFAULT_SEO,
-          title: 'About Akiplex Technologies | Software & AI Engineering Company',
+          title: 'About Akinpelu Samson | Founder & Shopify Developer at AKIPLEX Technologies',
           description:
-            'Akiplex Technologies is a premier global software engineering firm specializing in high-performance web applications, cloud infrastructure, and AI automation.',
-          canonicalUrl: 'https://akiplextechnologies.lovable.app/about',
+            'Meet Akinpelu Samson, Founder of AKIPLEX Technologies and Shopify Partner helping ecommerce brands grow online.',
+          canonicalUrl: 'https://akiplextechnologies.com/about',
         };
       case 'contact':
         return {
           ...DEFAULT_SEO,
-          title: 'Contact Engineering Team | Akiplex Technologies',
+          title: 'Book a Free Store Audit | AKIPLEX Technologies',
           description:
-            'Get in touch with Akiplex Technologies senior software architects to discuss your web, mobile, or AI automation project.',
-          canonicalUrl: 'https://akiplextechnologies.lovable.app/contact',
+            'Message Akinpelu Samson for a free Shopify store audit, redesign quote, or ecommerce growth consultation.',
+          canonicalUrl: 'https://akiplextechnologies.com/contact',
           schemaType: 'ContactPage',
         };
       default:
@@ -95,20 +123,20 @@ export default function App() {
 
   return (
     <ThemeProvider>
-      <div className="min-h-screen bg-[var(--background)] text-[var(--text)] font-sans selection:bg-[#A6CF03] selection:text-black transition-colors duration-300 flex flex-col justify-between">
-        {/* Navigation Header */}
+      <div className="min-h-screen bg-[#0B0F17] text-[#94A3B8] font-sans selection:bg-[#A3E635] selection:text-[#0B0F17] flex flex-col justify-between">
         <Header
           currentPage={currentPage}
           onNavigate={handleNavigate}
-          onOpenSeoInspector={() => setIsSeoInspectorOpen(true)}
+          onOpenAudit={() => handleOpenAudit()}
         />
 
-        {/* Main Content Area */}
         <main className="flex-1">
           {currentPage === 'home' && (
             <HomePage
               onNavigate={handleNavigate}
               onSelectCaseStudy={setSelectedCaseStudy}
+              onSelectService={setSelectedService}
+              onOpenAudit={handleOpenAudit}
             />
           )}
 
@@ -145,17 +173,33 @@ export default function App() {
           )}
         </main>
 
-        {/* Footer */}
-        <Footer onNavigate={handleNavigate} />
+        <Footer onNavigate={handleNavigate} onOpenAudit={() => handleOpenAudit()} />
 
-        {/* Case Study Detail Modal */}
         <CaseStudyModal
           caseStudy={selectedCaseStudy}
           onClose={() => setSelectedCaseStudy(null)}
-          onRequestQuote={() => handleNavigate('contact')}
+          onRequestQuote={() => {
+            setSelectedCaseStudy(null);
+            handleOpenAudit(selectedCaseStudy?.title);
+          }}
         />
 
-        {/* SEO Inspector & Social Card Preview Modal */}
+        <ServiceDetailModal
+          service={selectedService}
+          onClose={() => setSelectedService(null)}
+          onBookAudit={(serviceTitle) => handleOpenAudit(serviceTitle)}
+        />
+
+        <AuditModal
+          isOpen={isAuditOpen}
+          initialFocus={auditFocus}
+          onClose={() => setIsAuditOpen(false)}
+          onOpenFullContact={(serviceTitle) => {
+            setPrefilledService(serviceTitle);
+            handleNavigate('contact');
+          }}
+        />
+
         <SeoInspectorModal
           isOpen={isSeoInspectorOpen}
           onClose={() => setIsSeoInspectorOpen(false)}

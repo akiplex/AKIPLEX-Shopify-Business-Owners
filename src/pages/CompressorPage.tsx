@@ -4,25 +4,25 @@ import { SeoHead } from '../components/SeoHead';
 
 export const CompressorPage: React.FC = () => {
   return (
-    <div className="pt-10 sm:pt-14 pb-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    <div className="pt-28 sm:pt-32 pb-20 max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
       <SeoHead
         metadata={{
-          title: 'Automated Image Compression Engine | Akiplex Technologies',
+          title: 'Shopify WebP Image Compressor | AKIPLEX Technologies',
           description:
-            'Client-side Canvas image compressor tool converting images to optimized WebP format for 80%+ faster web asset load times.',
-          canonicalUrl: 'https://akiplextechnologies.lovable.app/compressor',
+            'Client-side Canvas image compressor converting product photos to lightweight WebP files for faster Shopify store load speed.',
+          canonicalUrl: 'https://akiplextechnologies.com/compressor',
         }}
       />
 
       <div className="text-center space-y-4 max-w-2xl mx-auto">
-        <span className="px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">
-          Performance Utility
-        </span>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-          Client-Side WebP Asset Compressor
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#A3E635]">
+          Store Speed Utility
+        </p>
+        <h1 className="font-heading text-3xl sm:text-5xl font-extrabold text-[#F8FAFC] tracking-tight">
+          Shopify WebP Image Compressor
         </h1>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-          Upload any PNG, JPEG, or WebP image to automatically rescale canvas dimensions, compress quality, and download an optimized WebP file for maximum website loading performance.
+        <p className="text-sm text-[#94A3B8] leading-relaxed">
+          Upload any PNG, JPEG, or WebP product photo to resize dimensions, compress file weight in your browser, and download an optimized WebP image for faster storefront loading.
         </p>
       </div>
 

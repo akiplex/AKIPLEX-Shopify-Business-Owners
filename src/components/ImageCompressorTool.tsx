@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { Upload, FileImage, Download, RefreshCw, CheckCircle, Sliders, ArrowRight, Zap } from 'lucide-react';
+import { Upload, Download, RefreshCw, CheckCircle, Sliders, Zap } from 'lucide-react';
 import { compressImage, formatBytes } from '../utils/imageCompressor';
 import { CompressionResult } from '../types';
 
@@ -80,21 +80,21 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
 
   return (
     <div
-      className={`rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 shadow-lg ${
+      className={`rounded-2xl border border-white/[0.08] bg-[#121826] ${
         compact ? 'p-4' : 'p-6 md:p-8'
       }`}
     >
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-500 dark:text-cyan-400">
+          <div className="p-2.5 rounded-xl bg-[#A3E635]/10 text-[#A3E635]">
             <Zap className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-semibold text-slate-900 dark:text-white text-base md:text-lg">
-              Automated Image Compression Engine
+            <h3 className="font-heading font-semibold text-[#F8FAFC] text-base md:text-lg">
+              WebP Image Compression Tool
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              WebP Canvas optimization for 80%+ faster asset load times
+            <p className="text-xs text-[#94A3B8]">
+              Optimize product images in your browser for faster Shopify store loading
             </p>
           </div>
         </div>
@@ -106,7 +106,7 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
           onDragOver={(e) => e.preventDefault()}
           onDrop={handleDrop}
           onClick={() => fileInputRef.current?.click()}
-          className="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-blue-500 dark:hover:border-blue-400 rounded-2xl p-8 text-center cursor-pointer transition-all bg-slate-50/50 dark:bg-slate-950/30 group"
+          className="border-2 border-dashed border-white/[0.15] hover:border-[#A3E635]/60 rounded-2xl p-8 text-center cursor-pointer transition-all bg-[#0B0F17] group"
         >
           <input
             type="file"
@@ -115,30 +115,30 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
             accept="image/png, image/jpeg, image/webp"
             className="hidden"
           />
-          <div className="w-12 h-12 mx-auto mb-3 rounded-2xl bg-blue-500/10 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+          <div className="w-12 h-12 mx-auto mb-3 rounded-2xl bg-[#A3E635]/10 text-[#A3E635] flex items-center justify-center group-hover:scale-105 transition-transform">
             <Upload className="w-6 h-6" />
           </div>
-          <h4 className="font-medium text-sm text-slate-900 dark:text-slate-200 mb-1">
-            Click to upload or drag & drop image
+          <h4 className="font-medium text-sm text-[#F8FAFC] mb-1">
+            Click to upload or drag and drop image
           </h4>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            Supports PNG, JPG, WebP up to 25MB (Auto-compressed to WebP)
+          <p className="text-xs text-[#94A3B8]">
+            Supports PNG, JPG, WebP up to 25MB (Converted to WebP)
           </p>
           {isCompressing && (
-            <div className="mt-4 flex items-center justify-center gap-2 text-xs text-blue-600 dark:text-blue-400 font-medium animate-pulse">
+            <div className="mt-4 flex items-center justify-center gap-2 text-xs text-[#A3E635] font-medium">
               <RefreshCw className="w-4 h-4 animate-spin" />
-              Compressing & Rescaling Canvas...
+              Compressing &amp; Resizing...
             </div>
           )}
         </div>
       ) : (
         <div className="space-y-6">
           {/* Controls bar */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-[#0B0F17] border border-white/[0.08]">
             <div>
-              <div className="flex justify-between items-center text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
+              <div className="flex justify-between items-center text-xs font-medium text-[#94A3B8] mb-1">
                 <span className="flex items-center gap-1.5">
-                  <Sliders className="w-3.5 h-3.5" />
+                  <Sliders className="w-3.5 h-3.5 text-[#A3E635]" />
                   Quality Target: {Math.round(quality * 100)}%
                 </span>
               </div>
@@ -149,18 +149,18 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
                 step="0.05"
                 value={quality}
                 onChange={(e) => handleQualityChange(parseFloat(e.target.value))}
-                className="w-full accent-blue-600 h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg cursor-pointer"
+                className="w-full accent-[#A3E635] h-1.5 bg-white/10 rounded-lg cursor-pointer"
               />
             </div>
 
             <div>
-              <div className="flex justify-between items-center text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
+              <div className="flex justify-between items-center text-xs font-medium text-[#94A3B8] mb-1">
                 <span>Max Resolution Width: {maxWidth}px</span>
               </div>
               <select
                 value={maxWidth}
                 onChange={(e) => handleWidthChange(parseInt(e.target.value))}
-                className="w-full py-1 px-2.5 rounded-lg text-xs bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200"
+                className="w-full py-1.5 px-2.5 rounded-lg text-xs bg-[#121826] border border-white/[0.1] text-[#F8FAFC]"
               >
                 <option value={800}>800px (Mobile / Thumbnail)</option>
                 <option value={1200}>1200px (Tablet / Banner)</option>
@@ -173,16 +173,16 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
           {/* Results Comparison Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Original Card */}
-            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/40 border border-slate-200 dark:border-slate-800">
+            <div className="p-4 rounded-xl bg-[#0B0F17] border border-white/[0.08]">
               <div className="flex justify-between items-center mb-2">
-                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                <span className="text-xs font-semibold text-[#94A3B8] uppercase tracking-wider">
                   Original Asset
                 </span>
-                <span className="text-xs font-mono font-bold text-slate-700 dark:text-slate-300">
+                <span className="text-xs font-mono font-bold text-[#F8FAFC]">
                   {formatBytes(result.originalSize)}
                 </span>
               </div>
-              <div className="h-36 rounded-lg overflow-hidden bg-slate-200 dark:bg-slate-800 flex items-center justify-center">
+              <div className="h-36 rounded-lg overflow-hidden bg-[#121826] flex items-center justify-center">
                 <img
                   src={URL.createObjectURL(result.originalFile)}
                   alt="Original"
@@ -192,22 +192,22 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
             </div>
 
             {/* Compressed Card */}
-            <div className="p-4 rounded-xl bg-emerald-500/5 dark:bg-emerald-500/10 border border-emerald-500/30">
+            <div className="p-4 rounded-xl bg-[#34D399]/10 border border-[#34D399]/30">
               <div className="flex justify-between items-center mb-2">
-                <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider flex items-center gap-1">
+                <span className="text-xs font-semibold text-[#34D399] uppercase tracking-wider flex items-center gap-1">
                   <CheckCircle className="w-3.5 h-3.5" />
                   Compressed WebP
                 </span>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                  <span className="text-xs font-mono font-bold text-[#34D399]">
                     {formatBytes(result.compressedSize)}
                   </span>
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500 text-white">
+                  <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#34D399] text-[#0B0F17]">
                     -{result.savingsPercentage}%
                   </span>
                 </div>
               </div>
-              <div className="h-36 rounded-lg overflow-hidden bg-slate-200 dark:bg-slate-800 flex items-center justify-center">
+              <div className="h-36 rounded-lg overflow-hidden bg-[#121826] flex items-center justify-center">
                 <img
                   src={result.compressedDataUrl}
                   alt="Compressed Result"
@@ -218,13 +218,14 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
           </div>
 
           {/* Action buttons */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/[0.08]">
             <button
+              type="button"
               onClick={() => {
                 setResult(null);
                 setSelectedFile(null);
               }}
-              className="px-4 py-2 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-1.5"
+              className="px-4 py-2 text-xs font-medium text-[#94A3B8] hover:text-[#F8FAFC] flex items-center gap-1.5"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               Compress Another Image
@@ -233,9 +234,9 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
             <a
               href={result.compressedDataUrl}
               download={`akiplex-optimized-${result.originalFile.name.replace(/\.[^/.]+$/, '')}.webp`}
-              className="px-5 py-2.5 rounded-xl bg-[#A6CF03] hover:bg-[#B8E000] text-black text-xs font-extrabold flex items-center gap-2 shadow-md shadow-[#A6CF03]/20 transition-all"
+              className="px-5 py-2.5 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0F17] text-xs font-bold flex items-center gap-2 transition-colors"
             >
-              <Download className="w-4 h-4 text-black" />
+              <Download className="w-4 h-4 text-[#0B0F17]" />
               Download Optimized WebP ({formatBytes(result.compressedSize)})
             </a>
           </div>
@@ -243,7 +244,7 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
       )}
 
       {error && (
-        <p className="mt-3 text-xs text-rose-500 font-medium text-center">{error}</p>
+        <p className="mt-3 text-xs text-rose-400 font-medium text-center">{error}</p>
       )}
     </div>
   );

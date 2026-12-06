@@ -2,6 +2,12 @@ export type PageRoute = 'home' | 'services' | 'portfolio' | 'calculator' | 'abou
 
 export type ThemeMode = 'dark' | 'light';
 
+export type PortfolioCategory =
+  | 'Shopify Stores'
+  | 'Marketing & CRO'
+  | 'Payments'
+  | 'Online Courses';
+
 export interface ServiceItem {
   id: string;
   title: string;
@@ -15,34 +21,30 @@ export interface ServiceItem {
   startingPrice: string;
 }
 
+export interface ProblemSolutionItem {
+  id: string;
+  problem: string;
+  symptom: string;
+  solution: string;
+  iconName: string;
+}
+
+export interface ProcessStepItem {
+  step: string;
+  title: string;
+  description: string;
+}
+
 export interface CaseStudy {
   id: string;
   title: string;
-  client: string;
-  storeName?: string;
-  storeUrl?: string;
-  industry: string;
-  category: 'web' | 'mobile' | 'ai' | 'cloud' | 'ecommerce';
-  summary: string;
-  challenge: string;
-  solution: string;
-  results: {
-    label: string;
-    value: string;
-  }[];
-  techStack: string[];
+  category: PortfolioCategory;
   imageUrl: string;
-  featured: boolean;
-  behanceUrl?: string;
-  embedUrl?: string;
-  liveUrl?: string;
-  testimonial?: {
-    quote: string;
-    author: string;
-    role: string;
-    company: string;
-    avatar: string;
-  };
+  summary: string;
+  services: string[];
+  deliveredVia: string;
+  featured?: boolean;
+  fiverrUrl?: string;
 }
 
 export interface FAQItem {
@@ -50,17 +52,18 @@ export interface FAQItem {
   question: string;
   answer: string;
   category: string;
+  coreShopify?: boolean;
 }
 
 export interface Testimonial {
   id: string;
   quote: string;
-  author: string;
-  role: string;
-  company: string;
-  avatar: string;
+  translation?: string;
+  username: string;
+  country: string;
+  countryFlag: string;
+  service: string;
   rating: number;
-  industry: string;
 }
 
 export interface TechStackItem {

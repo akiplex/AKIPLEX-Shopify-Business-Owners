@@ -1,23 +1,30 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Sun, Moon, Calculator, ArrowRight, Zap, ChevronRight, ExternalLink } from 'lucide-react';
+import { Menu, X, ArrowRight } from 'lucide-react';
 import { PageRoute } from '../types';
-import { useTheme } from '../context/ThemeContext';
 
 interface HeaderProps {
   currentPage: PageRoute;
-  onNavigate: (page: PageRoute) => void;
-  onOpenSeoInspector?: () => void;
+  onNavigate: (page: PageRoute, sectionId?: string) => void;
+  onOpenAudit: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
   currentPage,
   onNavigate,
-  onOpenSeoInspector,
+  onOpenAudit,
 }) => {
-  const { theme, toggleTheme } = useTheme();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
 
-  // Close mobile drawer on escape
+  useEffect(() => {
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 24);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setIsMobileMenuOpen(false);
@@ -26,149 +33,140 @@ export const Header: React.FC<HeaderProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  const navItems: { label: string; page: PageRoute }[] = [
-    { label: 'Home', page: 'home' },
-    { label: 'About Me', page: 'about' },
-    { label: 'Projects Done', page: 'portfolio' },
-    { label: 'Services', page: 'services' },
-    { label: 'Contact', page: 'contact' },
+  const navLinks = [
+    { label: 'Services', sectionId: 'services' },
+    { label: 'Work', sectionId: 'work' },
+    { label: 'Process', sectionId: 'process' },
+    { label: 'About', sectionId: 'about' },
+    { label: 'FAQ', sectionId: 'faq' },
   ];
 
-  const handleNavClick = (page: PageRoute) => {
-    onNavigate(page);
+  const handleSectionClick = (sectionId: string) => {
     setIsMobileMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (currentPage !== 'home') {
+      onNavigate('home', sectionId);
+      return;
+    }
+    const target = document.getElementById(sectionId);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
 
   return (
-    <header className="relative w-full z-40 bg-white dark:bg-slate-950 border-b border-slate-200/80 dark:border-slate-800/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-        {/* Brand Logo */}
-        <button
-          onClick={() => handleNavClick('home')}
-          className="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-[#A6CF03] rounded-lg p-1"
-          aria-label="Akiplex Technologies Home"
+    <header className="sticky top-3 z-40 px-4 sm:px-6 pointer-events-none">
+      <div
+        className={`mx-auto pointer-events-auto transition-all duration-300 ease-out ${
+          isScrolled ? 'max-w-[1100px]' : 'max-w-[1200px]'
+        }`}
+      >
+        <div
+          className={`rounded-full backdrop-blur-md bg-[#121826]/80 border border-white/[0.08] shadow-[0_8px_32px_rgba(0,0,0,0.45)] flex items-center justify-between gap-4 lg:gap-8 transition-all duration-300 ${
+            isScrolled ? 'py-2 px-4 sm:px-5' : 'py-2.5 px-4 sm:px-6'
+          }`}
         >
-          <img
-            src="https://res.cloudinary.com/fcxahwnk/image/upload/v1785937575/NEW_LOGO_mdbkmo.png"
-            alt="Akiplex Technologies Logo"
-            className="w-10 h-10 object-contain rounded-xl group-hover:scale-105 transition-transform"
-          />
-          <div className="text-left">
-            <div className="font-extrabold text-lg tracking-tight text-slate-900 dark:text-white">
+          {/* Zone 1: Brand Logo */}
+          <button
+            type="button"
+            onClick={() => {
+              setIsMobileMenuOpen(false);
+              onNavigate('home');
+            }}
+            className="flex items-center gap-2.5 shrink-0 rounded-full pr-1 focus-visible:outline-2 focus-visible:outline-[#A3E635]"
+            aria-label="AKIPLEX Technologies Home"
+          >
+            <img
+              src="https://res.cloudinary.com/fcxahwnk/image/upload/v1785937575/NEW_LOGO_mdbkmo.png"
+              alt="AKIPLEX Technologies Logo"
+              width={32}
+              height={32}
+              className="w-8 h-8 object-contain rounded-lg shrink-0"
+            />
+            <span className="font-heading font-bold text-base sm:text-lg tracking-tight text-[#F8FAFC] whitespace-nowrap">
               AKIPLEX
-            </div>
-            <div className="text-[10px] font-medium tracking-widest text-slate-400 uppercase -mt-0.5">
-              TECHNOLOGIES
-            </div>
-          </div>
-        </button>
+            </span>
+          </button>
 
-        {/* Desktop Nav Links */}
-        <nav className="hidden lg:flex items-center gap-1 bg-slate-900/80 p-1.5 rounded-full border border-slate-800 backdrop-blur-sm">
-          {navItems.map((item) => {
-            const isActive = currentPage === item.page;
-            return (
+          {/* Zone 2: Clean Typography Nav Links */}
+          <nav
+            className="hidden md:flex items-center gap-6 lg:gap-7"
+            aria-label="Primary navigation"
+          >
+            {navLinks.map((link) => (
               <button
-                key={item.page}
-                onClick={() => handleNavClick(item.page)}
-                className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all ${
-                  isActive
-                    ? 'bg-[#A6CF03] text-black shadow-md shadow-[#A6CF03]/30 font-extrabold'
-                    : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
-                }`}
+                key={link.sectionId}
+                type="button"
+                onClick={() => handleSectionClick(link.sectionId)}
+                className="relative text-sm font-medium text-[#94A3B8] hover:text-[#F8FAFC] transition-colors whitespace-nowrap shrink-0 py-1 after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-[1.5px] after:bg-[#A3E635] hover:after:w-full after:transition-all after:duration-200"
               >
-                {item.label}
-              </button>
-            );
-          })}
-        </nav>
-
-        {/* Right Controls */}
-        <div className="hidden sm:flex items-center gap-2">
-          {/* Behance Quick Link */}
-          <a
-            href="https://www.behance.net/akiplex"
-            target="_blank"
-            rel="noreferrer"
-            className="px-3 py-2 rounded-xl border border-blue-500/30 bg-blue-500/10 text-blue-600 dark:text-blue-400 hover:bg-blue-500/20 text-xs font-bold flex items-center gap-1.5 transition-colors"
-            title="Behance Portfolio"
-          >
-            <ExternalLink className="w-3.5 h-3.5" />
-            Behance
-          </a>
-
-          {/* Dark / Light Mode Toggle */}
-          <button
-            onClick={toggleTheme}
-            className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 text-slate-600 dark:text-slate-300 hover:text-amber-500 dark:hover:text-amber-400 transition-colors"
-            title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
-            aria-label="Toggle dark mode"
-          >
-            {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-          </button>
-
-          {/* Contact Quote Action */}
-          <a
-            href="mailto:akiplextechnologies@gmail.com?subject=Project%20Quote%20Inquiry%20-%20Akiplex%20Technologies"
-            className="px-5 py-2.5 rounded-xl bg-[#A6CF03] hover:bg-[#B8E000] text-black font-extrabold text-xs flex items-center gap-2 shadow-lg shadow-[#A6CF03]/20 transition-all ml-1"
-          >
-            Get Quote
-            <ArrowRight className="w-3.5 h-3.5 text-black" />
-          </a>
-        </div>
-
-        {/* Mobile Hamburger Button */}
-        <div className="flex items-center gap-2 lg:hidden">
-          <button
-            onClick={toggleTheme}
-            className="p-2 rounded-lg text-slate-600 dark:text-slate-300"
-            aria-label="Toggle theme mode"
-          >
-            {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
-          </button>
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200"
-            aria-label="Toggle navigation menu"
-          >
-            {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Menu Drawer */}
-      {isMobileMenuOpen && (
-        <div className="lg:hidden absolute inset-x-0 top-full bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800 p-6 shadow-2xl transition-all animate-fade-in z-50">
-          <div className="space-y-2 mb-6">
-            {navItems.map((item) => (
-              <button
-                key={item.page}
-                onClick={() => handleNavClick(item.page)}
-                className={`w-full text-left px-4 py-3 rounded-xl text-sm font-bold flex items-center justify-between transition-colors ${
-                  currentPage === item.page
-                    ? 'bg-[#A6CF03] text-black font-extrabold'
-                    : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900'
-                }`}
-              >
-                <span>{item.label}</span>
-                <ChevronRight className="w-4 h-4 opacity-50" />
+                {link.label}
               </button>
             ))}
-          </div>
+          </nav>
 
-          <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
-            <a
-              href="mailto:akiplextechnologies@gmail.com?subject=Project%20Quote%20Inquiry%20-%20Akiplex%20Technologies"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="w-full py-3 px-4 rounded-xl bg-[#A6CF03] hover:bg-[#B8E000] text-black font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg shadow-[#A6CF03]/20"
+          {/* Zone 3: Primary Lime CTA + Mobile Menu Toggle */}
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                onOpenAudit();
+              }}
+              className="btn-shine hidden sm:inline-flex items-center gap-1.5 px-4 lg:px-5 py-2 rounded-full bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0F17] font-bold text-xs sm:text-sm whitespace-nowrap shrink-0 shadow-[0_4px_20px_rgba(163,230,53,0.25)] transition-colors"
             >
-              Get Custom Project Quote
-              <ArrowRight className="w-4 h-4 text-black" />
-            </a>
+              <span>Book a Free Audit</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+              className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#0B0F17]/80 border border-white/[0.08] text-[#F8FAFC] hover:border-[#A3E635]/40 transition-colors"
+              aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-nav-menu"
+            >
+              {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
           </div>
         </div>
-      )}
+
+        {/* Mobile Slide-Down Menu */}
+        {isMobileMenuOpen && (
+          <div
+            id="mobile-nav-menu"
+            className="md:hidden mt-2 rounded-2xl backdrop-blur-xl bg-[#121826]/95 border border-white/[0.08] p-4 shadow-2xl space-y-2 transition-all duration-200"
+          >
+            <nav className="flex flex-col space-y-1" aria-label="Mobile navigation">
+              {navLinks.map((link) => (
+                <button
+                  key={link.sectionId}
+                  type="button"
+                  onClick={() => handleSectionClick(link.sectionId)}
+                  className="w-full text-left px-4 min-h-[44px] rounded-xl text-sm font-medium text-[#F8FAFC] hover:bg-white/[0.05] hover:text-[#A3E635] flex items-center justify-between transition-colors"
+                >
+                  <span>{link.label}</span>
+                  <ArrowRight className="w-4 h-4 text-[#94A3B8]" aria-hidden="true" />
+                </button>
+              ))}
+            </nav>
+
+            <div className="pt-2 border-t border-white/[0.08]">
+              <button
+                type="button"
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  onOpenAudit();
+                }}
+                className="btn-shine w-full min-h-[44px] px-4 py-3 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0F17] font-bold text-sm flex items-center justify-center gap-2 transition-colors"
+              >
+                <span>Book a Free Audit</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
     </header>
   );
 };

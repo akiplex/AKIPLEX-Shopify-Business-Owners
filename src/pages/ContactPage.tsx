@@ -1,5 +1,17 @@
 import React, { useState, useEffect } from 'react';
-import { Mail, Phone, MapPin, Send, CheckCircle2, AlertCircle, Paperclip, Clock, ShieldCheck, RefreshCw } from 'lucide-react';
+import {
+  Mail,
+  Phone,
+  Send,
+  CheckCircle2,
+  AlertCircle,
+  Paperclip,
+  Clock,
+  ShieldCheck,
+  RefreshCw,
+  MessageCircle,
+  ArrowUpRight,
+} from 'lucide-react';
 import { ContactFormData, CompressionResult } from '../types';
 import { ImageCompressorTool } from '../components/ImageCompressorTool';
 import { SeoHead } from '../components/SeoHead';
@@ -17,9 +29,9 @@ export const ContactPage: React.FC<ContactPageProps> = ({
     fullName: '',
     email: '',
     company: '',
-    serviceCategory: prefilledService || 'Web Architecture',
-    budgetRange: '$10k - $25k',
-    timeline: 'Within 1 Month',
+    serviceCategory: prefilledService || 'Free Store Audit',
+    budgetRange: '$1,800 - $3,000',
+    timeline: 'Within 2 Weeks',
     message: prefilledEstimate ? `Attached Estimate Scope: ${prefilledEstimate}` : '',
     attachment: null,
   });
@@ -67,78 +79,90 @@ export const ContactPage: React.FC<ContactPageProps> = ({
     setError(null);
     setIsSubmitting(true);
 
-    // Simulate fast server payload processing
     setTimeout(() => {
       setIsSubmitting(false);
       setSubmitted(true);
-    }, 1200);
+    }, 900);
   };
 
   return (
-    <div className="pt-10 sm:pt-14 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+    <div className="pt-28 sm:pt-32 pb-20 max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
       <SeoHead
         metadata={{
-          title: 'Contact Engineering Team | Akiplex Technologies',
+          title: 'Contact Akinpelu Samson | AKIPLEX Technologies',
           description:
-            'Get in touch with Akiplex Technologies senior software architects to discuss your web, mobile, or AI automation project.',
-          canonicalUrl: 'https://akiplextechnologies.lovable.app/contact',
+            'Book a free Shopify store audit or request a custom Shopify development, CRO, SEO, or automation quote from Akinpelu Samson.',
+          canonicalUrl: 'https://akiplextechnologies.com/contact',
           schemaType: 'ContactPage',
         }}
       />
 
       {/* Header Banner */}
       <div className="text-center space-y-4 max-w-3xl mx-auto">
-        <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-[#A6CF03]/10 text-[#A6CF03] border border-[#A6CF03]/30">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#A3E635]">
           Get In Touch
-        </span>
-        <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
-          Let’s Build Something Exceptional
+        </p>
+        <h1 className="font-heading text-3xl sm:text-5xl font-extrabold text-[#F8FAFC] tracking-tight">
+          Let’s Grow Your Shopify Store
         </h1>
-        <p className="text-sm sm:text-base text-slate-200 leading-relaxed font-medium">
+        <p className="text-sm sm:text-base text-[#94A3B8] leading-relaxed">
           Have a project vision? Send us a message and We will respond in less than 2 hours.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
         {/* Left Form (2 Cols) */}
-        <div className="lg:col-span-2 rounded-3xl bg-slate-900 border border-slate-800 shadow-xl p-8 sm:p-10">
+        <div className="lg:col-span-2 rounded-2xl bg-[#121826] border border-white/[0.08] p-6 sm:p-10">
           {submitted ? (
             <div className="py-12 text-center space-y-6">
-              <div className="w-16 h-16 mx-auto rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
-                <CheckCircle2 className="w-10 h-10" />
+              <div className="w-16 h-16 mx-auto rounded-2xl bg-[#34D399]/15 border border-[#34D399]/30 text-[#34D399] flex items-center justify-center">
+                <CheckCircle2 className="w-9 h-9" />
               </div>
-              <h2 className="text-2xl font-bold text-white">
-                Project Inquiry Received!
+              <h2 className="font-heading text-2xl font-bold text-[#F8FAFC]">
+                Message Received
               </h2>
-              <p className="text-xs sm:text-sm text-slate-200 max-w-md mx-auto leading-relaxed">
-                Thank you, <strong className="text-[#A6CF03]">{formData.fullName}</strong>. An Akiplex lead engineer has received your submission and will contact you at <strong className="text-white">{formData.email}</strong> within 2 hours.
+              <p className="text-sm text-[#94A3B8] max-w-md mx-auto leading-relaxed">
+                Thank you, <strong className="text-[#A3E635]">{formData.fullName}</strong>. I have received your request and will reply to{' '}
+                <strong className="text-[#F8FAFC]">{formData.email}</strong> within 2 hours.
               </p>
 
               {formData.attachment && (
-                <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300 inline-block text-left">
-                  <span className="font-bold text-emerald-400">
+                <div className="p-4 rounded-xl bg-[#0B0F17] border border-white/[0.08] text-xs text-[#94A3B8] inline-block text-left">
+                  <span className="font-semibold text-[#34D399]">
                     Attached Asset Compressed WebP:
                   </span>{' '}
                   {formData.attachment.originalFile.name} (Saved {formData.attachment.savingsPercentage}%)
                 </div>
               )}
 
-              <div className="pt-4">
+              <div className="pt-2 flex flex-wrap justify-center gap-3">
+                <a
+                  href={`https://wa.me/2349036066672?text=${encodeURIComponent(
+                    `Hi Samson, I just submitted a project inquiry (${formData.serviceCategory}) from ${formData.fullName}.`
+                  )}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0F17] text-xs font-bold transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  Continue on WhatsApp
+                </a>
                 <button
+                  type="button"
                   onClick={() => {
                     setSubmitted(false);
                     setFormData({
                       fullName: '',
                       email: '',
                       company: '',
-                      serviceCategory: 'Web Architecture',
-                      budgetRange: '$10k - $25k',
-                      timeline: 'Within 1 Month',
+                      serviceCategory: 'Free Store Audit',
+                      budgetRange: '$1,800 - $3,000',
+                      timeline: 'Within 2 Weeks',
                       message: '',
                       attachment: null,
                     });
                   }}
-                  className="px-6 py-2.5 rounded-xl bg-[#A6CF03] text-black text-xs font-bold hover:bg-[#B8E000] transition-colors"
+                  className="px-5 py-2.5 rounded-xl bg-[#0B0F17] border border-white/[0.1] text-[#F8FAFC] text-xs font-semibold hover:border-white/25 transition-colors"
                 >
                   Send Another Message
                 </button>
@@ -147,109 +171,113 @@ export const ContactPage: React.FC<ContactPageProps> = ({
           ) : (
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {/* Full Name */}
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-slate-200">
+                  <label htmlFor="contact-fullName" className="block text-xs font-semibold text-[#F8FAFC]">
                     Full Name <span className="text-rose-400">*</span>
                   </label>
                   <input
+                    id="contact-fullName"
                     type="text"
                     name="fullName"
                     value={formData.fullName}
                     onChange={handleChange}
-                    placeholder="e.g. Alex Morgan"
+                    placeholder="e.g. Jordan Taylor"
                     required
-                    className="w-full py-3 px-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#A6CF03]"
+                    className="w-full py-3 px-4 rounded-xl bg-[#0B0F17] border border-white/[0.08] text-sm text-[#F8FAFC] placeholder-[#94A3B8]/60 focus:outline-none focus:border-[#A3E635]"
                   />
                 </div>
 
-                {/* Email */}
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-slate-200">
+                  <label htmlFor="contact-email" className="block text-xs font-semibold text-[#F8FAFC]">
                     Email Address <span className="text-rose-400">*</span>
                   </label>
                   <input
+                    id="contact-email"
                     type="email"
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
-                    placeholder="alex@company.com"
+                    placeholder="you@yourstore.com"
                     required
-                    className="w-full py-3 px-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#A6CF03]"
+                    className="w-full py-3 px-4 rounded-xl bg-[#0B0F17] border border-white/[0.08] text-sm text-[#F8FAFC] placeholder-[#94A3B8]/60 focus:outline-none focus:border-[#A3E635]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {/* Company Name */}
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-slate-200">
-                    Company / Organization
+                  <label htmlFor="contact-company" className="block text-xs font-semibold text-[#F8FAFC]">
+                    Store Name or URL
                   </label>
                   <input
+                    id="contact-company"
                     type="text"
                     name="company"
                     value={formData.company}
                     onChange={handleChange}
-                    placeholder="e.g. Nexus Corp"
-                    className="w-full py-3 px-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#A6CF03]"
+                    placeholder="e.g. yourstore.com"
+                    className="w-full py-3 px-4 rounded-xl bg-[#0B0F17] border border-white/[0.08] text-sm text-[#F8FAFC] placeholder-[#94A3B8]/60 focus:outline-none focus:border-[#A3E635]"
                   />
                 </div>
 
-                {/* Service Category */}
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-slate-200">
-                    Required Capability
+                  <label htmlFor="contact-service" className="block text-xs font-semibold text-[#F8FAFC]">
+                    Service Needed
                   </label>
                   <select
+                    id="contact-service"
                     name="serviceCategory"
                     value={formData.serviceCategory}
                     onChange={handleChange}
-                    className="w-full py-3 px-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-[#A6CF03]"
+                    className="w-full py-3 px-4 rounded-xl bg-[#0B0F17] border border-white/[0.08] text-sm text-[#F8FAFC] focus:outline-none focus:border-[#A3E635]"
                   >
-                    <option value="Web Architecture">Custom Web Architecture</option>
-                    <option value="AI & LLM Automation">AI & LLM Automation</option>
-                    <option value="Mobile App Development">iOS & Android Mobile App</option>
-                    <option value="Enterprise CRM & E-Commerce">Enterprise CRM & E-Commerce</option>
-                    <option value="Cloud & DevOps">Cloud Infrastructure & DevOps</option>
-                    <option value="UI/UX Design">UI/UX Product Design</option>
+                    <option value="Free Store Audit">Free Shopify Store Audit</option>
+                    <option value="Shopify Store Design & Development">Shopify Store Design &amp; Development</option>
+                    <option value="Shopify Store Redesign">Shopify Store Redesign</option>
+                    <option value="Conversion Rate Optimization (CRO)">Conversion Rate Optimization (CRO)</option>
+                    <option value="Shopify SEO & Visibility">Shopify SEO &amp; Search Visibility</option>
+                    <option value="Klaviyo & Email Automation">Klaviyo &amp; Email Automation</option>
+                    <option value="Payment Gateway Setup">Payment Gateway Setup</option>
+                    <option value="Ecommerce Growth & Digital Marketing">Ecommerce Growth &amp; Digital Marketing</option>
                   </select>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {/* Budget Range */}
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-slate-200">
+                  <label htmlFor="contact-budget" className="block text-xs font-semibold text-[#F8FAFC]">
                     Estimated Budget Range
                   </label>
                   <select
+                    id="contact-budget"
                     name="budgetRange"
                     value={formData.budgetRange}
                     onChange={handleChange}
-                    className="w-full py-3 px-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-[#A6CF03]"
+                    className="w-full py-3 px-4 rounded-xl bg-[#0B0F17] border border-white/[0.08] text-sm text-[#F8FAFC] focus:outline-none focus:border-[#A3E635]"
                   >
-                    <option value="< $10k">Under $10,000</option>
-                    <option value="$10k - $25k">$10,000 - $25,000</option>
-                    <option value="$25k - $50k">$25,000 - $50,000</option>
-                    <option value="$50k+">$50,000+</option>
+                    <option value="Free Audit First">Free Audit First / Custom Quote</option>
+                    <option value="Under $1,000">Under $1,000</option>
+                    <option value="$1,000 - $1,800">$1,000 - $1,800</option>
+                    <option value="$1,800 - $3,000">$1,800 - $3,000</option>
+                    <option value="$3,000 - $5,000">$3,000 - $5,000</option>
+                    <option value="$5,000+">$5,000+</option>
                   </select>
                 </div>
 
-                {/* Target Timeline */}
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-slate-200">
+                  <label htmlFor="contact-timeline" className="block text-xs font-semibold text-[#F8FAFC]">
                     Target Delivery Timeline
                   </label>
                   <select
+                    id="contact-timeline"
                     name="timeline"
                     value={formData.timeline}
                     onChange={handleChange}
-                    className="w-full py-3 px-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-[#A6CF03]"
+                    className="w-full py-3 px-4 rounded-xl bg-[#0B0F17] border border-white/[0.08] text-sm text-[#F8FAFC] focus:outline-none focus:border-[#A3E635]"
                   >
-                    <option value="ASAP (2-4 Wks)">ASAP (2-4 Weeks)</option>
+                    <option value="ASAP (1-2 Weeks)">ASAP (1 to 2 Weeks)</option>
+                    <option value="Within 2 Weeks">Within 2 Weeks</option>
                     <option value="Within 1 Month">Within 1 Month</option>
-                    <option value="1-3 Months">1 - 3 Months</option>
                     <option value="Flexible">Flexible Schedule</option>
                   </select>
                 </div>
@@ -257,53 +285,54 @@ export const ContactPage: React.FC<ContactPageProps> = ({
 
               {/* Message */}
               <div className="space-y-2">
-                <label className="text-xs font-bold text-slate-200">
-                  Project Details / Requirements <span className="text-rose-400">*</span>
+                <label htmlFor="contact-message" className="block text-xs font-semibold text-[#F8FAFC]">
+                  Store Goals &amp; Details <span className="text-rose-400">*</span>
                 </label>
                 <textarea
+                  id="contact-message"
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
                   rows={4}
-                  placeholder="Tell us about your goals, existing stack, users, or technical specs..."
+                  placeholder="Share your store URL, what is slowing down sales or speed, and what you want to improve..."
                   required
-                  className="w-full py-3 px-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#A6CF03]"
+                  className="w-full py-3 px-4 rounded-xl bg-[#0B0F17] border border-white/[0.08] text-sm text-[#F8FAFC] placeholder-[#94A3B8]/60 focus:outline-none focus:border-[#A3E635]"
                 />
               </div>
 
               {/* File Attachment & Auto Compression */}
-              <div className="space-y-3 pt-2">
-                <div className="flex items-center justify-between">
-                  <label className="text-xs font-bold text-slate-200 flex items-center gap-1.5">
-                    <Paperclip className="w-4 h-4 text-[#A6CF03]" />
-                    Attach Wireframe or Design Mockup
+              <div className="space-y-3 pt-1">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <label className="text-xs font-semibold text-[#F8FAFC] flex items-center gap-1.5">
+                    <Paperclip className="w-4 h-4 text-[#A3E635]" />
+                    Attach Store Screenshot or Mockup (Optional)
                   </label>
 
                   {!formData.attachment && !showImageCompressor && (
                     <button
                       type="button"
                       onClick={() => setShowImageCompressor(true)}
-                      className="text-xs font-bold text-[#A6CF03] hover:underline"
+                      className="text-xs font-semibold text-[#A3E635] hover:underline"
                     >
-                      + Upload & Compress Image
+                      + Upload &amp; Compress Image
                     </button>
                   )}
                 </div>
 
                 {formData.attachment && (
-                  <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between">
+                  <div className="p-3.5 rounded-xl bg-[#34D399]/10 border border-[#34D399]/30 flex items-center justify-between gap-3">
                     <div className="text-xs">
-                      <span className="font-bold text-emerald-600 dark:text-emerald-400">
-                        Image Attached & WebP Compressed:
+                      <span className="font-semibold text-[#34D399]">
+                        Image Attached &amp; WebP Compressed:
                       </span>{' '}
-                      <span className="text-slate-700 dark:text-slate-300">
+                      <span className="text-[#F8FAFC]">
                         {formData.attachment.originalFile.name} ({Math.round(formData.attachment.compressedSize / 1024)} KB)
                       </span>
                     </div>
                     <button
                       type="button"
                       onClick={() => setFormData({ ...formData, attachment: null })}
-                      className="text-xs font-bold text-rose-500 hover:underline"
+                      className="text-xs font-semibold text-rose-400 hover:underline"
                     >
                       Remove
                     </button>
@@ -311,15 +340,15 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 )}
 
                 {showImageCompressor && (
-                  <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">
+                  <div className="p-4 rounded-2xl bg-[#0B0F17] border border-white/[0.08] space-y-3">
                     <div className="flex justify-between items-center text-xs">
-                      <span className="font-bold text-slate-700 dark:text-slate-300">
-                        Automated Image Compressor Tool
+                      <span className="font-semibold text-[#F8FAFC]">
+                        Client-Side WebP Image Compressor
                       </span>
                       <button
                         type="button"
                         onClick={() => setShowImageCompressor(false)}
-                        className="text-slate-400 hover:text-slate-600"
+                        className="text-[#94A3B8] hover:text-[#F8FAFC]"
                       >
                         Cancel
                       </button>
@@ -333,27 +362,26 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               </div>
 
               {error && (
-                <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-xs text-rose-500 font-medium flex items-center gap-2">
+                <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/25 text-xs text-rose-400 font-medium flex items-center gap-2">
                   <AlertCircle className="w-4 h-4 flex-shrink-0" />
                   {error}
                 </div>
               )}
 
-              {/* Submit Button */}
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-4 px-6 rounded-2xl bg-[#A6CF03] hover:bg-[#B8E000] text-black font-extrabold text-xs flex items-center justify-center gap-2 shadow-xl shadow-[#A6CF03]/20 transition-all disabled:opacity-50"
+                className="btn-shine w-full py-4 px-6 rounded-2xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0F17] font-bold text-sm flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <>
-                    <RefreshCw className="w-4 h-4 animate-spin text-black" />
-                    Transmitting Technical Scope...
+                    <RefreshCw className="w-4 h-4 animate-spin text-[#0B0F17]" />
+                    Sending Your Message...
                   </>
                 ) : (
                   <>
-                    <Send className="w-4 h-4 text-black" />
-                    Submit Proposal Request To Akiplex
+                    <Send className="w-4 h-4 text-[#0B0F17]" />
+                    Send Message to Samson
                   </>
                 )}
               </button>
@@ -363,25 +391,33 @@ export const ContactPage: React.FC<ContactPageProps> = ({
 
         {/* Right Direct Contact Info */}
         <div className="space-y-6">
-          <div className="p-8 rounded-3xl bg-slate-950 text-white border border-slate-800 space-y-6">
-            <h3 className="text-xl font-bold">Direct Channels</h3>
+          <div className="p-7 rounded-2xl bg-[#121826] text-[#F8FAFC] border border-white/[0.08] space-y-6">
+            <h2 className="font-heading text-xl font-bold text-[#F8FAFC]">
+              Direct Channels
+            </h2>
 
-            <div className="space-y-4 text-xs">
+            <div className="space-y-5 text-sm">
               <div className="flex items-start gap-3">
-                <div className="p-2.5 rounded-xl bg-[#A6CF03]/20 text-[#A6CF03]">
-                  <Mail className="w-5 h-5 text-[#A6CF03]" />
+                <div className="p-2.5 rounded-xl bg-[#A3E635]/10 border border-[#A3E635]/20 text-[#A3E635] flex-shrink-0">
+                  <Mail className="w-5 h-5" />
                 </div>
-                <div className="space-y-1">
-                  <div className="font-semibold text-slate-400">Email Addresses</div>
-                  <div>
-                    <span className="text-[10px] uppercase tracking-wider font-bold text-slate-400 mr-1.5">Primary:</span>
-                    <a href="mailto:akiplextechnologies@gmail.com" className="font-bold text-[#A6CF03] hover:underline">
+                <div className="space-y-1.5 min-w-0">
+                  <div className="text-xs font-semibold text-[#94A3B8]">Email Addresses</div>
+                  <div className="truncate">
+                    <span className="text-[11px] uppercase tracking-wider font-semibold text-[#94A3B8] mr-1.5">Primary:</span>
+                    <a
+                      href="mailto:akiplextechnologies@gmail.com"
+                      className="text-xs font-semibold text-[#A3E635] hover:underline break-all"
+                    >
                       akiplextechnologies@gmail.com
                     </a>
                   </div>
-                  <div>
-                    <span className="text-[10px] uppercase tracking-wider font-bold text-slate-400 mr-1.5">Secondary:</span>
-                    <a href="mailto:samson@hotdeal.space" className="font-semibold text-slate-300 hover:text-[#A6CF03] hover:underline">
+                  <div className="truncate">
+                    <span className="text-[11px] uppercase tracking-wider font-semibold text-[#94A3B8] mr-1.5">Secondary:</span>
+                    <a
+                      href="mailto:samson@hotdeal.space"
+                      className="text-xs font-medium text-[#F8FAFC] hover:text-[#A3E635] hover:underline break-all"
+                    >
                       samson@hotdeal.space
                     </a>
                   </div>
@@ -389,48 +425,65 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="p-2.5 rounded-xl bg-[#A6CF03]/20 text-[#A6CF03]">
-                  <Phone className="w-5 h-5 text-[#A6CF03]" />
+                <div className="p-2.5 rounded-xl bg-[#A3E635]/10 border border-[#A3E635]/20 text-[#A3E635] flex-shrink-0">
+                  <Phone className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="font-semibold text-slate-400">Phone Number</div>
-                  <a href="tel:+2349036066672" className="font-bold text-white hover:text-[#A6CF03]">
+                  <div className="text-xs font-semibold text-[#94A3B8]">Phone &amp; WhatsApp</div>
+                  <a
+                    href="tel:+2349036066672"
+                    className="text-sm font-bold text-[#F8FAFC] hover:text-[#A3E635] transition-colors block mt-0.5"
+                  >
                     +2349036066672
+                  </a>
+                  <a
+                    href="https://wa.me/2349036066672"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#34D399] hover:underline mt-1"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" />
+                    Chat on WhatsApp
+                    <ArrowUpRight className="w-3 h-3" />
                   </a>
                 </div>
               </div>
             </div>
 
-            <div className="pt-4 border-t border-slate-800 space-y-3 text-xs text-slate-400">
+            <div className="pt-5 border-t border-white/[0.08] space-y-4 text-xs text-[#94A3B8]">
               <div className="space-y-2">
-                <div className="font-semibold text-slate-300">Socials & Freelance Channels</div>
+                <div className="font-semibold text-[#F8FAFC]">Profiles</div>
                 <div className="flex flex-wrap items-center gap-2">
                   <a
                     href="https://www.fiverr.com/akinpelu_segunn"
                     target="_blank"
                     rel="noreferrer"
-                    className="px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-bold hover:bg-emerald-500/20 transition-colors"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#0B0F17] border border-white/[0.1] text-[#34D399] font-semibold hover:border-[#34D399]/50 transition-colors"
                   >
                     Fiverr Profile
+                    <ArrowUpRight className="w-3 h-3" />
                   </a>
                   <a
                     href="https://www.instagram.com/akiplex"
                     target="_blank"
                     rel="noreferrer"
-                    className="px-3 py-1.5 rounded-lg bg-purple-500/10 border border-purple-500/30 text-purple-400 font-bold hover:bg-purple-500/20 transition-colors"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#0B0F17] border border-white/[0.1] text-[#F8FAFC] font-semibold hover:border-[#A3E635]/50 transition-colors"
                   >
                     Instagram @akiplex
+                    <ArrowUpRight className="w-3 h-3" />
                   </a>
                 </div>
               </div>
 
               <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-emerald-400" />
-                <span>Response Time: <strong className="text-emerald-400">&lt; 2 Hours</strong></span>
+                <Clock className="w-4 h-4 text-[#A3E635]" />
+                <span>
+                  Response Time: <strong className="text-[#F8FAFC]">&lt; 2 Hours</strong>
+                </span>
               </div>
               <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-blue-400" />
-                <span>Strict NDA available upon request.</span>
+                <ShieldCheck className="w-4 h-4 text-[#34D399]" />
+                <span>NDA available upon request.</span>
               </div>
             </div>
           </div>

@@ -1,26 +1,24 @@
 import { SeoMetaData } from '../types';
 
 export const DEFAULT_SEO: SeoMetaData = {
-  title: 'Akiplex Technologies | AI, Web, Mobile & Cloud Solutions Agency',
+  title: 'AKIPLEX Technologies | Shopify Developer & Ecommerce Growth Agency',
   description:
-    'Akiplex Technologies is an elite software & AI engineering agency. We build scalable web apps, cross-platform mobile apps, cloud architecture, and autonomous AI automation systems.',
+    'AKIPLEX Technologies by Akinpelu Samson — Shopify Partner & Developer building fast, conversion-focused Shopify stores, technical SEO, and email automation for ecommerce brands worldwide.',
   keywords:
-    'Akiplex Technologies, AI agency, web development, mobile app development, custom software, cloud solutions, React, Next.js, AI automation, enterprise software',
-  ogTitle: 'Akiplex Technologies | Engineering Next-Gen Digital Products & AI Systems',
+    'AKIPLEX Technologies, Akinpelu Samson, Shopify Developer, Shopify Partner, Shopify Store Design, Conversion Rate Optimization, Shopify SEO, Klaviyo Automation, Ecommerce Growth',
+  ogTitle: 'AKIPLEX Technologies | Shopify Developer & Ecommerce Growth Agency',
   ogDescription:
-    'Transforming ambitious businesses with high-performance software, cloud infrastructure, and custom AI automation.',
-  ogImage: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80',
-  canonicalUrl: 'https://akiplextechnologies.lovable.app/',
+    'Shopify stores that turn clicks into revenue. Conversion, speed, SEO, and automation for ecommerce brands worldwide.',
+  ogImage: 'https://res.cloudinary.com/fcxahwnk/image/upload/v1785937575/NEW_LOGO_mdbkmo.png',
+  canonicalUrl: 'https://akiplextechnologies.com/',
   schemaType: 'Organization',
 };
 
 export function updateSeoTags(metadata: SeoMetaData) {
   if (typeof document === 'undefined') return;
 
-  // 1. Title
   document.title = metadata.title;
 
-  // 2. Meta Description
   let metaDesc = document.querySelector('meta[name="description"]');
   if (!metaDesc) {
     metaDesc = document.createElement('meta');
@@ -29,7 +27,6 @@ export function updateSeoTags(metadata: SeoMetaData) {
   }
   metaDesc.setAttribute('content', metadata.description);
 
-  // 3. Meta Keywords
   let metaKeywords = document.querySelector('meta[name="keywords"]');
   if (!metaKeywords) {
     metaKeywords = document.createElement('meta');
@@ -38,14 +35,13 @@ export function updateSeoTags(metadata: SeoMetaData) {
   }
   metaKeywords.setAttribute('content', metadata.keywords);
 
-  // 4. Open Graph Tags
   const ogTags = [
     { property: 'og:title', content: metadata.ogTitle || metadata.title },
     { property: 'og:description', content: metadata.ogDescription || metadata.description },
     { property: 'og:image', content: metadata.ogImage },
     { property: 'og:url', content: metadata.canonicalUrl },
     { property: 'og:type', content: 'website' },
-    { property: 'og:site_name', content: 'Akiplex Technologies' },
+    { property: 'og:site_name', content: 'AKIPLEX Technologies' },
     { name: 'twitter:card', content: 'summary_large_image' },
     { name: 'twitter:title', content: metadata.ogTitle || metadata.title },
     { name: 'twitter:description', content: metadata.ogDescription || metadata.description },
@@ -66,7 +62,6 @@ export function updateSeoTags(metadata: SeoMetaData) {
     el.setAttribute('content', tag.content);
   });
 
-  // 5. Canonical Link
   let canonicalLink = document.querySelector('link[rel="canonical"]');
   if (!canonicalLink) {
     canonicalLink = document.createElement('link');
@@ -75,7 +70,6 @@ export function updateSeoTags(metadata: SeoMetaData) {
   }
   canonicalLink.setAttribute('href', metadata.canonicalUrl);
 
-  // 6. JSON-LD Structured Data Schema
   let schemaScript = document.getElementById('json-ld-schema');
   if (!schemaScript) {
     schemaScript = document.createElement('script');
@@ -87,9 +81,14 @@ export function updateSeoTags(metadata: SeoMetaData) {
   const schemaData = {
     '@context': 'https://schema.org',
     '@type': metadata.schemaType || 'Organization',
-    name: 'Akiplex Technologies',
+    name: 'AKIPLEX Technologies',
+    founder: {
+      '@type': 'Person',
+      name: 'Akinpelu Samson',
+      jobTitle: 'Founder & Shopify Developer',
+    },
     url: metadata.canonicalUrl,
-    logo: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=200&q=80',
+    logo: 'https://res.cloudinary.com/fcxahwnk/image/upload/v1785937575/NEW_LOGO_mdbkmo.png',
     description: metadata.description,
     contactPoint: {
       '@type': 'ContactPoint',
@@ -100,9 +99,10 @@ export function updateSeoTags(metadata: SeoMetaData) {
       availableLanguage: ['English'],
     },
     sameAs: [
-      'https://twitter.com/akiplextech',
-      'https://linkedin.com/company/akiplex-technologies',
-      'https://github.com/akiplex',
+      'https://www.instagram.com/akiplex',
+      'https://www.behance.net/akiplex',
+      'https://www.fiverr.com/akinpelu_segunn',
+      'https://x.com/akiplex',
     ],
   };
 
